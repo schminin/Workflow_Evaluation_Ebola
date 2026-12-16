@@ -1,0 +1,102 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "318d13a05f7273aeda30",
+  "input_file": "results/forecast_methods/inputs/2026-11-17/Claude_counts-report-summaries_offline_all_318d13a05f7273aeda30.md",
+  "labelled_by": "Codex",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "central_method": "unclear",
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental"
+      ],
+      "computation": "hand_in_text",
+      "misc": {
+        "spatial_information": [
+          "spatial_model",
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "Wallinga–Lipsitch",
+            "location": "explanation L259",
+            "use": "unclear"
+          }
+        ]
+      },
+      "confidence": "low",
+      "metric": "cases",
+      "central_method_other": [
+        "count_extrapolation"
+      ],
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "evidence": {
+        "central_method": "\"237 (×0.99)\" (explanation L331); \"156 (×0.95)\" (explanation L332); \"**Tshopo flat at 9.**\" (explanation L362); CONFLICT: the remaining grouped component is given only as \"**Bas-Uélé + Ubangis 1 → 2 → 3.**\" (explanation L365), with qualitative reasoning (L365–L369) but no numerical projection rule.",
+        "parameter_selection": "\"I adopt **1.03 for both metrics**\" (explanation L176); \"**Ituri −1%/week.**\" (explanation L341); \"**Nord-Kivu −5%/week.**\" (explanation L348); \"√(0.11709608/7) = **0.1293**\" (explanation L432); \"**Adopted σ**\" (explanation L439); \"Tail inflation beyond the lognormal\" (explanation L440)",
+        "uncertainty_methods": "\"Each leg ladder is M × exp(zσ)\" (explanation L425); \"with explicit tail inflation at the 80% and 90% levels\" (explanation L427); \"cases ×0.97/×1.03 at the 80% level and ×0.92/×1.10 at the 90% level\" (explanation L441)",
+        "computation": "\"Repository data only; no internet, no code execution\" (explanation L41); \"`+1` = 66 (Sunday) + 448 = **514**\" (explanation L384); \"lo90 = 11 376 + (377+284+257+235)\" (explanation L483)",
+        "spatial_information": "\"| Ituri | 229 | **239** | 237 (×0.99)\" (explanation L331); \"| **Subtotal** | **458** | **452** | **440** | **429** | **420** | **410** |\" (explanation L336); \"**Haut-Uélé re-based to 36, then −2%/week.**\" (explanation L356); \"**Watsa newly affected on 11 November**\" (explanation L357)"
+      },
+      "notes": "Reporting: \"**Backlog allowance: +8 cases at `+1` only.**\" (explanation L371); \"the asymmetry carrying the withheld **+314**\" (explanation L442). Context: \"Frontline vaccination has accelerated sharply\" (explanation L349); \"which plausibly damps facility and ring amplification\" (explanation L351). Prior scoring: \"**Lesson retained:** keep the Sunday ratio near the eight-week median\" (explanation L290); \"**Lesson applied:** the forward ratio is raised\" (explanation L295). The national sum includes documented provincial count extrapolations, but the grouped Bas-Uélé/Ubangis path (2,3,3,3) is not numerically derived or explicitly identified as directly selected outputs. Thus its central procedure remains unresolved; unexplained levels alone do not establish judgement. The known growth multipliers and report-allowance assumptions are chosen; observed Sunday ratios and weekly-volatility calculations numerically inform chosen nowcast and interval parameters, giving mixed parameter sources. All final national medians/endpoints have hand arithmetic. Scenario anchoring at L487–L492 checks already derived intervals and does not construct endpoints. The named Wallinga–Lipsitch relation may identify a publication, so it is conservatively listed with unclear identity/use; it appears only in Rt diagnostics. +1 adds a one-day nowcast to the next projected week."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "central_method": "unclear",
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental"
+      ],
+      "computation": "hand_in_text",
+      "misc": {
+        "spatial_information": [
+          "spatial_model",
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "Wallinga–Lipsitch",
+            "location": "explanation L259",
+            "use": "unclear"
+          }
+        ]
+      },
+      "confidence": "low",
+      "metric": "deaths",
+      "central_method_other": [
+        "count_extrapolation",
+        "ratio_extrapolation"
+      ],
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "cfr_based_deaths"
+      ],
+      "evidence": {
+        "central_method": "\"Sunday deaths = 35.667 × 1.03 = 36.74 ≈ **37**\" (explanation L179); \"`+1` = 37 (Sunday) + 448 × 0.525\" (explanation L408); \"`+3` = 420 × 0.525\" (explanation L409); CONFLICT: upstream cases include an underived grouped provincial component, \"**Bas-Uélé + Ubangis 1 → 2 → 3.**\" (explanation L365).",
+        "parameter_selection": "\"I adopt **1.03 for both metrics**\" (explanation L176); \"**Ituri −1%/week.**\" (explanation L341); \"**Nord-Kivu −5%/week.**\" (explanation L348); \"√(0.11709608/7) = **0.1293**\" (explanation L432); \"**Adopted σ**\" (explanation L439); \"Tail inflation beyond the lognormal\" (explanation L440); \"Two-week mean (228+251)/(458+452) = 479/910 = **0.52637**\" (explanation L392); \"**Path adopted: 0.525 at every horizon.**\" (explanation L403)",
+        "uncertainty_methods": "\"Each leg ladder is M × exp(zσ)\" (explanation L425); \"with explicit tail inflation at the 80% and 90% levels\" (explanation L427); \"cases ×0.97/×1.03 at the 80% level and ×0.92/×1.10 at the 90% level\" (explanation L441); \"deaths ×0.97/**×1.06** and ×0.92/**×1.18**\" (explanation L442)",
+        "computation": "\"Repository data only; no internet, no code execution\" (explanation L41); \"`+1` = 66 (Sunday) + 448 = **514**\" (explanation L384); \"lo90 = 11 376 + (377+284+257+235)\" (explanation L483); \"37 + 235.2 = **272**\" (explanation L408)",
+        "spatial_information": "\"| Ituri | 229 | **239** | 237 (×0.99)\" (explanation L331); \"| **Subtotal** | **458** | **452** | **440** | **429** | **420** | **410** |\" (explanation L336); \"**Haut-Uélé re-based to 36, then −2%/week.**\" (explanation L356); \"**Watsa newly affected on 11 November**\" (explanation L357)"
+      },
+      "notes": "Reporting: \"**Backlog allowance: +8 cases at `+1` only.**\" (explanation L371); \"the asymmetry carrying the withheld **+314**\" (explanation L442). Context: \"Frontline vaccination has accelerated sharply\" (explanation L349); \"which plausibly damps facility and ring amplification\" (explanation L351). Prior scoring: \"**Lesson retained:** keep the Sunday ratio near the eight-week median\" (explanation L290); \"**Lesson applied:** the forward ratio is raised\" (explanation L295). CFR construction is explicit (L403–L409). The +1 bridge adds a death-own-count nowcast to CFR-converted case projections, while +2–+4 use CFR conversion alone. The upstream cases include a grouped provincial level path whose numerical construction is unresolved (L365–L369); under the any-required-part rule the overall central method is unclear, with the established count and ratio components listed. The CFR numerically uses the local pooled ratios but is judgementally shaded below them; case-path parameters and the death-specific data-derived volatility plus chosen dispersion/tail multipliers give mixed sources. Spatial modelling/adjustments feed deaths through cases. Hand arithmetic produces national outputs. The Wallinga–Lipsitch mention is retained as a possibly identified publication, without assuming that it contributed to this forecast."
+    }
+  ]
+}

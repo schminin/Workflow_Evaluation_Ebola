@@ -1,0 +1,97 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "f3fde6427962604eacb5",
+  "input_file": "results/forecast_methods/inputs/2026-11-10/Claude_counts-report-summaries_offline_numbers_f3fde6427962604eacb5.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "mixed",
+      "central_method_other": [
+        "count_extrapolation",
+        "judgement"
+      ],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "hand_in_text",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_model",
+          "spatial_adjustment",
+          "spatial_prediction"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"460×0.92 = 423.2; ×0.90 = 380.9; ×0.89 = 339.0; ×0.88 = 298.3.\" (explanation L250); \"**Ituri** 202 at r = 0.93, 0.92, 0.91, 0.90\" (explanation L255); \"I carry 5/week; that is a guess within a factor of three.\" (explanation L485); \"(441+434)/2 = 437.5 → **438**; (426+410)/2 = **418**; (409+383)/2 = **396**; (390+357)/2 = 373.5 → **374**.\" (explanation L262)",
+        "parameter_selection": "\"measured 0.867; damped\" (explanation L255); \"those weights are a judgement, and σ_r = 0.095 is sized to say so.\" (explanation L478); \"the estimator spread widened from 0.977–1.050 to **0.901–1.032**\" (explanation L336); \"Every σ is then inflated by **1.10** for model misspecification\" (explanation L353)",
+        "uncertainty_methods": "\"Quantiles are m·exp(∓z_p σ)\" (explanation L360); \"the strict lognormal 95th percentile is raised by **5.0% (+1), 5.5% (+2), 6.0% (+3), 6.5% (+4)**\" (explanation L365); \"**Widened σ_r (0.085 → 0.095), σ_obs (0.090 → 0.095) and σ_L (0.055 → 0.060)**\" (explanation L455)",
+        "computation": "\"All arithmetic in §3–§7 was done by hand and is shown.\" (explanation L500); \"(441+434)/2 = 437.5 → **438**\" (explanation L262); \"lo90 = 501 × exp(−1.6449 × 0.161865) = 501 × exp(−0.266252) = 501 × 0.766245 = 383.89 → **384**\" (explanation L361)",
+        "spatial_information": "\"**Provincial build (bottom-up)**, from the exact weekly totals of §5.4:\" (explanation L254); \"Build totals: 188+211+28+5+2 = **434**\" (explanation L260); \"health zones frozen at 67 for ten days; one new health area in ten days\" (explanation L246); \"a genuine new ignition (Nord-Ubangi showed in October that the outbreak can still reach a new province\" (explanation L365)"
+      },
+      "confidence": "high",
+      "notes": "All horizons average a national count-extrapolation scenario calculation with a summed provincial build. Ituri and North Kivu use count_extrapolation; the small-province/peripheral outputs are directly selected, explicitly described as guesses (L484–485), so their judgement component remains in the national central-method union. The numerical blend is calculated by hand, as are final endpoints; selected provincial components are inputs to this national arithmetic. Observed provincial growth ratios and estimator spread numerically inform selected damping/rates, mixture weights, lognormal noise and interval inflations: data_derived plus judgemental provenance. The national central scenarios do not generate the lognormal interval mixture; uncertainty is distributional with chosen widths and upper-endpoint bumps. Prior scoring explicitly leads to the width changes in L451–455, hence error_calibrated and previous_forecast_scoring. Geographic aggregation gives spatial_model; observed containment shapes scenario weights (L246), and conditional new-province ignition raises the upper endpoint (L365), giving spatial_adjustment and spatial_prediction. Reporting adjustment: \"national contact follow-up fell to 75.4% on 11-06\" (explanation L337). Context adjustment: response capacity and follow-up are used to moderate the decline: \"together they are why my median is a *moderate* decline rather than the −10%/week the last Saturday step alone would imply.\" (explanation L473)."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "mixed",
+      "central_method_other": [
+        "judgement",
+        "ratio_extrapolation",
+        "count_extrapolation"
+      ],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "scenario",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "mixed",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "cfr_based_deaths",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_model",
+          "spatial_adjustment",
+          "spatial_prediction"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"I carry **+1 = 248 deaths**\" (explanation L308); \"418 × 0.490 = 204.8 → **205**\" (explanation L311); \"396 × 0.485 = 192.1 → **192**\" (explanation L312); \"374 × 0.480 = 179.5 → **180**\" (explanation L313); \"**Blend** (simple average of the two routes)\" (explanation L262); \"I carry 5/week; that is a guess within a factor of three.\" (explanation L485)",
+        "parameter_selection": "\"a marginal CFR of 0.490 — just above the trailing-7 reading of 48.57%\" (explanation L306); \"at about half the speed of the observed one-week move (which was −3.5 points)\" (explanation L310); \"σ_CFR = **0.065 (+1), 0.075, 0.085, 0.095 (+4)**\" (explanation L399); \"I chose p = 0.12 over four weeks and a size of 280.\" (explanation L479)",
+        "uncertainty_methods": "\"lo90 = 248 × exp(−1.6449 × 0.176943) = 248 × exp(−0.291064) = 248 × 0.747469 = 185.37 → **185**\" (explanation L408); \"On top of the lognormal I mix in a discrete jump of **+280 confirmed deaths**\" (explanation L410); \"I chose p = 0.12 over four weeks and a size of 280.\" (explanation L479); \"**Widened σ_r (0.085 → 0.095), σ_obs (0.090 → 0.095) and σ_L (0.055 → 0.060)**\" (explanation L455)",
+        "computation": "\"I carry **+1 = 248 deaths**\" (explanation L308); \"418 × 0.490 = 204.8 → **205**\" (explanation L311); \"All arithmetic in §3–§7 was done by hand and is shown.\" (explanation L500); \"0.96(0.0100) + 0.04(1.000) = 0.0096 + 0.0400 = **0.0496 ≈ 0.05** → hi90 = **390**.\" (explanation L413)",
+        "spatial_information": "\"501 forecast cases × a marginal CFR of 0.490\" (explanation L306); \"**Provincial build (bottom-up)**\" (explanation L254); \"health zones frozen at 67 for ten days; one new health area in ten days\" (explanation L246); \"a genuine new ignition (Nord-Ubangi showed in October that the outbreak can still reach a new province\" (explanation L365); \"Ituri's provincial cumulative at 11-07 (3,594 = 3,483 + 111) is squarely on the un-harmonised track.\" (explanation L410)"
+      },
+      "confidence": "high",
+      "notes": "Horizon +1 is a directly chosen 248, between the level-route 252 and CFR-route 245.5 (L304–308), without a specified averaging rule: judgement. Horizons +2–4 apply chosen CFRs to the case forecasts: ratio_extrapolation. Upstream cases combine count_extrapolation with selected provincial outputs (judgement), all listed in central_method_other. Computation is mixed: the final +1 median is stated_without_derivation; +2–4 medians and all endpoints use explicit hand arithmetic. Observed CFR estimates numerically inform chosen ratios/drift and CFR uncertainty; judgemental harmonisation size/probability and inherited case rates/widths combine with data-derived inputs. Death upper 95th-percentile endpoints use an explicit no-jump/jump mixture (scenario plus distributional); other bands are analytic lognormal, all by hand. Prior scoring explicitly changes central CFR and shared widths (L451–456), hence error_calibrated and previous_forecast_scoring. Spatial-model, adjustment and prediction information enters via the upstream provincial case path and shared uncertainty; provincial Ituri evidence also changes the death jump probability. Reporting adjustment includes the harmonisation mixture and ascertainment-driven CFR drift; context adjustment includes the care pipeline: \"a tilt toward death-biased ascertainment plus a saturated care pipeline\" (explanation L300)."
+    }
+  ]
+}

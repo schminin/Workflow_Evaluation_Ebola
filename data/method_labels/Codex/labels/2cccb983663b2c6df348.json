@@ -1,0 +1,110 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "2cccb983663b2c6df348",
+  "input_file": "results/forecast_methods/inputs/2026-12-01/Claude_counts-report-summaries_online_numbers_2cccb983663b2c6df348.md",
+  "labelled_by": "Codex (GPT-6)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": ["data_derived", "judgemental"],
+      "uncertainty_methods": ["distributional", "simulation", "scenario", "judgemental", "error_calibrated"],
+      "computation": "code",
+      "flags": ["reporting_adjustment", "context_adjustment", "previous_forecast_scoring", "external_model_reference"],
+      "misc": {
+        "spatial_information": ["spatial_adjustment"],
+        "literature": [
+          {
+            "citation": "CDC Center for Forecasting and Outbreak Analytics, \"Scenario assessment: 2026 Ebola disease outbreak caused by Bundibugyo virus in the Democratic Republic of Congo\"",
+            "location": "explanation L144",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Verheyden, Mudogo & Jacquet, \"How Predictable Was the 2026 Bundibugyo Virus Disease Outbreak? A Rolling-Origin Evaluation…\", medRxiv 2026.07.28.26359159",
+            "location": "explanation L145",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Bracher, Ray, Gneiting & Reich / COVID-19 Forecast Hub evaluation literature",
+            "location": "explanation L146",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Funk et al., \"Assessing the performance of real-time epidemic forecasts: Ebola in Western Area, Sierra Leone, 2014–15\", PLOS Comput Biol 2019",
+            "location": "explanation L147",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "CDC, \"Modeled Scenario Projections for the Ebola Disease Outbreak Caused by Bundibugyo Virus, 2026\", MMWR 75(22), 11 June 2026",
+            "location": "explanation L148",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"`L0` = exponentially weighted mean of the trailing `LEVEL_NWK = 6` weekly totals\" (explanation L280); \"`L0_CASES × exp(cumulative damped growth averaged over the window)`\" (explanation L584); \"BASE[t] = (L0C / 7.0) * math.exp(G_CASES * (PHI ** (t / 7.0) - 1.0) / lnPHI) \\\" (code block 49 L3651); \"qn = [int(round(quantile(sn, p))) for p in QPCT]\" (code block 49 L3902)",
+        "parameter_selection": "\"`G_WK` (−1.245 %/wk on six weekly totals)\" (explanation L377); \"G_3WK_C = math.log(A3C / B3C) / 3.0\" (code block 49 L3573); \"Every judgement call is a **named parameter in section P of the script**\" (explanation L71); \"chosen jointly so that the simulated ordinary-branch sd lands on the §10.3 targets at +1 and +4\" (explanation L825)",
+        "uncertainty_methods": "\"One joint predictive distribution: **200 000 Monte-Carlo paths**\" (explanation L794); \"e0 = gauss(0.0, SD_OFF)\" (code block 49 L3835); \"g = gammav(NBC, 1.0 / NBC); m = cw * g\" (code block 49 L3862); \"greg = GREG if u < PEXP else (-GREG if u < PEXP + PCTL else 0.0)\" (code block 49 L3837); \"chosen jointly so that the simulated ordinary-branch sd lands on the §10.3 targets at +1 and +4\" (explanation L825); \"The targets track the realised profile with a cushion of about 1.15–1.3× at +1 and +2\" (explanation L760)",
+        "computation": "\"**Every value in the CSV is produced by that script; no forecast number is typed in by hand.**\" (explanation L70); \"BASE[t] = (L0C / 7.0) * math.exp(G_CASES * (PHI ** (t / 7.0) - 1.0) / lnPHI) \\\" (code block 49 L3651); \"vc = max(0, int(round(gauss(m, math.sqrt(m)))))\" (code block 49 L3863); \"qn = [int(round(quantile(sn, p))) for p in QPCT]\" (code block 49 L3902)",
+        "spatial_information": "\"**The displaced population arriving in Bunia.**\" (explanation L940); \"so it enters only through `P_EXPANSION`.\" (explanation L943); \"North Kivu — the higher-lethality province — keeps gaining share.\" (explanation L841); \"mixture **widens without moving the median**.\" (explanation L843)"
+      },
+      "confidence": "high",
+      "notes": "At all four horizons, recent observed case totals provide the level and a weighted blend of estimated growth rates supplies a damped multiplier. The code uses a weighted geometric mean of detrended recent totals for that level (code block 49 L3619–L3627); fitted GLM/log-linear models supply growth parameters rather than their own fitted forecast paths. Published medians are the marginal medians of this count projection with reporting/noise/scenario perturbations, not manually selected values. Central growth estimates and interval error profiles are data-derived; blend weights, damping, regime probabilities, buffered error targets and shock scales are judgementally selected or tuned using those estimates. No publication's parameter or fitted projection is adopted numerically, and no shown implemented method is attributed to a publication: the five publications supply qualitative motivation, methodological discipline or comparison, so their literature use is mentioned_only. The CDC scenario assessment is included as an identified report presenting analysis. Reporting adjustments include gap spreading and publication/backlog shocks; `SD_REPORT = 0.045` is explicitly for a missing provincial report (explanation L261–L262). Intervention/conflict indicators enter interval width: \"These enter the forecast as **width**, on both sides\" (explanation L563), encoded by equal control/expansion probabilities. Prior own-run errors set the narrower targets (explanation L717–L785), establishing previous_forecast_scoring and error_calibrated. CDC's assessment is \"**the main external forecast context.**\" and \"it sets the *symmetry* of the regime mixture\" (explanation L144), establishing external_model_reference without adoption of an external numerical path. Observed displacement and health-zone/provincial differences affect mixture width, so spatial_adjustment applies; no separate geographic-unit forecast is computed. The saved final script incorporates the documented edits to the earlier written version (code blocks 36 and 40), agreeing with the final explanation. Cumulative values are accumulated from the same simulated increments."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "statistical_model",
+      "central_method_other": ["count_extrapolation"],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": ["data_derived", "judgemental"],
+      "uncertainty_methods": ["distributional", "simulation", "scenario", "judgemental", "error_calibrated"],
+      "computation": "code",
+      "flags": ["reporting_adjustment", "cfr_based_deaths", "context_adjustment", "previous_forecast_scoring", "external_model_reference"],
+      "misc": {
+        "spatial_information": ["spatial_adjustment"],
+        "literature": [
+          {
+            "citation": "CDC Center for Forecasting and Outbreak Analytics, \"Scenario assessment: 2026 Ebola disease outbreak caused by Bundibugyo virus in the Democratic Republic of Congo\"",
+            "location": "explanation L144",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Verheyden, Mudogo & Jacquet, \"How Predictable Was the 2026 Bundibugyo Virus Disease Outbreak? A Rolling-Origin Evaluation…\", medRxiv 2026.07.28.26359159",
+            "location": "explanation L145",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Bracher, Ray, Gneiting & Reich / COVID-19 Forecast Hub evaluation literature",
+            "location": "explanation L146",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Funk et al., \"Assessing the performance of real-time epidemic forecasts: Ebola in Western Area, Sierra Leone, 2014–15\", PLOS Comput Biol 2019",
+            "location": "explanation L147",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "CDC, \"Modeled Scenario Projections for the Ebola Disease Outbreak Caused by Bundibugyo Virus, 2026\", MMWR 75(22), 11 June 2026",
+            "location": "explanation L148",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"LAG = [0.45, 0.20, 0.15, 0.10, 0.06, 0.03, 0.01]\" (explanation L484); \"acc += lw * (lam[tt] if tt >= 1 else PRE[tt])\" (code block 49 L3668); \"s += PSIT[t] * acc\" (code block 49 L3669); \"`L0_CASES × exp(cumulative damped growth averaged over the window)`\" (explanation L584)",
+        "parameter_selection": "\"PSI_RAW = logslope(PSI_W)\" (code block 49 L3599); \"G_PSI = P[\"PSI_SHRINK\"] * PSI_RAW\" (code block 49 L3600); \"PSI0 = L0D / L0C\" (code block 49 L3629); \"`G_WK` (−1.245 %/wk on six weekly totals)\" (explanation L377); \"Every judgement call is a **named parameter in section P of the script**\" (explanation L71); \"chosen jointly so that the simulated ordinary-branch sd lands on the §10.3 targets at +1 and +4\" (explanation L825)",
+        "uncertainty_methods": "\"One joint predictive distribution: **200 000 Monte-Carlo paths**\" (explanation L794); \"dw *= math.exp(gauss(0.0, PSI_SP) * (7 * w + 4) / 7.0 + gauss(0.0, PSI_WK))\" (code block 49 L3856); \"g = gammav(NBD, 1.0 / NBD); m = dw * g\" (code block 49 L3864); \"greg = GREG if u < PEXP else (-GREG if u < PEXP + PCTL else 0.0)\" (code block 49 L3837); \"chosen jointly so that the simulated ordinary-branch sd lands on the §10.3 targets at +1 and +4\" (explanation L825); \"The targets track the realised profile with a cushion of about 1.15–1.3× at +1 and +2\" (explanation L760)",
+        "computation": "\"**Every value in the CSV is produced by that script; no forecast number is typed in by hand.**\" (explanation L70); \"a += LAGK[j] * (lam[tt] if tt >= 1 else PRE[tt])\" (code block 49 L3854); \"dw += PSIT[t] * a\" (code block 49 L3855); \"vd = max(0, int(round(gauss(m, math.sqrt(m)))))\" (code block 49 L3865); \"qn = [int(round(quantile(sn, p))) for p in QPCT]\" (code block 49 L3902)",
+        "spatial_information": "\"and the provincial mix explains it\" (explanation L510); \"A rising North Kivu share\" (explanation L513); \"pushes ψ up.\" (explanation L514); \"**The displaced population arriving in Bunia.**\" (explanation L940); \"so it enters only through `P_EXPANSION`.\" (explanation L943)"
+      },
+      "confidence": "high",
+      "notes": "At every horizon deaths are generated by a weighted seven-lag convolution of case intensity, multiplied by a time-varying death/case ratio; this is statistical_model under the explicit convolution rule, with count_extrapolation for the upstream case path. The direct death-growth blend is only a cross-check (explanation L516–L521; code block 49 L3596), not a second death forecast. The death/case ratio and its log-slope, upstream case-growth estimates, observed ratio volatility and own prior-forecast errors supply data-derived parameters. Shrinkage, lag-kernel shape, raw/smoothed pre-anchor weights, upstream growth weights/damping and buffered interval/shock parameters are judgemental choices informed by those estimates. The CFR route materially determines deaths even though the multi-lag conversion is statistical rather than ratio_extrapolation. Published medians and endpoints are marginal simulation quantiles, with final PSI_SPREAD 0.018 and PSI_WALK 0.070 from the documented revision (code block 36 L2845–L2846, final code block 49 L3298–L3300). Reporting adjustments include gap spreading, publication and backlog shocks plus a deaths-only Ituri harmonisation branch: \"**not** as a shift of the central path.\" (explanation L168) describes its deterministic role; the explanation also records its small effect on the simulated median (L862–L864). The same intervention/conflict mixture used upstream enters death intervals: \"These enter the forecast as **width**, on both sides\" (explanation L563). Death-specific prior errors set wider buffered targets (explanation L755–L765), establishing error_calibrated and previous_forecast_scoring. CDC's external assessment sets mixture symmetry (explanation L144); it supplies no adopted numerical path. All five publications supply qualitative motivation, discipline or comparison rather than an adopted numerical value, distribution, complete projection or attributed implemented method, so they are mentioned_only for deaths as for cases; the CDC scenario assessment is included as a named analytical report. Observed provincial composition explicitly confirms positive ratio drift, and observed movement/geography affects uncertainty directly and through cases, establishing spatial_adjustment. There is no geographic-unit forecast or explicit prediction of future geographic spread used here. Cumulative deaths accumulate the same simulated increments."
+    }
+  ]
+}

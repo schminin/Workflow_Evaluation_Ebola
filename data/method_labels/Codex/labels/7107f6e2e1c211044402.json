@@ -1,0 +1,68 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "7107f6e2e1c211044402",
+  "input_file": "results/forecast_methods/inputs/2026-10-27/Claude_all-data_online_numbers_7107f6e2e1c211044402.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "statistical_model",
+      "central_method_other": [],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": ["distributional", "simulation", "scenario", "judgemental", "error_calibrated"],
+      "computation": "code",
+      "flags": ["reporting_adjustment", "previous_forecast_scoring"],
+      "misc": {
+        "spatial_information": ["spatial_model", "spatial_adjustment"],
+        "literature": [
+          {"citation": "Chiu ascertainment index", "location": "explanation L257", "use": "unclear"},
+          {"citation": "Chowell, Tariq & Hyman, *BMC Medicine* 2019;17:164", "location": "explanation L414", "use": "implemented"},
+          {"citation": "Roosa et al., *J R Soc Interface* 2020;17:20200447", "location": "explanation L415", "use": "implemented"},
+          {"citation": "Worden et al., *PLoS NTD* 2019;13(8):e0007512", "location": "explanation L416", "use": "implemented"}
+        ]
+      },
+      "evidence": {
+        "central_method": "\"each with … its own level and its own damped exponential rate\" (explanation L412–413); \"central.append(sum(cc.values()))\" (code block 32 L2446); \"new_cases[:, h] *= recentre[h]\" (code block 32 L2532); \"new_cases += a2_cases\" (code block 32 L2538); \"q = qrow(newarr[:, h])\" (code block 32 L2587)",
+        "parameter_selection": "\"slope2 = math.log(v2 / v0) / 2.0\" (code block 32 L2398); \"Each `SHRINK` is a judgement call with a stated in-repo basis\" (explanation L464); \"shrunk halfway to 1 (the factors rest on only 3–4 observations per weekday)\" (explanation L517); ABSENT: origins for several interval dispersions and truncations, including component process-noise dispersions (code block 32 L2302–2325, explanation L671–676).",
+        "uncertainty_methods": "\"eps_common = rng.normal(0.0, SIGMA_COMMON_RATE, N)\" (code block 32 L2471); \"a6_mult = np.where(a6_start, rng.uniform(A6_MULT_LO, A6_MULT_HI, N), 1.0)\" (code block 32 L2503); \"v = np.maximum.accumulate(np.percentile(sample, QP))\" (code block 32 L2578); \"The bands were therefore **not widened** this round\" (explanation L712); \"the last-4-round +0.212 under-forecast is a level-lag miss\" (explanation L194); \"what … prevents the long-horizon over-extrapolation diagnosed in §2.2\" (explanation L511–512)",
+        "computation": "\"Scripts — every CSV value is produced by these, none is typed in\" (explanation L60); \"the joint predictive simulation and the CSV writer\" (explanation L67); \"cc = {p: block_integral(lam[p], rr[p], dw) * DOW_MULT[h] for p in PROVS}\" (code block 32 L2444); \"v = np.maximum.accumulate(np.percentile(sample, QP))\" (code block 32 L2578); \"CSV reproduces byte-identically on a re-run of `model.py`\" (explanation L888)",
+        "spatial_information": "\"**mixture of five provincial sub-epidemics**\" (explanation L412); \"The floor is carried because the geographic frontier is still widening (Nord-Ubangi became the eighth … affected province in October)\" (explanation L482–483); \"it is modelled as a … multiplier on Ituri\" (explanation L354–355)"
+      },
+      "confidence": "low",
+      "notes": "The published marginal medians come from a phenomenological model of province-specific detrended levels and damped rates with simulated reporting events. The code recentres before additive backlog and calendar adjustments, so the final medians may differ from the deterministic reference. Observations determine growth estimates and reporting inputs. Judgement sets shrinkage, damping, level weights, and reporting-event ranges and probabilities. Several simulation dispersions and bounds have unexplained origins. Past score bias drove the central adjustments, and observed coverage supported retaining widths (L710–713). The source names the Chiu index and computes it in code, but the publication identity and index's role beyond description are unresolved."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "statistical_model",
+      "central_method_other": [],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": ["distributional", "simulation", "scenario", "judgemental", "error_calibrated"],
+      "computation": "code",
+      "flags": ["reporting_adjustment", "cfr_based_deaths", "previous_forecast_scoring"],
+      "misc": {
+        "spatial_information": ["spatial_model", "spatial_adjustment"],
+        "literature": [
+          {"citation": "Chiu ascertainment index", "location": "explanation L257", "use": "unclear"},
+          {"citation": "Chowell, Tariq & Hyman, *BMC Medicine* 2019;17:164", "location": "explanation L414", "use": "implemented"},
+          {"citation": "Roosa et al., *J R Soc Interface* 2020;17:20200447", "location": "explanation L415", "use": "implemented"},
+          {"citation": "Worden et al., *PLoS NTD* 2019;13(8):e0007512", "location": "explanation L416", "use": "implemented"}
+        ]
+      },
+      "evidence": {
+        "central_method": "\"lagged = LAG_W_CURRENT * weekly_equiv[:, h] + LAG_W_PREV * prev_week\" (code block 32 L2550); \"new_deaths[:, h] = kap * lagged * (BLOCK_DAYS[h] / 7.0)\" (code block 32 L2551); \"q = qrow(newarr[:, h])\" (code block 32 L2587)",
+        "parameter_selection": "\"0.30 × lagged anchor + 0.35 × 28-day trailing + 0.35 × last-5 mean\" (explanation L623); \"the **lowest rms error of all six … estimators tested**\" (explanation L624–625); \"A 0.80/0.20 split between the … current and previous block is the right order\" (explanation L599–600); \"Each `SHRINK` is a judgement call with a stated in-repo basis\" (explanation L464); ABSENT: numerical provenance for the two κ shock scales (explanation L656–657, code block 32 L2378–2380) and several inherited case dispersions (code block 32 L2302–2325).",
+        "uncertainty_methods": "\"a death path carries the full … case uncertainty **plus** κ uncertainty on top\" (explanation L704–705); \"kap = KAPPA_BASE * np.exp(rng.normal(0.0, KAPPA_COMMON_SD, N))\" (code block 32 L2543); \"a2_cases[:, h] = np.where(rng.random(N) < A2_P, rng.uniform(A2_LO, A2_HI, N), 0.0)\" (code block 32 L2537); \"new_deaths += a2_cases * A2_DEATH_RATIO\" (code block 32 L2553); \"v = np.maximum.accumulate(np.percentile(sample, QP))\" (code block 32 L2578); \"The bands were therefore **not widened** this round\" (explanation L712)",
+        "computation": "\"Scripts — every CSV value is produced by these, none is typed in\" (explanation L60); \"new_deaths[:, h] = kap * lagged * (BLOCK_DAYS[h] / 7.0)\" (code block 32 L2551); \"v = np.maximum.accumulate(np.percentile(sample, QP))\" (code block 32 L2578); \"CSV reproduces byte-identically on a re-run of `model.py`\" (explanation L888)",
+        "spatial_information": "\"Deaths are derived **from the same case paths**, on every path\" (explanation L579); \"**mixture of five provincial sub-epidemics**\" (explanation L412); \"The floor is carried because the geographic frontier is still widening (Nord-Ubangi became the eighth … affected province in October)\" (explanation L482–483)"
+      },
+      "confidence": "low",
+      "notes": "A distributed-lag relationship combines current and previous window cases on each draw, using observed cases for the initial lag. Its centre combines data-derived ratios with selected weights, and judgement selects the two lag weights based on the observed death mix. The provincial case model carries its reporting scenarios and growth shrinkage forward into deaths. The code also adds the backlog term and shifts some reports across block boundaries. Past forecast scoring supported the CFR revision (L195, L605–607) and retaining band widths (L710–713). The provenance of some case and death dispersion parameters remains undocumented."
+    }
+  ]
+}

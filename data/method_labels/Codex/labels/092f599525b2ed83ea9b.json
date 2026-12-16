@@ -1,0 +1,165 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "092f599525b2ed83ea9b",
+  "input_file": "results/forecast_methods/inputs/2026-11-17/Claude_all-data_online_numbers_092f599525b2ed83ea9b.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "scenario",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment",
+          "spatial_prediction"
+        ],
+        "literature": [
+          {
+            "citation": "*Scenario assessment: 2026 Ebola disease\n  outbreak caused by Bundibugyo virus in the DRC*",
+            "location": "explanation L91",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Research Square preprint\n  posted 10 November 2026 (not peer reviewed), <https://doi.org/10.21203/rs.3.rs-11498099/v1>",
+            "location": "explanation L116",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Research Square preprint posted 13 November 2026 (not peer\n  reviewed), <https://doi.org/10.21203/rs.3.rs-11339111/v1>",
+            "location": "explanation L123",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Chowell, Tariq & Hyman, *BMC Medicine* 2019;17:164",
+            "location": "explanation L130",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Roosa et al., *J R Soc Interface* 2020;17:20200447",
+            "location": "explanation L131",
+            "use": "implemented"
+          },
+          {
+            "citation": "Worden et al., *PLoS NTD* 2019;13(8):e0007512",
+            "location": "explanation L132",
+            "use": "implemented"
+          },
+          {
+            "citation": "The Science report of\n  12 November",
+            "location": "explanation L822",
+            "use": "unclear"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"LEVEL = math.exp(acc / tot)\" (code block 30 L3860); \"acc += w * (math.log(x) + CENTRAL_R * j)\" (code block 30 L3856); \"central.append(block_integral(_lam, _r, dw) * DOW_MULT[h])\" (code block 30 L3904); \"_lam *= math.exp(_r * dw)\" (code block 30 L3905); \"_r   *= PHI ** dw\" (code block 30 L3906); \"That gap is **entirely A2 and A5**, which are applied after the re-centring step\" (explanation L522)",
+        "parameter_selection": "\"`LEVEL_BLOCKS = 6`, `LEVEL_LAMBDA = 0.50` — the backtest winner of §3.\" (explanation L382); \"R_HAT = sum(RATE_PARTS[k] for k in RATE_ESTIMATORS) / len(RATE_ESTIMATORS)\" (code block 30 L3848); \"SIGMA_LEVEL = SD_RESID / math.sqrt(ESS)\" (code block 30 L3868); \"only their RATIO\n# is a judgement -- it is what decides how fast the fan opens.\" (code block 30 L3682); \"Each\nrests on four or five observations, so the block multiplier is shrunk **halfway** to 1.\" (explanation L495); \"the **width blend is the biggest single judgement in this\nforecast**\" (explanation L786); \"A9_P, A9_LO, A9_HI = 0.15, 5.0, 35.0\" (code block 30 L3753); \"PHI         = 0.90\" (code block 30 L3663)",
+        "uncertainty_methods": "\"All sixteen rows come from **one** simulation of 400,000 joint paths\" (explanation L629); \"lvl = g(\"LEVEL\", LEVEL) * np.exp(rng.normal(0.0, g(\"SIGMA_LEVEL\", SIGMA_LEVEL), n))\" (code block 30 L3950); \"v = np.maximum.accumulate(np.percentile(sample, QP))\" (code block 30 L4123); \"A9_P, A9_LO, A9_HI = 0.15, 5.0, 35.0\" (code block 30 L3753); \"a9_sz = np.where(a9_on, rng.uniform(A9_LO, A9_HI, n), 0.0)\" (code block 30 L4035); \"the **width blend is the biggest single judgement in this\nforecast**\" (explanation L786); \"**So the bands are 13 % / 19 % / 23 % / 26 % narrower than last round's**, because the scored\nrecord says\" (explanation L673)",
+        "computation": "\"Every published number is produced by\n`..._model.py` from named constants\" (explanation L151); \"central.append(block_integral(_lam, _r, dw) * DOW_MULT[h])\" (code block 30 L3904); \"new_cases, new_deaths, recentre, kappa_mean = simulate(N_PATHS, SEED, RATE_SCALE, NOISE_SCALE)\" (code block 30 L4110); \"v = np.maximum.accumulate(np.percentile(sample, QP))\" (code block 30 L4123)",
+        "spatial_information": "\"The provincial shares survive only to target the\ntwo province-specific reporting artefacts.\" (explanation L303); \"SHARE = {p: pb[\"components\"][p] / pb[\"national_block\"] for p in PROVS}\" (code block 30 L3872); \"blk = blk * (1.0 - SHARE[\"Ituri\"] * (1.0 - a6m))\" (code block 30 L3987); \"**NEW — geographic frontier re-opening** (upward, additive, +2…+4)\" (explanation L472); \"new_cases[:, h] += a9_sz * (BLOCK_DAYS[h] / 7.0)\" (code block 30 L4037)"
+      },
+      "confidence": "medium",
+      "notes": "All four horizons use the same procedure; +1 bridges eight days and +2–+4 are seven-day blocks. The case level is a finite exponentially weighted geometric mean of observed blocks, detrended by an observed-slope estimate, then carried forward with damped growth; it is an observed-count anchor plus growth factors, not extrapolated regression predictions or a fitted latent-state smoother. Current final recentering is True (explanation L525–537; code block 16 L2196–2220 and saved code block 30 L3785–3809), superseding the initial False draft in code block 14. Central parameters combine data-derived slopes/backtest-selected level weights with selected shrinkage/damping/day-of-week attenuation. Interval parameters combine observed residual/error scales with selected noise allocation, truncation, variance blend and artefact probabilities/sizes. Reporting adjustments cover A1–A7, including explicit transient suppression (explanation L464), detection and ascertainment catch-up (L466–467), backlog (L465) and reporting-calendar slippage (L468). Context adjustment is A8 control degradation (explanation L471); its selected probability and effect enter the simulated fan at +2–+4 (code block 30 L4014–4017). Previous same-task rounds are scored in explanation L188–226; their low bias changes the central path and coverage changes the widths (L673–677). Spatial adjustment uses observed Ituri/Tshopo shares in reporting effects; spatial prediction is the explicit probabilistic frontier-reopening scenario A9 at +2–+4, based on new Nord-Ubangi involvement and cross-border returns (explanation L472). These are geographic adjustments/scenarios rather than per-area projections or a spatial model. Uncertainty is a parametric Monte Carlo mixture of named reporting/control/frontier scenarios with selected probabilities and error-calibrated widths. Roosa's damped-growth method and Worden's percentile simulation method are explicitly attributed in the generating-code header (code block 30 L3592–3597) and used in the shown forecast calculations. Chowell's provincial subepidemic architecture was dropped. CDC's qualitative preparedness scenario assessment and the two preprints support qualitative interpretation or a rejected provincial-CFR term; no model projection/parameter is adopted from them. The generic Science report/date is retained with unclear publication identity/use. Confidence is medium because the precise count-extrapolation versus exponential-smoothing boundary and the broad damped-rate attribution require interpretation; the documented final procedure and its use are resolved."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "statistical_model",
+      "central_method_other": [
+        "count_extrapolation"
+      ],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "scenario",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "cfr_based_deaths"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment",
+          "spatial_prediction"
+        ],
+        "literature": [
+          {
+            "citation": "*Scenario assessment: 2026 Ebola disease\n  outbreak caused by Bundibugyo virus in the DRC*",
+            "location": "explanation L91",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Research Square preprint\n  posted 10 November 2026 (not peer reviewed), <https://doi.org/10.21203/rs.3.rs-11498099/v1>",
+            "location": "explanation L116",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Research Square preprint posted 13 November 2026 (not peer\n  reviewed), <https://doi.org/10.21203/rs.3.rs-11339111/v1>",
+            "location": "explanation L123",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Chowell, Tariq & Hyman, *BMC Medicine* 2019;17:164",
+            "location": "explanation L130",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Roosa et al., *J R Soc Interface* 2020;17:20200447",
+            "location": "explanation L131",
+            "use": "implemented"
+          },
+          {
+            "citation": "Worden et al., *PLoS NTD* 2019;13(8):e0007512",
+            "location": "explanation L132",
+            "use": "implemented"
+          },
+          {
+            "citation": "The Science report of\n  12 November",
+            "location": "explanation L822",
+            "use": "unclear"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"lagged = lw_cur * weekly_equiv[:, h] + (1.0 - lw_cur) * prev_week\" (code block 30 L4057); \"new_deaths[:, h] = kap * lagged * (BLOCK_DAYS[h] / 7.0)\" (code block 30 L4058); \"prev_week = weekly_equiv[:, h]\" (code block 30 L4059); upstream case rule: \"LEVEL = math.exp(acc / tot)\" (code block 30 L3860); \"acc += w * (math.log(x) + CENTRAL_R * j)\" (code block 30 L3856); \"central.append(block_integral(_lam, _r, dw) * DOW_MULT[h])\" (code block 30 L3904); \"_lam *= math.exp(_r * dw)\" (code block 30 L3905); \"_r   *= PHI ** dw\" (code block 30 L3906); \"That gap is **entirely A2 and A5**, which are applied after the re-centring step\" (explanation L522)",
+        "parameter_selection": "\"`LEVEL_BLOCKS = 6`, `LEVEL_LAMBDA = 0.50` — the backtest winner of §3.\" (explanation L382); \"R_HAT = sum(RATE_PARTS[k] for k in RATE_ESTIMATORS) / len(RATE_ESTIMATORS)\" (code block 30 L3848); \"SIGMA_LEVEL = SD_RESID / math.sqrt(ESS)\" (code block 30 L3868); \"only their RATIO\n# is a judgement -- it is what decides how fast the fan opens.\" (code block 30 L3682); \"Each\nrests on four or five observations, so the block multiplier is shrunk **halfway** to 1.\" (explanation L495); \"the **width blend is the biggest single judgement in this\nforecast**\" (explanation L786); \"A9_P, A9_LO, A9_HI = 0.15, 5.0, 35.0\" (code block 30 L3753); \"PHI         = 0.90\" (code block 30 L3663); \"**κ = 0.52348.**\" (explanation L562); \"LAG_W_CURRENT = COMMUNITY_SHARE + (1.0 - COMMUNITY_SHARE) * SAME_BLOCK_CENTRE_FRACTION\" (code block 30 L3916); \"SAME_BLOCK_CENTRE_FRACTION = 0.40\" (code block 30 L3776); \"KAPPA_RW_SD   = 0.050\" (code block 30 L3777); \"KAPPA_COMMON_SD = K[\"sd_log_level_last8\"]\" (code block 30 L3912)",
+        "uncertainty_methods": "\"All sixteen rows come from **one** simulation of 400,000 joint paths\" (explanation L629); \"lvl = g(\"LEVEL\", LEVEL) * np.exp(rng.normal(0.0, g(\"SIGMA_LEVEL\", SIGMA_LEVEL), n))\" (code block 30 L3950); \"v = np.maximum.accumulate(np.percentile(sample, QP))\" (code block 30 L4123); \"A9_P, A9_LO, A9_HI = 0.15, 5.0, 35.0\" (code block 30 L3753); \"a9_sz = np.where(a9_on, rng.uniform(A9_LO, A9_HI, n), 0.0)\" (code block 30 L4035); \"the **width blend is the biggest single judgement in this\nforecast**\" (explanation L786); \"**So the bands are 13 % / 19 % / 23 % / 26 % narrower than last round's**, because the scored\nrecord says\" (explanation L673)",
+        "computation": "\"Every published number is produced by\n`..._model.py` from named constants\" (explanation L151); \"central.append(block_integral(_lam, _r, dw) * DOW_MULT[h])\" (code block 30 L3904); \"new_cases, new_deaths, recentre, kappa_mean = simulate(N_PATHS, SEED, RATE_SCALE, NOISE_SCALE)\" (code block 30 L4110); \"v = np.maximum.accumulate(np.percentile(sample, QP))\" (code block 30 L4123); \"new_deaths[:, h] = kap * lagged * (BLOCK_DAYS[h] / 7.0)\" (code block 30 L4058)",
+        "spatial_information": "\"The provincial shares survive only to target the\ntwo province-specific reporting artefacts.\" (explanation L303); \"SHARE = {p: pb[\"components\"][p] / pb[\"national_block\"] for p in PROVS}\" (code block 30 L3872); \"blk = blk * (1.0 - SHARE[\"Ituri\"] * (1.0 - a6m))\" (code block 30 L3987); \"**NEW — geographic frontier re-opening** (upward, additive, +2…+4)\" (explanation L472); \"new_cases[:, h] += a9_sz * (BLOCK_DAYS[h] / 7.0)\" (code block 30 L4037); upstream case paths feed deaths: \"weekly_equiv = new_cases / np.array(BLOCK_DAYS) * 7.0\" (code block 30 L4048)"
+      },
+      "confidence": "medium",
+      "notes": "All four horizons use the same procedure; +1 bridges eight days and +2–+4 are seven-day blocks. The case level is a finite exponentially weighted geometric mean of observed blocks, detrended by an observed-slope estimate, then carried forward with damped growth; it is an observed-count anchor plus growth factors, not extrapolated regression predictions or a fitted latent-state smoother. Current final recentering is True (explanation L525–537; code block 16 L2196–2220 and saved code block 30 L3785–3809), superseding the initial False draft in code block 14. Central parameters combine data-derived slopes/backtest-selected level weights with selected shrinkage/damping/day-of-week attenuation. Interval parameters combine observed residual/error scales with selected noise allocation, truncation, variance blend and artefact probabilities/sizes. Reporting adjustments cover A1–A7, including explicit transient suppression (explanation L464), detection and ascertainment catch-up (L466–467), backlog (L465) and reporting-calendar slippage (L468). Context adjustment is A8 control degradation (explanation L471); its selected probability and effect enter the simulated fan at +2–+4 (code block 30 L4014–4017). Previous same-task rounds are scored in explanation L188–226; their low bias changes the central path and coverage changes the widths (L673–677). Spatial adjustment uses observed Ituri/Tshopo shares in reporting effects; spatial prediction is the explicit probabilistic frontier-reopening scenario A9 at +2–+4, based on new Nord-Ubangi involvement and cross-border returns (explanation L472). These are geographic adjustments/scenarios rather than per-area projections or a spatial model. Uncertainty is a parametric Monte Carlo mixture of named reporting/control/frontier scenarios with selected probabilities and error-calibrated widths. Roosa's damped-growth method and Worden's percentile simulation method are explicitly attributed in the generating-code header (code block 30 L3592–3597) and used in the shown forecast calculations. Chowell's provincial subepidemic architecture was dropped. CDC's qualitative preparedness scenario assessment and the two preprints support qualitative interpretation or a rejected provincial-CFR term; no model projection/parameter is adopted from them. The generic Science report/date is retained with unclear publication identity/use. Deaths use a two-lag distributed conversion, CFR × a weighted current/previous case path, so their central family is statistical_model rather than a single-lag ratio extrapolation. The upstream case method is count_extrapolation. Death parameters additionally include the data-derived four-block mean κ, community-death share and κ level dispersion, and the maintained same-block treatment-centre fraction plus selected κ random-walk size/truncation. The cfr_based_deaths flag is supported by explanation L545 (\"κ = confirmed deaths per confirmed case\") and code block 30 L4057–4058. Spatial, reporting, context and calibrated-interval effects propagate through the case paths, with extra death backlog/slippage in L4060–4075.Confidence is medium because the within-block death timing fraction/maintained conventions and the attribution of the broad damped-rate family require inference from the detailed comments; all final numerical computations are linked by the saved explanation."
+    }
+  ]
+}

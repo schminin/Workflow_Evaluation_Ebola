@@ -1,0 +1,86 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "f4f503d8e2ed88dba514",
+  "input_file": "results/forecast_methods/inputs/2026-11-03/Claude_Numbers-Base_offline_numbers_f4f503d8e2ed88dba514.md",
+  "labelled_by": "GPT-6",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "hand_in_text",
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": []
+      },
+      "confidence": "high",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "evidence": {
+        "central_method": "\"71.5 × 8.321 = 594.95 → **595**\" (explanation L301); \"71.5 × 0.995 = 71.1425/day × 7 = 497.998 → **498**\" (explanation L303)",
+        "parameter_selection": "\"Sunday-to-week-mean ratio is remarkably stable: 88/(477/7) = 1.292, 97/(509/7) = 1.334, 96/(503/7) = 1.336\" (explanation L199); \"Three judgement calls, each named:\" (explanation L279); \"I publish **cases base σ = 0.163 / 0.177 / 0.192 / 0.211**\" (explanation L467)",
+        "uncertainty_methods": "\"median × exp(±φ(|z|) · σ · |z|)\" (explanation L458); \"Hence a *modest* 5% trim this round\" (explanation L130); \"because the batch-confirmation mechanism has no symmetric counterpart\" (explanation L487)",
+        "computation": "\"71.5 × 8.321 = 594.95 → **595**\" (explanation L301); \"lo90 = 595 × e^(−1.6449 × 0.154035)\" (explanation L490); \"All arithmetic above was done by hand; no script was written or executed.\" (explanation L546)",
+        "spatial_information": "ABSENT: no sub-national outbreak counts, affected-area observations or geographic-spread reasoning enters the documented numbers method (explanation L37–L546); mobility inputs are explicitly rejected at L55."
+      },
+      "notes": "All four new-case horizons extrapolate the observed count level using the chosen weekly ratio path. Regression slopes and block growth summaries inform the chosen multipliers, rather than supplying a fitted statistical path; the standalone regression baseline is rejected (L343). Parameter provenance combines numerical observed weekday factors, fitted/noise/error estimates and judgemental recency weights, upward level correction, growth damping, dispersion, skew, shoulder and dependence choices. Interval widths are explicitly narrowed using previous forecast coverage (L130, L139, L467), and reporting/parser/backlog risk widens/skews the distribution (L467, L487). Scenario totals are diagnostic checks rather than interval generators. Cumulative medians are sums, with analytic dependence shrinkage for cumulative intervals (L450–L452)."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "central_method_other": [
+        "count_extrapolation",
+        "ratio_extrapolation"
+      ],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "hand_in_text",
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": []
+      },
+      "confidence": "high",
+      "metric": "deaths",
+      "central_method": "mixed",
+      "flags": [
+        "reporting_adjustment",
+        "cfr_based_deaths",
+        "previous_forecast_scoring"
+      ],
+      "evidence": {
+        "central_method": "\"*(A) Same-window ratio, drifting 0.520 → 0.526, applied to the case medians.*\" (explanation L406); \"*(B) Direct death-series extrapolation* from λ_D = 37.4/day\" (explanation L407); \"Blend with weights **1 / 1 / 0.5**\" (explanation L410)",
+        "parameter_selection": "\"0.35 × 37.43 + 0.30 × 38.71 + 0.20 × 36.52 + 0.15 × 35.32\" (explanation L372); \"I set the drifting ratio at **0.520 / 0.522 / 0.524 / 0.526**\" (explanation L398); \"**Base σ for deaths = 1.08 × cases: 0.176 / 0.191 / 0.207 / 0.228.**\" (explanation L469)",
+        "uncertainty_methods": "\"median × exp(±φ(|z|) · σ · |z|)\" (explanation L458); \"the realised death level error last round was **−0.002 in logs**\" (explanation L471); \"because the batch-confirmation mechanism has no symmetric counterpart\" (explanation L487)",
+        "computation": "\"(309.4 + 306.7 + 0.5 × 307.5)/2.5\" (explanation L412); \"lo90 = 308 × e^(−0.273583) = 308 × 0.760648 = 234.3 → **234**\" (explanation L492); \"All arithmetic above was done by hand; no script was written or executed.\" (explanation L546)",
+        "spatial_information": "ABSENT: no sub-national outbreak counts, affected-area observations or geographic-spread reasoning enters the documented numbers method or upstream case forecast (explanation L37–L546); mobility inputs are explicitly rejected at L55."
+      },
+      "notes": "At every horizon the central forecast numerically blends a direct death-count extrapolation with contemporaneous and one-week-lagged CFR conversions of the count-extrapolated case path, weighted 1/1/0.5 (L406–L417). Data-derived death/case ratios and observed weekday/noise/error estimates combine with judgemental growth paths, selected recency/blend weights, ratio drift, dispersion and upstream case choices. The death dispersion multiplier changes after scoring the previous death level (L469–L473) and includes the case coverage calibration; reporting risk also affects width/skew (L467, L487). Regression slopes are parameter evidence rather than a fitted statistical central path. Scenario/capacity checks do not generate endpoints. Cumulative medians are sums and cumulative intervals use analytic dependence shrinkage."
+    }
+  ]
+}

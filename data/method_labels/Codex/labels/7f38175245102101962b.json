@@ -1,0 +1,144 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "7f38175245102101962b",
+  "input_file": "results/forecast_methods/inputs/2026-11-03/Claude_all-data_offline_all_7f38175245102101962b.md",
+  "labelled_by": "GPT-6",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "hand_in_text",
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment",
+          "spatial_prediction"
+        ],
+        "literature": [
+          {
+            "citation": "**Phylodynamic update posted 25 October 2026** (INRB Kinshasa-led consortium, 838 BDBV genomes to 5 October, 90% from seven Ituri health zones)",
+            "location": "explanation L69",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "**epiforecasts BVDOutbreakSize release of 2026-10-23 (data cut-off 10-20) unchanged this week**",
+            "location": "explanation L69",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "WHO stochastic SEIRD 12-week importation probabilities",
+            "location": "explanation L69",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "IHR EC case-based doubling 52 days / Rt 1.24, mortality-based 21 days / Rt 1.55, **true epidemic size 3–4× surveillance**",
+            "location": "explanation L69",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Imperial MRC GIDA report of 18 May 2026",
+            "location": "explanation L73",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "confidence": "high",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "evidence": {
+        "central_method": "\"`new` = b · (8/7 at +1) · r^m with ln r = 0.00823\" (explanation L184); \"502 × 1.142857 × e^(0.0088184) = 573.71 × 1.008857 = **578.8 → 579**\" (explanation L185)",
+        "parameter_selection": "\"σ̂ = √(0.0149492/4) = **0.0611**\" (explanation L107); \"I therefore cut one-week observation noise\" (explanation L109); \"median weekly ratio essentially unchanged at **1.008**\" (explanation L141); \"one of the reasons C and D carry the most weight rather than E and F\" (explanation L180)",
+        "uncertainty_methods": "\"s_k = √(m_k²·0.00640905 + σ_obs² + σ_b²)\" (explanation L192); \"Right skew as a two-piece lognormal: σ_down = 0.92·s_k, σ_up = 1.15·s_k\" (explanation L194); \"Scenario log-deviations at z = ±1.645\" (explanation L216)",
+        "computation": "\"502 × e^(0.0176359) = 502 × 1.017792 = **510.9 → 511**\" (explanation L186); \"lo90 = 578.8·e^(−1.645×0.117037)\" (explanation L196); \"All arithmetic below was done by hand; no code was executed.\" (explanation L54)",
+        "spatial_information": "\"the North Kivu/Mandima chain keeps pulling the national total up\" (explanation L170); \"a new provincial focus (Nord-Ubangi/Yakoma, Sud-Ubangi, Tshopo) takes off\" (explanation L172)"
+      },
+      "notes": "The case level is an observed-count anchor projected by the median of a judgementally weighted growth-factor grid; no transmission model is computed. Parameters combine fitted observed scatter/grid moments with chosen baseline, scenario weights/rates, noise cushions, skew and baseline uncertainty. The scenarios explicitly determine both new and cumulative interval construction (L192–L224); no Monte Carlo is used. Scoring the same run setting's prior confirms the flat-to-shallow-rise structure and changes inputs (L138–L143), but interval changes are attributed to fitted residual scatter rather than prior forecast errors, so error_calibrated is not assigned. Context interventions change scenario weights (L180). Reporting noise and backlog assumptions shape intervals (L158, L192, L428). Epiforecasts and the Ituri phylodynamic report support qualitative scenario reasoning (L178), rather than furnishing an adopted numeric parameter or implemented method; their literature role is mentioned_only, with external_model_reference recording the comparison. WHO/IHR modelling reports concern other tasks; the Imperial report supplies spread-task mobility only."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "hand_in_text",
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment",
+          "spatial_prediction"
+        ],
+        "literature": [
+          {
+            "citation": "**Phylodynamic update posted 25 October 2026** (INRB Kinshasa-led consortium, 838 BDBV genomes to 5 October, 90% from seven Ituri health zones)",
+            "location": "explanation L69",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "**epiforecasts BVDOutbreakSize release of 2026-10-23 (data cut-off 10-20) unchanged this week**",
+            "location": "explanation L69",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "WHO stochastic SEIRD 12-week importation probabilities",
+            "location": "explanation L69",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "IHR EC case-based doubling 52 days / Rt 1.24, mortality-based 21 days / Rt 1.55, **true epidemic size 3–4× surveillance**",
+            "location": "explanation L69",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Imperial MRC GIDA report of 18 May 2026",
+            "location": "explanation L73",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "confidence": "high",
+      "metric": "deaths",
+      "central_method": "mixed",
+      "central_method_other": [
+        "count_extrapolation",
+        "ratio_extrapolation"
+      ],
+      "flags": [
+        "reporting_adjustment",
+        "cfr_based_deaths",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "evidence": {
+        "central_method": "\"**Organic medians** are the average of two reads:\" (explanation L230); \"base 264\" (explanation L231); \"*From cases × forward ratio:*\" (explanation L232); \"Quantiles are read off the mixture CDF F(x) = (1−p)·F_org(x) + p·F_org(x−314).\" (explanation L239)",
+        "parameter_selection": "\"Log-sd of the seven weekly ratios = √(0.030455/6) = **0.0713**\" (explanation L111); \"trimmed by 0.008 across the window only because supply deliveries and the frontline-vaccination ramp are real\" (explanation L234); \"incremental probabilities **0.12, 0.08, 0.06, 0.04**\" (explanation L239)",
+        "uncertainty_methods": "\"s₁ = √(0.0073584+0.009025+0.002025+0.0049) = **0.1527**\" (explanation L237); \"same two-piece skew (0.92 / 1.15)\" (explanation L237); \"On top of the organic lognormal\" (explanation L239); \"plus a discrete +314 revision event\" (explanation L158)",
+        "computation": "\"0.88·F_org(x) = 0.50 → F_org = 0.568182 → z = +0.1717\" (explanation L243); \"x = 302.1·e^(0.030146) = 311.3 → **311**\" (explanation L243); \"All arithmetic below was done by hand; no code was executed.\" (explanation L54)",
+        "spatial_information": "\"a new provincial focus (Nord-Ubangi/Yakoma, Sud-Ubangi, Tshopo) takes off\" (explanation L172); \"raising the province's cumulative deaths from **3,436 to 3,750 (+314)**\" (explanation L115)"
+      },
+      "notes": "At all four horizons organic central deaths blend direct death-count extrapolation with case forecast × forward CFR (L230–L234), then a reporting-revision mixture shifts the reported median (L239–L257). The additive +314 is a documented reporting correction, not an independently fitted statistical path. Parameters combine observed ratio scatter, fitted noise and the data-derived revision size with judgemental growth/ratio choices, noise/skew, revision probabilities and upstream case-grid choices. The CFR decline explicitly reflects treatment/frontline-response improvements (L234). Prior scoring raises the forward ratio again (L138–L143); no explicit calibration of widths to observed prior forecast errors is shown. Geographic observed and predicted drivers feed the shared case/death r-grid, and Ituri's observed geographic reporting revision also shapes deaths. Scientific external estimates support the qualitative scenario arguments rather than an adopted numeric parameter or implemented publication method; see cases notes."
+    }
+  ]
+}

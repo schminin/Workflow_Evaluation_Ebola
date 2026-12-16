@@ -1,0 +1,76 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "afa35927edfcd14d87ed",
+  "input_file": "results/forecast_methods/inputs/2026-11-17/Codex_counts_offline_all_afa35927edfcd14d87ed.md",
+  "labelled_by": "Codex",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "judgement",
+      "central_method_other": [],
+      "parameter_selection": "judgemental",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "stated_without_derivation",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"Increase the new bridge medians to 520 and 280 and soften subsequent decline.\" (explanation L103); \"Scenario levels beyond the central path are elicited dispersion, not extrapolated measured intervention effects.\" (explanation L125); \"The new-count medians are 520,460,430,350 for cases and 280,245,225,180 for deaths.\" (explanation L143)",
+        "parameter_selection": "\"4 percentage points are moved from each extreme interior state into a farther tail.\" (explanation L113); \"This is a judgment about unmeasured reporting and future dynamics, not an estimated frequency.\" (explanation L113)",
+        "uncertainty_methods": "\"| T | Weight | Interpretation | Cases new +1,+2,+3,+4 | Deaths new +1,+2,+3,+4 |\" (explanation L115); \"| L | .04 | unusually fast easing | 240,140,70,35 | 112,60,30,15 |\" (explanation L117); \"| H | .04 | unusually large growth/reporting wave | 1120,1280,1540,1820 | 592,700,860,1040 |\" (explanation L123)",
+        "computation": "\"| C | .18 | near-flat central path | 520,460,450,440 | 280,245,240,235 |\" (explanation L120); \"Use the inverse discrete CDF, selecting the first sorted value whose cumulative weight is at least the percentile.\" (explanation L141)",
+        "spatial_information": "ABSENT: DRC numbers explanation L82–L147 has no sub-national counts/spread input. Geography in L80 and L271–L310 serves the separate spillover task, and Uganda history is excluded from current DRC completeness inference."
+      },
+      "confidence": "high",
+      "notes": "All four weekly central paths and interval-generating paths are directly selected, without a documented arithmetic rule generating their new counts. Quantile selection from these given values and cumulative anchor additions do not establish arithmetic generation of the primary new-count values. Judgementally changed scenario probabilities are separately selected parameters. Earlier forecast partial pace errors explicitly lead to increased medians (explanation L103), while the tail-weight revision responds to unmeasured reporting/future dynamics (L113), not observed forecast-error calibration. Context adjustment: \"Lower paths allow improved control or access\" (explanation L109). Reporting adjustment: \"upper paths allow continued transmission or delayed reporting\" (explanation L109). The separate delay and underreporting calculations check compatibility; they do not supply a CFR or a multiplier for the numbers forecast."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "judgement",
+      "central_method_other": [],
+      "parameter_selection": "judgemental",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "stated_without_derivation",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"Increase the new bridge medians to 520 and 280 and soften subsequent decline.\" (explanation L103); \"Scenario levels beyond the central path are elicited dispersion, not extrapolated measured intervention effects.\" (explanation L125); \"The new-count medians are 520,460,430,350 for cases and 280,245,225,180 for deaths.\" (explanation L143)",
+        "parameter_selection": "\"4 percentage points are moved from each extreme interior state into a farther tail.\" (explanation L113); \"This is a judgment about unmeasured reporting and future dynamics, not an estimated frequency.\" (explanation L113)",
+        "uncertainty_methods": "\"| T | Weight | Interpretation | Cases new +1,+2,+3,+4 | Deaths new +1,+2,+3,+4 |\" (explanation L115); \"| L | .04 | unusually fast easing | 240,140,70,35 | 112,60,30,15 |\" (explanation L117); \"| H | .04 | unusually large growth/reporting wave | 1120,1280,1540,1820 | 592,700,860,1040 |\" (explanation L123)",
+        "computation": "\"| C | .18 | near-flat central path | 520,460,450,440 | 280,245,240,235 |\" (explanation L120); \"Use the inverse discrete CDF, selecting the first sorted value whose cumulative weight is at least the percentile.\" (explanation L141)",
+        "spatial_information": "ABSENT: DRC numbers explanation L82–L147 has no sub-national counts/spread input. Geography in L80 and L271–L310 serves the separate spillover task, and Uganda history is excluded from current DRC completeness inference."
+      },
+      "confidence": "high",
+      "notes": "All four weekly central paths and interval-generating paths are directly selected, without a documented arithmetic rule generating their new counts. Quantile selection from these given values and cumulative anchor additions do not establish arithmetic generation of the primary new-count values. Judgementally changed scenario probabilities are separately selected parameters. Earlier forecast partial pace errors explicitly lead to increased medians (explanation L103), while the tail-weight revision responds to unmeasured reporting/future dynamics (L113), not observed forecast-error calibration. Context adjustment: \"Lower paths allow improved control or access\" (explanation L109). Reporting adjustment: \"upper paths allow continued transmission or delayed reporting\" (explanation L109). The separate delay and underreporting calculations check compatibility; they do not supply a CFR or a multiplier for the numbers forecast."
+    }
+  ]
+}

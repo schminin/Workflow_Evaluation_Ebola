@@ -1,0 +1,64 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "3c49a79c2a7ac90f2fd5",
+  "input_file": "results/forecast_methods/inputs/2026-11-10/Claude_Numbers-Base_online_numbers_3c49a79c2a7ac90f2fd5.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": ["data_derived", "judgemental"],
+      "uncertainty_methods": ["distributional", "simulation", "judgemental", "error_calibrated"],
+      "computation": "code",
+      "flags": ["reporting_adjustment", "context_adjustment", "previous_forecast_scoring"],
+      "misc": {
+        "spatial_information": ["spatial_adjustment"],
+        "literature": [
+          {"citation": "medRxiv 10.64898/2026.07.28.26359159v1", "location": "explanation L108", "use": "mentioned_only"},
+          {"citation": "CDC MMWR modelled scenario projections", "location": "explanation L109", "use": "mentioned_only"}
+        ]
+      },
+      "evidence": {
+        "central_method": "\"Each anchor-aligned window's mean daily rate is re-centred from its own midpoint\" (explanation L431); \"`mu(t) = L0 · exp(r0 · Σ_{k≤t} 0.85^((k−1)/7))`\" (explanation L940); \"raw = v[0] / W\" (code block 44 L5004); \"log_mu = np.log(L0) + np.log(level)[:, None] + drift + rw\" (code block 44 L5085)",
+        "parameter_selection": "\"`r_fit` is a weighted mean of the quasi-Poisson fits of §3.2 across seven windows.\" (explanation L363); \"`{7:.50, 14:.30, 21:.20}` is taken as the midpoint of a\" … \"genuine disagreement\" (explanation L487–488); \"Every judgment call is a named entry in PARAMS with the evidence it rests on beside it.\" (code block 44 L4658); \"implied negative-binomial **k = 29.3**\" (explanation L315); \"`K_DAY_CASES` stays **30**\" (explanation L316)",
+        "uncertainty_methods": "\"Every figure is a quantile of the simulated joint\" … \"distribution, written by the generator.\" (explanation L138–139); \"**Level** multiplier `lognormal(0, LEVEL_LOGSD = 0.075)`\" (explanation L580); \"**Growth** `r ~ r0 + GROWTH_SD · t₅`\" (explanation L584); \"`REGIME_SHIFT_SD` goes 0.050 → **0.075**\" (explanation L922); \"The cumulative medians are **unbiased to three\" … \"decimal places** and their 90% bands too narrow — the finding that drove §4.4.\" (explanation L864–865)",
+        "computation": "\"**No value in the CSV was typed by hand.** Every figure is a quantile of the simulated joint\" … \"distribution, written by the generator.\" (explanation L138–139); \"v = np.percentile(col, nm.QPCT)\" (code block 41 L3944); \"new_c = _nbinom(rng, np.maximum(mean_c, 1e-6), kc)\" (code block 44 L5117); \"Re-running the generator reproduces the shipped CSV\" … \"**byte-for-byte**\" (explanation L155–156)",
+        "spatial_information": "\"**Random walk** on log-intensity, `RW_SD = 0.0145`/day\" (explanation L590); \"It is the structural counterpart of the staggered provincial epidemics\" (explanation L591); \"eight provinces\" … \"and 67 health zones affected, 51 of 67 reporting a case in the prior 21 days\" (explanation L593–594)"
+      },
+      "confidence": "high",
+      "notes": "At every horizon, an observed recent-count level is projected using growth rates fitted across windows, blended and shrunk toward persistence, then damped. The regression's own intercept/predictions do not supply the level, so the central family is count_extrapolation. Final medians are quantiles of stochastic versions of that extrapolation; negative-binomial counting, lognormal shocks, Student-t growth uncertainty and random walks also construct intervals. The missed-report and bulk-reclassification branches are explicit reporting mechanisms (L605–608, L619–622), rather than separately weighted epidemic scenarios; named scenarios in section 7.2 are diagnostic comparisons and do not produce intervals. Parameter provenance combines locally fitted growth, measured dispersion, historical forecast calibration and subjective midpoint/weight, damping and uncertainty choices. The source labels the whole PARAMS block as judgement calls and explains these choices. L626–660 and L919–923 explicitly trace increased regime dispersion to previous submitted cumulative forecasts' undercoverage. Reporting adjustment is supported by \"Missed days are picked up by the following window\" (explanation L606) and the bulk-reclassification hazard (L619–622). Context adjustment acts through intervals: strikes, funding/access problems and deteriorating tracing are represented by the regime term (L595–599), and L722–728 says adverse response/security conditions are \"carried as spread, not as a\" … \"median\". Spatial heterogeneity explicitly motivates the random walk; no separate spatial model or future spread forecast is used. Both papers are cited for methodological support or an unavailable comparison, without adopted numerical parameters or an attributed implementation of their methods. Generic baseline B1 is described as the same naive rule evaluated in the preprint; that alone does not establish an implementation of the publication. Generator/model repository copies are corroborated by the detailed explanation's explicit final-generation and byte-for-byte reproduction statements. Cumulative values are accumulated from the same simulated increments."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "ratio_extrapolation",
+      "central_method_other": ["count_extrapolation"],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": ["data_derived", "judgemental"],
+      "uncertainty_methods": ["distributional", "simulation", "judgemental", "error_calibrated"],
+      "computation": "code",
+      "flags": ["reporting_adjustment", "cfr_based_deaths", "context_adjustment", "previous_forecast_scoring"],
+      "misc": {
+        "spatial_information": ["spatial_adjustment"],
+        "literature": [
+          {"citation": "medRxiv 10.64898/2026.07.28.26359159v1", "location": "explanation L108", "use": "mentioned_only"},
+          {"citation": "CDC MMWR modelled scenario projections", "location": "explanation L109", "use": "mentioned_only"}
+        ]
+      },
+      "evidence": {
+        "central_method": "\"The death central path is `rho × L0`.\" (explanation L515); \"deaths are `rho · mu`\" (explanation L941); \"`mu(t) = L0 · exp(r0 · Σ_{k≤t} 0.85^((k−1)/7))`\" (explanation L940); \"mean_d = rho_path * mean_d_base * dev ** P[\"DEATH_CASE_NOISE_SHARE\"]\" (code block 44 L5128)",
+        "parameter_selection": "\"`rho` is built from two numbers measured on the series and one\" … \"named judgment parameter\" (explanation L515–516); \"rho_long  = trailing 42-day deaths/cases = 1422/2853           = 0.498423\" (explanation L522); \"`{7:.70, 14:.30}` is taken between them\" (explanation L547); \"Every judgment call is a named entry in PARAMS with the evidence it rests on beside it.\" (code block 44 L4658); \"`r_fit` is a weighted mean of the quasi-Poisson fits of §3.2 across seven windows.\" (explanation L363)",
+        "uncertainty_methods": "\"Every figure is a quantile of the simulated joint\" … \"distribution, written by the generator.\" (explanation L138–139); \"window total ~ NegBin(mean, k = `K_DAY_CASES`(30) × n_days) for cases\" (explanation L609); \"Student-t(4) tails (`RHO_EPS_DF = 4.0`)\" (explanation L617); \"`REGIME_SHIFT_SD` goes 0.050 → **0.075**\" (explanation L922); \"their 90% bands too narrow — the finding that drove §4.4.\" (explanation L865)",
+        "computation": "\"**No value in the CSV was typed by hand.** Every figure is a quantile of the simulated joint\" … \"distribution, written by the generator.\" (explanation L138–139); \"mean_d = rho_path * mean_d_base * dev ** P[\"DEATH_CASE_NOISE_SHARE\"]\" (code block 44 L5128); \"new_d = _nbinom(rng, np.maximum(mean_d, 1e-6), kd)\" (code block 44 L5130); \"v = np.percentile(col, nm.QPCT)\" (code block 41 L3944)",
+        "spatial_information": "\"It is the structural counterpart of the staggered provincial epidemics\" (explanation L591); \"eight provinces\" … \"and 67 health zones affected\" (explanation L593–594); \"this is used as a reason **not to apply a composition\" … \"correction in either direction**\" (explanation L303–304)"
+      },
+      "confidence": "high",
+      "notes": "Deaths use a contemporaneous, drifting death:case ratio applied to the upstream count-extrapolated case intensity, followed by shared case deviations, reporting mechanisms and negative-binomial draws; no multi-lag convolution or transmission model produces deaths. A recent-death baseline is used to calculate rho, rather than forming an independent extrapolated death path. All four horizons use this route. Parameters combine observed local case growth/dispersion and death:case ratios with selected weights, shrinkage, drift and uncertainty choices. L912–918 explicitly links death-weight and shrinkage changes partly to the prior submitted death forecast error; L919–923 links shared-regime dispersion to prior cumulative undercoverage. Intervals inherit the case simulation and add fat-tailed ratio slope/window noise; no diagnostic scenario in section 7.2 is used as an interval endpoint. Reporting adjustment is supported by \"Missed days are picked up by the following window\" (explanation L606) and \"**Bulk reclassification hazard** `0.0040`/day\" (explanation L619), with a death share documented at L621–622. Context adjustment enters uncertainty through access/strike/tracing conditions represented in the shared-regime term (L595–599) and response/security risks carried in dispersion (L722–728). Observed provincial epidemic heterogeneity informs upstream uncertainty, while current provincial incident ratios explicitly confirm no composition correction (L297–305). This is spatial_adjustment without a spatially structured model or a future geographic prediction. Papers provide methodological support or an expired comparison; no source parameter or attributed published implementation is adopted. The explicit explanation that the generator produced every submitted quantile corroborates saved code whose provenance alone would be insufficient. Cumulative deaths sum the same simulated increments."
+    }
+  ]
+}

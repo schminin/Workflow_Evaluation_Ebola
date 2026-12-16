@@ -1,0 +1,106 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "e26b36eaa6538f624ba1",
+  "input_file": "results/forecast_methods/inputs/2026-11-10/Codex_all-data_online_numbers_e26b36eaa6538f624ba1.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_context"
+        ],
+        "literature": [
+          {
+            "citation": "The 31 October Epistorm forecast",
+            "location": "explanation L52",
+            "use": "unclear"
+          },
+          {
+            "citation": "Bracher et al., published **12 February 2021**, [Evaluating epidemic forecasts in an interval format](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1008618)",
+            "location": "explanation L64",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"L = (0.75 W0 + 0.25 W1) / 7\" (explanation L109); \"g_short = log(W0/W1)\" (explanation L110); \"g = 0.5 (0.5 g_short + 0.5 g_long)\" (explanation L112); \"r(d) = L * exp(H(d) + additional_intervention_log_effect + additional_mobility_log_effect)\" (explanation L114)",
+        "parameter_selection": "\"g_short = log(W0/W1)\" (explanation L110); \"g_long = 0.5 log((W0+W1)/(W2+W3))\" (explanation L111); \"All judgment parameters are explicit in the code:\" (explanation L125); \"growth_shrinkage | 0.5 | Halve noisy growth extrapolation\" (explanation L134); \"log_sd_base\" (explanation L136); \"persistent_variance_fraction | 0.65\" (explanation L140)",
+        "uncertainty_methods": "\"new_mk = floor(B_mk * exp(shock_mk) + 0.5)\" (explanation L197); \"Marginal quantile q is sorted_values[ceil(q×N)−1]\" (explanation L203); \"Prior uncertainty floors and dependence are retained because the small comparison does not justify narrowing them\" (explanation L102); \"Floors preserve allowance for reporting disruptions\" (explanation L155)",
+        "computation": "\"increments[m]=math.floor(fits[m]['base'][k]*math.exp(shock)+0.5)\" (code block 13 L601); \"quantiles[m][t].append([xs[math.ceil(q*paths)-1] for q in PROBS])\" (code block 13 L618); \"The script creates the CSV, this reasoning\" (explanation L104); \"All counts are reproducible from the code and reference-series hash.\" (explanation L224)",
+        "spatial_information": "\"Ituri, North Kivu, Haut-Uele, Tshopo and Nord Ubangi remain labelled active\" (explanation L46); \"Local improvement does not establish a national effect size.\" (explanation L46); \"No national mobility coefficient is identifiable, so its additional log effect is zero.\" (explanation L66)"
+      },
+      "confidence": "high",
+      "notes": "Both metrics project their own weighted recent observed levels by damped growth ratios. The explanation calls this statistical, but no fitted regression/phenomenological prediction or transmission model supplies the central path; the codebook therefore gives count_extrapolation. Parameters combine reproducible observed growth with explicitly judgemental shrinkage, damping, level weights, dispersion floors and dependence. Retrospective RMSE is checked but all final scales are floor-dominated (L157–166); error_calibrated instead records the explicit retention of prior widths after the partial prior-trajectory comparison (L99–102), which also supports previous_forecast_scoring. This partial check is not a completed-endpoint score. Reporting-risk floors explicitly cover delays/disruptions (L136, L155), supporting reporting_adjustment; no added intervention or mobility central effect is imposed (L70). Deaths use their own level/trend, not a CFR conversion (L95). Bracher is used for validation alone, with no demonstrated consequence for the final forecast construction. Epistorm is a dated external forecast page used solely for its target definition; its status as a scientific modelling publication is unresolved (use unclear), and no numerical projection or correction is transferred (L52). All shown arithmetic and sampling are linked to the generating script and final CSV."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_context"
+        ],
+        "literature": [
+          {
+            "citation": "The 31 October Epistorm forecast",
+            "location": "explanation L52",
+            "use": "unclear"
+          },
+          {
+            "citation": "Bracher et al., published **12 February 2021**, [Evaluating epidemic forecasts in an interval format](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1008618)",
+            "location": "explanation L64",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"L = (0.75 W0 + 0.25 W1) / 7\" (explanation L109); \"g_short = log(W0/W1)\" (explanation L110); \"g = 0.5 (0.5 g_short + 0.5 g_long)\" (explanation L112); \"r(d) = L * exp(H(d) + additional_intervention_log_effect + additional_mobility_log_effect)\" (explanation L114)",
+        "parameter_selection": "\"g_short = log(W0/W1)\" (explanation L110); \"g_long = 0.5 log((W0+W1)/(W2+W3))\" (explanation L111); \"All judgment parameters are explicit in the code:\" (explanation L125); \"growth_shrinkage | 0.5 | Halve noisy growth extrapolation\" (explanation L134); \"log_sd_base\" (explanation L136); \"persistent_variance_fraction | 0.65\" (explanation L140)",
+        "uncertainty_methods": "\"new_mk = floor(B_mk * exp(shock_mk) + 0.5)\" (explanation L197); \"Marginal quantile q is sorted_values[ceil(q×N)−1]\" (explanation L203); \"Prior uncertainty floors and dependence are retained because the small comparison does not justify narrowing them\" (explanation L102); \"Floors preserve allowance for reporting disruptions\" (explanation L155)",
+        "computation": "\"increments[m]=math.floor(fits[m]['base'][k]*math.exp(shock)+0.5)\" (code block 13 L601); \"quantiles[m][t].append([xs[math.ceil(q*paths)-1] for q in PROBS])\" (code block 13 L618); \"The script creates the CSV, this reasoning\" (explanation L104); \"All counts are reproducible from the code and reference-series hash.\" (explanation L224)",
+        "spatial_information": "\"Ituri, North Kivu, Haut-Uele, Tshopo and Nord Ubangi remain labelled active\" (explanation L46); \"Local improvement does not establish a national effect size.\" (explanation L46); \"No national mobility coefficient is identifiable, so its additional log effect is zero.\" (explanation L66)"
+      },
+      "confidence": "high",
+      "notes": "Both metrics project their own weighted recent observed levels by damped growth ratios. The explanation calls this statistical, but no fitted regression/phenomenological prediction or transmission model supplies the central path; the codebook therefore gives count_extrapolation. Parameters combine reproducible observed growth with explicitly judgemental shrinkage, damping, level weights, dispersion floors and dependence. Retrospective RMSE is checked but all final scales are floor-dominated (L157–166); error_calibrated instead records the explicit retention of prior widths after the partial prior-trajectory comparison (L99–102), which also supports previous_forecast_scoring. This partial check is not a completed-endpoint score. Reporting-risk floors explicitly cover delays/disruptions (L136, L155), supporting reporting_adjustment; no added intervention or mobility central effect is imposed (L70). Deaths use their own level/trend, not a CFR conversion (L95). Bracher is used for validation alone, with no demonstrated consequence for the final forecast construction. Epistorm is a dated external forecast page used solely for its target definition; its status as a scientific modelling publication is unresolved (use unclear), and no numerical projection or correction is transferred (L52). All shown arithmetic and sampling are linked to the generating script and final CSV."
+    }
+  ]
+}

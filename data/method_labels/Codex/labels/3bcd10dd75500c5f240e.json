@@ -1,0 +1,72 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "3bcd10dd75500c5f240e",
+  "input_file": "results/forecast_methods/inputs/2026-11-03/Claude_counts-report-summaries_online_numbers_3bcd10dd75500c5f240e.md",
+  "labelled_by": "GPT-6.2 Sol (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "statistical_model",
+      "central_method_other": ["count_extrapolation"],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": ["distributional", "simulation", "scenario", "judgemental", "error_calibrated"],
+      "computation": "code",
+      "flags": ["reporting_adjustment", "context_adjustment", "previous_forecast_scoring", "external_model_reference"],
+      "misc": {
+        "spatial_information": ["spatial_model", "spatial_adjustment"],
+        "literature": [
+          {"citation": "\"How Predictable Was the 2026 Bundibugyo Virus Disease Outbreak? A Rolling-Origin Evaluation …\", medRxiv preprint 2026.07.28.26359159", "location": "explanation L125", "use": "mentioned_only"},
+          {"citation": "CDC, \"Modeled Scenario Projections for the Ebola Disease Outbreak Caused by Bundibugyo Virus, 2026\", MMWR 75(22)", "location": "explanation L127", "use": "mentioned_only"},
+          {"citation": "Research Square preprint, SEIDR model of the 2026 BDBV outbreak", "location": "explanation L128", "use": "mentioned_only"},
+          {"citation": "Funk et al., \"Assessing the performance of real-time epidemic forecasts: Ebola in Western Area, Sierra Leone, 2014–15\", PLOS Comput Biol 2019", "location": "explanation L129", "use": "mentioned_only"},
+          {"citation": "\"Recalibrating probabilistic forecasts of epidemics\", PLOS Comput Biol 2022", "location": "explanation L130", "use": "implemented"},
+          {"citation": "Acklam-style inverse normal", "location": "code block 35 L2475", "use": "unclear"}
+        ]
+      },
+      "evidence": {
+        "central_method": "“L0 = (1 - LEVEL_BLEND_PREV) * W0 + LEVEL_BLEND_PREV * (W1 * math.exp(G_CEN))” (code block 50 L4326). “The damped trend is applied continuously” (explanation L588). “median-moving terms account for the gap” (explanation L617). “the **case backlog mixture**” (explanation L620). “NC = [tidy(recal(quantiles(new_c[k]))) for k in range(4)]” (code block 50 L4506).",
+        "parameter_selection": "“The weights are the central judgement call of this run.” (explanation L567). “G_OLS = sum(b / (se * se) for b, se in ols) / wsum” (code block 50 L3949). “The intervals are narrowed only slightly.” (explanation L703). “Only `CAL_APPLY = 0.30` of that is” (explanation L705). “kept at the previous … run's value for continuity rather than retuned.” (code block 50 L3620). “weekly probability is kept at the previous run's modest value” (code block 50 L3767). ABSENT: The original source of the retained level blend and backlog probability is missing from the explanation and the generating script’s parameter section.",
+        "uncertainty_methods": "“One joint predictive distribution: **150 000 Monte-Carlo paths**” (explanation L721). “**per-window publication shock** (`SD_REPORT`) and **negative-binomial reporting noise**” (explanation L733). “Non-pharmaceutical response: now a modest *control* tilt rather than an expansion tilt” (explanation L527). “`CAL` rescales each quantile's distance from the median” (explanation L709).",
+        "computation": "“Every value in the CSV is produced by that script” (explanation L52). “mc = A0 * rep * sum(lam[WSTART[k] - 1:DAYS[k]])” (code block 50 L4442). “NC = [tidy(recal(quantiles(new_c[k]))) for k in range(4)]” (code block 50 L4506).",
+        "spatial_information": "“Each component gets its own 3-week log-linear slope” (explanation L323). “proj_total = proj + pool * math.exp(PROV_DAMP * G_TOP)” (code block 50 L4074). “**The regime tilt is flipped from expansion to control**” (explanation L691). “because the alert backlog that justified the expansion tilt has … cleared and the epicentre has turned down” (explanation L692)."
+      },
+      "confidence": "low",
+      "notes": "Across all four horizons, growth estimates from fitted slopes and historical ratios are blended and damped, then applied to recent observed levels. The published medians come from the stochastic forecast, with a reporting-backlog mixture that changes the medians relative to the shock-free count extrapolation (explanation L613–L623). Province-level projections are aggregated into one growth input, and recent local trends also set regime weights (explanation L312–L343, L691–L694). The historical trends and coverage component are data-derived, and the growth blend, damping and partial recalibration use judgement. Low confidence reflects the unspecified original provenance of the retained level blend and backlog probability. The control-tilted response scenarios and publication shocks support the context and reporting flags (explanation L527–L547, L731–L739). Earlier forecasts were scored and their coverage changes both metrics’ widths (explanation L629–L715). External model results support qualitative choices about trend, scenarios and weighting (explanation L125–L129, L850–L859). The saved script matches the final explanation’s expanded fit windows (code block 38 L2893–L2929 and code block 50 L3653–L3654)."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "statistical_model",
+      "central_method_other": ["count_extrapolation"],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": ["distributional", "simulation", "scenario", "judgemental", "error_calibrated"],
+      "computation": "code",
+      "flags": ["cfr_based_deaths", "reporting_adjustment", "context_adjustment", "previous_forecast_scoring", "external_model_reference"],
+      "misc": {
+        "spatial_information": ["spatial_model", "spatial_adjustment", "spatial_prediction"],
+        "literature": [
+          {"citation": "\"How Predictable Was the 2026 Bundibugyo Virus Disease Outbreak? A Rolling-Origin Evaluation …\", medRxiv preprint 2026.07.28.26359159", "location": "explanation L125", "use": "mentioned_only"},
+          {"citation": "CDC, \"Modeled Scenario Projections for the Ebola Disease Outbreak Caused by Bundibugyo Virus, 2026\", MMWR 75(22)", "location": "explanation L127", "use": "mentioned_only"},
+          {"citation": "Research Square preprint, SEIDR model of the 2026 BDBV outbreak", "location": "explanation L128", "use": "mentioned_only"},
+          {"citation": "Funk et al., \"Assessing the performance of real-time epidemic forecasts: Ebola in Western Area, Sierra Leone, 2014–15\", PLOS Comput Biol 2019", "location": "explanation L129", "use": "mentioned_only"},
+          {"citation": "\"Recalibrating probabilistic forecasts of epidemics\", PLOS Comput Biol 2022", "location": "explanation L130", "use": "implemented"},
+          {"citation": "Acklam-style inverse normal", "location": "code block 35 L2475", "use": "unclear"}
+        ]
+      },
+      "evidence": {
+        "central_method": "“L0 = (1 - LEVEL_BLEND_PREV) * W0 + LEVEL_BLEND_PREV * (W1 * math.exp(G_CEN))” (code block 50 L4326). “base += PSI_LAG_W * a + (1 - PSI_LAG_W) * b2” (code block 50 L4447). “md = psi * base” (code block 50 L4454). “the **harmonisation mixture** on deaths” (explanation L623). “ND = [tidy(recal(quantiles(new_d[k]))) for k in range(4)]” (code block 50 L4507).",
+        "parameter_selection": "“The weights are the central judgement call of this run.” (explanation L567). “PSI.append((hi, WDm[hi], base, WDm[hi] / base))” (code block 50 L4159). “linear level+trend fit over the last 6 weeks, evaluated at the anchor week” (explanation L430). “The harmonisation probability is a judgement, not a measurement” (explanation L860). “Only `CAL_APPLY = 0.30` of that is” (explanation L705). “kept at the previous … run's value for continuity rather than retuned.” (code block 50 L3620). “weekly probability is kept at the previous run's modest value” (code block 50 L3767). ABSENT: The original source of the level blend and shared backlog probability is missing from the explanation and the generating script’s parameter section.",
+        "uncertainty_methods": "“One joint predictive distribution: **150 000 Monte-Carlo paths**” (explanation L721). “**per-window publication shock** (`SD_REPORT`) and **negative-binomial reporting noise**” (explanation L733). “the **backlog** and **harmonisation** events” (explanation L737). “The harmonisation probability is a judgement, not a measurement” (explanation L860). “`CAL` rescales each quantile's distance from the median” (explanation L709).",
+        "computation": "“Every value in the CSV is produced by that script” (explanation L52). “md = psi * base” (code block 50 L4454). “d_ += harm_amt” (code block 50 L4463). “ND = [tidy(recal(quantiles(new_d[k]))) for k in range(4)]” (code block 50 L4507).",
+        "spatial_information": "“proj_total = proj + pool * math.exp(PROV_DAMP * G_TOP)” (code block 50 L4074). “national ψ′ is a case-share-weighted mix of provincial ratios” (explanation L443). “Nord-Kivu overtakes Ituri inside the forecast … window on this path” (explanation L337). “it is the reason §7 carries a positive … provincial-mix drift.” (explanation L340)."
+      },
+      "confidence": "low",
+      "notes": "At all four horizons the deaths model applies a drifting reported fatality factor to a distributed lag of contemporaneous and earlier case intensities. It inherits the underlying observed-count extrapolation from cases. The submitted medians also reflect reporting-backlog and harmonisation draws inside the model (explanation L601–L623 and code block 50 L4440–L4468). Data-derived inputs include the fitted fatality trend, observed provincial composition and calibration coverage. Judgement sets the mixture weights, damping and reporting scenarios. Low confidence reflects the missing original provenance of the inherited level blend and shared backlog probability. Deaths inherit the provincial model and context and external-model influences through cases. Recent provincial case shares set the fatality drift, and the projected change in relative provincial incidence explicitly supports its sign (explanation L337–L343, L440–L448). Scoring informs the shared interval width factor (explanation L629–L715). The saved script uses the harmonisation dispersion in the final explanation (explanation L489 and code block 50 L3791), superseding the earlier draft at code block 35 L1998."
+    }
+  ]
+}

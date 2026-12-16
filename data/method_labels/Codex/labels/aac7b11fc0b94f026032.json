@@ -1,0 +1,147 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "aac7b11fc0b94f026032",
+  "input_file": "results/forecast_methods/inputs/2026-11-10/Claude_all-data_online_numbers_aac7b11fc0b94f026032.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "scenario",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_model",
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "non-peer-reviewed phylodynamic update of 5 November",
+            "location": "explanation L89",
+            "use": "unclear"
+          },
+          {
+            "citation": "**CDC scenario assessment of 2 November**",
+            "location": "explanation L92",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Chowell, Tariq & Hyman, *BMC Medicine* 2019;17:164",
+            "location": "explanation L103",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Roosa et al., *J R Soc Interface* 2020;17:20200447",
+            "location": "explanation L104",
+            "use": "implemented"
+          },
+          {
+            "citation": "Worden et al., *PLoS NTD* 2019;13(8):e0007512",
+            "location": "explanation L105",
+            "use": "implemented"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"lv = sum(w * (math.log(v) + r_detrend * k)\" (code block 42 L4046); \"L[p] = math.exp(lv)\" (code block 42 L4048); \"cc = {p: block_integral(lam[p], rr[p], dw) * DOW_MULT[h] for p in PROVS}\" (code block 42 L4078); \"central.append(sum(cc.values()))\" (code block 42 L4080); \"lam[p] *= math.exp(rr[p] * dw)\" (code block 42 L4082); \"rr[p]  *= PHI[p] ** dw\" (code block 42 L4083)",
+        "parameter_selection": "\"rhat   = RATE_BLEND_W[0] * slope2 + RATE_BLEND_W[1] * slope4 + RATE_BLEND_W[2] * af\" (code block 42 L4032); \"r      = SHRINK[p] * rhat\" (code block 42 L4033); \"* **Ituri 0.45** (down from 0.55). The decline is unanimous across three estimators, which argues\" (explanation L422); \"less disease.* Just under half the measured fall is carried.\" (explanation L426); \"5. **An explicit width calibration** against the scored rms log error by horizon (§9). This is the\" (explanation L224)",
+        "uncertainty_methods": "\"All sixteen rows come from **one** simulation of 400,000 joint paths (seed 20261110).\" (explanation L568); \"v = np.maximum.accumulate(np.percentile(sample, QP))\" (code block 42 L4290); \"r = np.clip(rng.normal(CENTRAL_R[p_], RATE_SD[p_] * rate_scale, n) + eps_common,\" (code block 42 L4107); \"`WIDTH_TARGET_LOGSD = (0.190, 0.265, 0.315, 0.365)`\" (explanation L585); \"vector. The target is the **scored rms log error of the published median by horizon** (§2.2):\" (explanation L583); \"| **A1** | transient reporting suppression, not given back | 0.30 per block | ×U(0.82, 0.97) on the national block |\" (explanation L377)",
+        "computation": "\"No forecast value is typed into any script. Every published number is produced by\" (explanation L118); \"`..._model.py` from named constants.\" (explanation L119); \"comp_blk[p_] = lam_p[p_] * (np.exp(safe * dw) - 1.0) / safe * DOW_MULT[h]\" (code block 42 L4135); \"v = np.maximum.accumulate(np.percentile(sample, QP))\" (code block 42 L4290)",
+        "spatial_information": "\"cc = {p: block_integral(lam[p], rr[p], dw) * DOW_MULT[h] for p in PROVS}\" (code block 42 L4078); \"central.append(sum(cc.values()))\" (code block 42 L4080); \"* **Other 0.00 with a +0.020 floor** — the geographic frontier has not closed; Nord-Ubangi and\" (explanation L440); \"Sud-Ubangi were still transmitting no alert data at all in the anchor week.\" (explanation L441)"
+      },
+      "confidence": "high",
+      "notes": "Cases use geometric weighted recent observed provincial levels, multiplied through integrated growth factors whose rates are estimated separately and then shrunk/damped; the fitted regressions supply growth rates, not their fitted intercept/prediction paths. This is count_extrapolation under A. The five provincial projections are summed (spatial_model), and affected frontier areas explicitly motivate a positive floor (spatial_adjustment). Central and interval parameters combine data-derived rates/day-of-week factors/error fits with chosen EWMA weights, shrinkage, damping, noise, floors and reporting/control scenario probabilities. Normal/lognormal and uniform draws plus Bernoulli event scenarios generate marginal percentiles, with no independent directly chosen output medians. The code patch chain establishes the final A8 values 0.25/1.03–1.20/1.5–1.9 and placement before re-centring; saved final code block 42 agrees. Named A1–A7 reporting events affect the distribution; A8 models control deterioration: \"**control degradation (upward, +2…+4 only)**\" (explanation L384). Prior errors fit interval scales (L580–L605). External model reference: \"a **CDC scenario assessment of 2 November**\" (explanation L92), used as \"qualitative corroboration\" (L98) of the near-flat path. Chowell supplies loose framework inspiration, whereas Roosa's damped growth and Worden's Monte-Carlo percentile method are attributed in code block 42 L3706–L3709 and implemented at L4082–L4083 and L4276–L4290. The phylodynamic update is conservatively listed with unclear publication identity; the dashboard itself is excluded. Its qualitative comparison and the CDC assessment supply no numerical parameter."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "statistical_model",
+      "central_method_other": [
+        "count_extrapolation"
+      ],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "scenario",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "flags": [
+        "cfr_based_deaths",
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_model",
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "non-peer-reviewed phylodynamic update of 5 November",
+            "location": "explanation L89",
+            "use": "unclear"
+          },
+          {
+            "citation": "**CDC scenario assessment of 2 November**",
+            "location": "explanation L92",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Chowell, Tariq & Hyman, *BMC Medicine* 2019;17:164",
+            "location": "explanation L103",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Roosa et al., *J R Soc Interface* 2020;17:20200447",
+            "location": "explanation L104",
+            "use": "implemented"
+          },
+          {
+            "citation": "Worden et al., *PLoS NTD* 2019;13(8):e0007512",
+            "location": "explanation L105",
+            "use": "implemented"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"lagged = LAG_W_CURRENT * weekly_equiv[:, h] + LAG_W_PREV * prev_week\" (code block 42 L4211); \"new_deaths[:, h] = kap * lagged * (BLOCK_DAYS[h] / 7.0)\" (code block 42 L4212); \"prev_week = weekly_equiv[:, h]\" (code block 42 L4213); \"cc = {p: block_integral(lam[p], rr[p], dw) * DOW_MULT[h] for p in PROVS}\" (code block 42 L4078); \"lam[p] *= math.exp(rr[p] * dw)\" (code block 42 L4082)",
+        "parameter_selection": "\"| **mean6** | **0.0757** | **0.0649** | −0.0071 | **0.49773** |\" (explanation L516); \"`mean6` wins on both criteria, so **κ = 0.49773**.\" (explanation L527); \"**`LAG_W_CURRENT = 0.78`, `LAG_W_PREV = 0.22`** (0.80/0.20 last round — the community share fell).\" (explanation L540); \"rhat   = RATE_BLEND_W[0] * slope2 + RATE_BLEND_W[1] * slope4 + RATE_BLEND_W[2] * af\" (code block 42 L4032); \"r      = SHRINK[p] * rhat\" (code block 42 L4033); \"5. **An explicit width calibration** against the scored rms log error by horizon (§9). This is the\" (explanation L224)",
+        "uncertainty_methods": "\"All sixteen rows come from **one** simulation of 400,000 joint paths (seed 20261110).\" (explanation L568); \"v = np.maximum.accumulate(np.percentile(sample, QP))\" (code block 42 L4290); \"r = np.clip(rng.normal(CENTRAL_R[p_], RATE_SD[p_] * rate_scale, n) + eps_common,\" (code block 42 L4107); \"`WIDTH_TARGET_LOGSD = (0.190, 0.265, 0.315, 0.365)`\" (explanation L585); \"vector. The target is the **scored rms log error of the published median by horizon** (§2.2):\" (explanation L583); \"| **A1** | transient reporting suppression, not given back | 0.30 per block | ×U(0.82, 0.97) on the national block |\" (explanation L377); \"kap = np.clip(kap * np.exp(rng.normal(0.0, KAPPA_RW_SD * math.sqrt(BLOCK_DAYS[h] / 7.0), n)),\" (code block 42 L4208)",
+        "computation": "\"No forecast value is typed into any script. Every published number is produced by\" (explanation L118); \"`..._model.py` from named constants.\" (explanation L119); \"comp_blk[p_] = lam_p[p_] * (np.exp(safe * dw) - 1.0) / safe * DOW_MULT[h]\" (code block 42 L4135); \"v = np.maximum.accumulate(np.percentile(sample, QP))\" (code block 42 L4290); \"new_deaths[:, h] = kap * lagged * (BLOCK_DAYS[h] / 7.0)\" (code block 42 L4212)",
+        "spatial_information": "\"cc = {p: block_integral(lam[p], rr[p], dw) * DOW_MULT[h] for p in PROVS}\" (code block 42 L4078); \"central.append(sum(cc.values()))\" (code block 42 L4080); \"* **Other 0.00 with a +0.020 floor** — the geographic frontier has not closed; Nord-Ubangi and\" (explanation L440); \"Sud-Ubangi were still transmitting no alert data at all in the anchor week.\" (explanation L441)"
+      },
+      "confidence": "high",
+      "notes": "Deaths are a two-lag weighted conversion of the in-run case paths (0.78 contemporaneous and 0.22 previous block), so A specifies statistical_model rather than single-lag ratio_extrapolation. Kappa is still a CFR route and is backtest-selected mean6 of observed weekly death/case ratios. Lag weights are contextually selected from the observed community share with an allowance for same-block facility deaths; kappa dispersion is assumed under named judgement calls. All case parameters, geography, scenarios and interval error calibration feed deaths. Cases use geometric weighted recent observed provincial levels, multiplied through integrated growth factors whose rates are estimated separately and then shrunk/damped; the fitted regressions supply growth rates, not their fitted intercept/prediction paths. This is count_extrapolation under A. The five provincial projections are summed (spatial_model), and affected frontier areas explicitly motivate a positive floor (spatial_adjustment). Central and interval parameters combine data-derived rates/day-of-week factors/error fits with chosen EWMA weights, shrinkage, damping, noise, floors and reporting/control scenario probabilities. Normal/lognormal and uniform draws plus Bernoulli event scenarios generate marginal percentiles, with no independent directly chosen output medians. The code patch chain establishes the final A8 values 0.25/1.03–1.20/1.5–1.9 and placement before re-centring; saved final code block 42 agrees. Named A1–A7 reporting events affect the distribution; A8 models control deterioration: \"**control degradation (upward, +2…+4 only)**\" (explanation L384). Prior errors fit interval scales (L580–L605). External model reference: \"a **CDC scenario assessment of 2 November**\" (explanation L92), used as \"qualitative corroboration\" (L98) of the near-flat path. Chowell supplies loose framework inspiration, whereas Roosa's damped growth and Worden's Monte-Carlo percentile method are attributed in code block 42 L3706–L3709 and implemented at L4082–L4083 and L4276–L4290. The phylodynamic update is conservatively listed with unclear publication identity; the dashboard itself is excluded. Its qualitative comparison and the CDC assessment supply no numerical parameter."
+    }
+  ]
+}

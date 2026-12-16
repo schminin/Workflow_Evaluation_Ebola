@@ -1,0 +1,115 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "93a6857df7f3bd31eff6",
+  "input_file": "results/forecast_methods/inputs/2026-11-03/Claude_counts_online_all_93a6857df7f3bd31eff6.md",
+  "labelled_by": "GPT-6",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "scenario",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "misc": {
+        "spatial_information": [
+          "spatial_model",
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "WHO, *Rapid Risk Assessment — Ebola disease caused by\n    Bundibugyo virus, DRC, v4*",
+            "location": "explanation L246",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Dalziel et al. (2018)",
+            "location": "explanation L254",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "confidence": "high",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "evidence": {
+        "central_method": "\"R_CENTRAL = [S_ITURI_M*G_ITURI**k + (1-S_ITURI_M-S_OTHER_M)*G_NKIVU**k + S_OTHER_M*G_OTHER**k\" (code block 14 L3772); \"CENTRAL_WK_C = [L0_CASES*(R**W_BLOC) for R in R_CENTRAL]\" (code block 14 L3774)",
+        "parameter_selection": "\"**Measured bloc weekly ratios**\" (explanation L564); \"**Ituri 0.912 · Nord-Kivu 1.170 · other 1.386**\" (explanation L565); \"**g_Ituri = 0.955 (sd 0.080)**, **g_NKivu = 1.080 (sd 0.095)**, **g_other = 1.060 (sd 0.150)**\" (explanation L573); \"# ---- JUDGMENT CALL: estimator weights (backtested over 12 Saturday origins) ----------\" (code block 14 L3590)",
+        "uncertainty_methods": "\"Regime shocks\" (explanation L643); \"**13%** of blocks get a multiplicative shock\" (explanation L652); \"The targets are set from the scoring record, not emergent.\" (explanation L765); \"paths = simulate(N_FULL, tuple(widen_c), tuple(widen_d), tuple(align_c), tuple(align_d))\" (code block 14 L3792); \"q = mono_int([qtl(series[k], p) for p in QL], floor=(0 if typ == \"new\" else anchor))\" (code block 14 L3817)",
+        "computation": "\"CENTRAL_WK_C = [L0_CASES*(R**W_BLOC) for R in R_CENTRAL]\" (code block 14 L3774); \"c = pois(lam_c); d = pois(lam_d)\" (code block 14 L3754); \"Every published value is produced by\" (explanation L1454); \"`reasoning/code/all_forecast_full_2026-11-03.py` from the named parameters documented above\" (explanation L1455)",
+        "spatial_information": "\"R_CENTRAL = [S_ITURI_M*G_ITURI**k + (1-S_ITURI_M-S_OTHER_M)*G_NKIVU**k + S_OTHER_M*G_OTHER**k\" (code block 14 L3772); \"The measured ratios are shrunk — but less hard than in any previous round.\" (explanation L567); \"it is priced only through `g_NKivu = 1.080`\" (explanation L809)"
+      },
+      "notes": "All four central horizons extrapolate own case counts by provincial count-growth factors, geometrically shrunk toward flat persistence; distinct geographic units share the same count_extrapolation method family. The pilot align operation corrects the Monte Carlo medians back to that documented count path, rather than replacing it with chosen output medians or adding a separate ratio method. Parameter sources combine observed provincial shares/growth, weekday factors and prior forecast errors with selected recency/bloc blend weights, damping/attractors, variances, regime/reporting shock probabilities, calibration inflation and dependence. Explicit up/down/stable regime and backlog/gap branches enter the sampled uncertainty mixture, alongside normal/lognormal/uniform and Poisson components; simulation quantiles provide all published bands. The prior-error record changes level construction and narrows target widths (L364–L395, L765–L772), hence error_calibrated. Reporting artifacts and movement/control effects affect inputs or uncertainty (L652–L654, L784–L812). Spatial_model records the provincial sum; observed composition and geography change growth/shock parameters. No explicit prediction of expansion to named new areas is needed to generate this path. Code block 7 documents replacing the earlier Mon–Sun estimator alignment/targets; the final saved block 14 matches the explanation and is linked to published generation at L1454–L1456. The WHO risk-assessment report and Dalziel paper serve other tasks; stable ascertainment means their reporting-rate level does not scale numbers (L1338–L1341). No cited scientific publication is implemented for numbers."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "scenario",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "misc": {
+        "spatial_information": [
+          "spatial_model",
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "WHO, *Rapid Risk Assessment — Ebola disease caused by\n    Bundibugyo virus, DRC, v4*",
+            "location": "explanation L246",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Dalziel et al. (2018)",
+            "location": "explanation L254",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "confidence": "high",
+      "metric": "deaths",
+      "central_method": "ratio_extrapolation",
+      "central_method_other": [
+        "count_extrapolation"
+      ],
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "cfr_based_deaths"
+      ],
+      "evidence": {
+        "central_method": "\"RHO_CENTRAL  = [DC_TARGET_M + (DC_NOW-DC_TARGET_M)*(DC_PHI_M**k) for k in (1,2,3,4)]\" (code block 14 L3775); \"CENTRAL_WK_D = [c*r for c, r in zip(CENTRAL_WK_C, RHO_CENTRAL)]\" (code block 14 L3776); \"CENTRAL_WK_C = [L0_CASES*(R**W_BLOC) for R in R_CENTRAL]\" (code block 14 L3774)",
+        "parameter_selection": "\"**β = 0.193, long run 0.5054, residual log-sd 0.0765**\" (explanation L514); \"**DC_NOW = 0.52749**\" (explanation L527); \"**φ ~ N(0.35, 0.25) clipped to [0,1]**\" (explanation L528); \"Both scalars are computed by the script from the pilots, not typed in.\" (explanation L684)",
+        "uncertainty_methods": "\"times `LogNormal(0, 0.055)` per block\" (explanation L657); \"With probability **0.07 per block**\" (explanation L663); \"reported deaths are shifted by **±Uniform(60, 280)**\" (explanation L664); \"The targets are set from the scoring record, not emergent.\" (explanation L765); \"new_d = [sorted(p[3][k] for p in paths) for k in range(4)]\" (code block 14 L3800)",
+        "computation": "\"lvl_d_rep = lvl_c_rep*rho*align_d[k-1]*math.exp(widen_d[k-1]*wz_d)\" (code block 14 L3751); \"c = pois(lam_c); d = pois(lam_d)\" (code block 14 L3754); \"Every published value is produced by\" (explanation L1454); \"`reasoning/code/all_forecast_full_2026-11-03.py` from the named parameters documented above\" (explanation L1455)",
+        "spatial_information": "\"R_CENTRAL = [S_ITURI_M*G_ITURI**k + (1-S_ITURI_M-S_OTHER_M)*G_NKIVU**k + S_OTHER_M*G_OTHER**k\" (code block 14 L3772); \"CENTRAL_WK_D = [c*r for c, r in zip(CENTRAL_WK_C, RHO_CENTRAL)]\" (code block 14 L3776); \"The national step was an Ituri\" (explanation L521); \"phenomenon and it is Ituri that is normalising.\" (explanation L522)"
+      },
+      "notes": "Every central death horizon converts the spatially aggregated count-extrapolated case path using a mean-reverting reported CFR. The AR(1) fit supplies a CFR target/reversion reference, not a separate multivariate or delay-convolution death forecast; parameter provenance records it as data-derived. The final ratio procedure also includes documented pilot alignment and additive reporting revisions, with alignment restoring its central path. Data-derived blended CFR, fitted/observed ratio reversion, weekday factors and upstream case/error inputs combine with selected shrinkage distributions, noise/floors, revision probabilities/magnitudes, calibration targets and upstream judgemental parameters. Parametric Monte Carlo plus explicit regime/reporting/revision branches generates the endpoints; prior errors justify narrower death targets and the upstream case calibration (L390–L395, L765–L772). Spatial_model and observed spatial adjustment propagate through the case forecast, while Ituri's observed ratio normalisation supports death reversion (L520–L531). Context movement restrictions feed the case growth factor. Dalziel and the WHO risk report are mentioned for other tasks; the separate ascertainment and delay models do not numerically construct numbers. Earlier code versions are explicitly patched to the documented final alignment; the saved explanation identifies block 14's script as producing all published values."
+    }
+  ]
+}

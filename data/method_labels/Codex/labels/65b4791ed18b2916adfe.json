@@ -1,0 +1,93 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "65b4791ed18b2916adfe",
+  "input_file": "results/forecast_methods/inputs/2026-11-17/Codex_all-data_offline_numbers_65b4791ed18b2916adfe.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "judgemental",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "mixed",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_context"
+        ],
+        "literature": [
+          {
+            "citation": "WHO/Imperial/INRB Rt, ascertainment and two-week projections,",
+            "location": "explanation L70",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"Weight the latest complete week twice and the preceding week once.\" (explanation L96); \"increments of three per day are judgmental, not inferred from Rt or a generation-time formula.\" (explanation L98); \"**65 × 8 = 520**, **68 × 7 = 476**, **71 × 7 = 497**, **74 × 7 = 518**\" (explanation L98)",
+        "parameter_selection": "\"This is a recency judgment, not a fitted optimal weight.\" (explanation L96); \"increments of three per day are judgmental, not inferred from Rt or a generation-time formula.\" (explanation L98); \"The probabilities, tails and interior spacings are explicit elicitation judgments.\" (explanation L116)",
+        "uncertainty_methods": "\"**20 paired paths, each with probability 5%**\" (explanation L112); \"The probabilities, tails and interior spacings are explicit elicitation judgments.\" (explanation L116); \"The exact interior integers are judgmental probability-grid choices, specified completely below;\" (explanation L118)",
+        "computation": "\"**65 × 8 = 520**, **68 × 7 = 476**, **71 × 7 = 497**, **74 × 7 = 518**\" (explanation L98); \"The exact interior integers are judgmental probability-grid choices, specified completely below;\" (explanation L118); \"All arithmetic, scenario construction, sorting and checks were done by hand.\" (explanation L39)",
+        "spatial_information": "\"Recent notifications establish continued domestic activity.\" (explanation L64); \"No current November mobility trend can be estimated defensibly, so mobility supplies context without a numerical rate multiplier.\" (explanation L71)"
+      },
+      "confidence": "high",
+      "notes": "All horizons extrapolate the weighted recent case level with the explicitly chosen +3/day increment per interval. The recent weighted observed level is an anchor; the explicitly selected recency weight and scenario probabilities are judgemental parameters. Computation is mixed: the weekly medians have explicit hand arithmetic, while new-count interval endpoints are directly supplied elicited path values; choosing a rank does not derive those values. Cumulative anchor additions add no computation family. The finite 20-path uncertainty mixture is scenario plus judgemental, without Monte Carlo or a parametric error law. Reporting and context adjustments enter its tails: \"Lower paths allow effective response, reduced activity or interrupted reporting; upper paths allow sustained adverse conditions and delayed-report catch-up.\" (explanation L116). The partial prior comparison explicitly confirms the near-term baseline: \"The partial diagnostic supports keeping the near-term baseline close to recent counts,\" (explanation L108). The independent modelling report supports the upward tilt and shared upper-tail risk, without transferring its values or a complete projection: \"Fresh modelling and strike evidence support the later upward tilt and somewhat heavier upper tails.\" (explanation L108). Its qualitative support is mentioned_only in F2. Domestic notifications and mobility are context, without an explicitly geographic numerical adjustment."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "mixed",
+      "central_method_other": [
+        "count_extrapolation",
+        "judgement"
+      ],
+      "parameter_selection": "judgemental",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "mixed",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_context"
+        ],
+        "literature": [
+          {
+            "citation": "WHO/Imperial/INRB Rt, ascertainment and two-week projections,",
+            "location": "explanation L70",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"Weight the latest complete week twice and the preceding week once.\" (explanation L96); \"Use daily marginal median rates **34, 34, 35, 36**, allowing a delayed and smaller central response to possible worsening conditions.\" (explanation L100); \"**34 × 8 = 272**, **34 × 7 = 238**, **35 × 7 = 245**, **36 × 7 = 252**\" (explanation L100)",
+        "parameter_selection": "\"This is a recency judgment, not a fitted optimal weight.\" (explanation L96); \"The probabilities, tails and interior spacings are explicit elicitation judgments.\" (explanation L116)",
+        "uncertainty_methods": "\"**20 paired paths, each with probability 5%**\" (explanation L112); \"The probabilities, tails and interior spacings are explicit elicitation judgments.\" (explanation L116); \"The exact interior integers are judgmental probability-grid choices, specified completely below;\" (explanation L118)",
+        "computation": "\"**34 × 8 = 272**, **34 × 7 = 238**, **35 × 7 = 245**, **36 × 7 = 252**\" (explanation L100); \"The exact interior integers are judgmental probability-grid choices, specified completely below;\" (explanation L118); \"All arithmetic, scenario construction, sorting and checks were done by hand.\" (explanation L39)",
+        "spatial_information": "\"Recent notifications establish continued domestic activity.\" (explanation L64); \"No current November mobility trend can be estimated defensibly, so mobility supplies context without a numerical rate multiplier.\" (explanation L71)"
+      },
+      "confidence": "high",
+      "notes": "+1/+2 carry forward the rounded recent observed death baseline (count_extrapolation). +3/+4 directly select daily medians 35/36 for a delayed response (judgement); no numerical increment rule is stated for those replacements. The explicit daily-to-interval arithmetic establishes computation for the medians; it does not turn the selected rates into a count extrapolation. Deaths are independent of case/CFR conversion. The recent weighted observed level is an anchor; the explicitly selected recency weight and scenario probabilities are judgemental parameters. Computation is mixed: the weekly medians have explicit hand arithmetic, while new-count interval endpoints are directly supplied elicited path values; choosing a rank does not derive those values. Cumulative anchor additions add no computation family. The finite 20-path uncertainty mixture is scenario plus judgemental, without Monte Carlo or a parametric error law. Reporting and context adjustments enter its tails: \"Lower paths allow effective response, reduced activity or interrupted reporting; upper paths allow sustained adverse conditions and delayed-report catch-up.\" (explanation L116). The partial prior comparison explicitly confirms the near-term baseline: \"The partial diagnostic supports keeping the near-term baseline close to recent counts,\" (explanation L108). The independent modelling report supports the upward tilt and shared upper-tail risk, without transferring its values or a complete projection: \"Fresh modelling and strike evidence support the later upward tilt and somewhat heavier upper tails.\" (explanation L108). Its qualitative support is mentioned_only in F2. Domestic notifications and mobility are context, without an explicitly geographic numerical adjustment."
+    }
+  ]
+}

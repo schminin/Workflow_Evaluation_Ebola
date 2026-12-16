@@ -1,0 +1,80 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "53fa5875144c21cd421f",
+  "input_file": "results/forecast_methods/inputs/2026-12-01/Claude_counts_online_numbers_53fa5875144c21cd421f.md",
+  "labelled_by": "Codex (GPT-6)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": ["data_derived", "judgemental"],
+      "uncertainty_methods": ["distributional", "simulation", "judgemental", "error_calibrated"],
+      "computation": "code",
+      "flags": ["reporting_adjustment", "previous_forecast_scoring", "external_model_reference"],
+      "misc": {
+        "spatial_information": ["spatial_adjustment"],
+        "literature": [
+          {
+            "citation": "medRxiv 10.64898/2026.07.28.26359159 — \"How Predictable Was the 2026 Bundibugyo Virus Disease Outbreak? A Rolling-Origin Evaluation of Short-Term Forecast Models\"",
+            "location": "explanation L131",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "CDC MMWR 75(22) — \"Modeled Scenario Projections for the Ebola Disease Outbreak Caused by Bundibugyo Virus, 2026\"",
+            "location": "explanation L132",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"return (series[hi] - series[lo]) / span if span > 0 else None\" (code block 34 L4002); \"rec = raw * math.exp(r0 * W / 2.0)\" (code block 34 L4086); \"L0 = (num / den if den > 0 else 1.0) * P.get(\"DIP_REBOUND_ADJ\", 1.0)\" (code block 34 L4089); \"inten = est[\"L0\"] * (lvl * regime)[:, None] * np.exp(drift + rw) * wd_c[None, :]\" (code block 34 L4144)",
+        "parameter_selection": "\"r = _qp_growth(cases, anchor, W)\" (code block 34 L4069); \"r0 = (1.0 - P[\"GROWTH_PERSISTENCE_WEIGHT\"]) * r_fit\" (code block 34 L4078); \"Holds (a) the named PARAMS block -- every judgment call in this forecast is one of these --\" (code block 34 L3719); \"C is taken rather than the grid optimum D.\" (explanation L668); \"K_DAY_CASES         = 27.0,         # [CHANGED 22 -> 27; evidence F] measured 17.8 / 24.1 /\" (code block 34 L3910)",
+        "uncertainty_methods": "\"Every figure is a marginal quantile of the simulated\" (explanation L154); \"(lognormal, `LEVEL_LOGSD` 0.060), a growth rate (`r0` + 0.0146 × standardised t(4)), a persistent\" (explanation L524); \"Three independent readings — the live\" (explanation L78); \"core spread block is cut by 15%, the\" (explanation L81); \"C is taken rather than the grid optimum D.\" (explanation L668); \"q = np.quantile(sim[key], QLEVELS, axis=0)\" (code block 34 L4235)",
+        "computation": "\"No value in the CSV was typed by hand.\" (explanation L154); \"sim = M.simulate(fr, est, n_paths=N_PATHS, seed=SEED)\" (code block 24 L3069); \"q = M.quantiles(sim)\" (code block 24 L3070); \"c = rng.negative_binomial(kk, p)\" (code block 34 L4188); \"q = np.quantile(sim[key], QLEVELS, axis=0)\" (code block 34 L4235); \"joint distribution produced by `numbers_forecast_2026-12-01.py`.\" (explanation L836)",
+        "spatial_information": "\"~0, but it is HELD at 0.65 for a fifth round on the same four arguments, all re-measured:\" (code block 34 L3780); \"NO PUBLISHED SOURCE CALLS A DECLINE.  ECDC's 2026-11-26 update reports 69 of 178\" (code block 34 L3790); \"health zones (68 a week earlier), contact follow-up 85.1% (up from 81.6%), and\" (code block 34 L3791)"
+      },
+      "confidence": "high",
+      "notes": "All four weekly case horizons extrapolate an equal-weight blend of recent observed case rates using a fitted, shrunk and damped growth rate; fitted intercepts do not supply the forecast level. Quasi-Poisson growth estimation is parameter fitting, not an additional statistical central forecast. Stochastic reporting corrections and counting noise yield the submitted marginal medians. Data-derived growth, observed dispersion and forecast-error measurements combine with expressly judgemental shrinkage/weights, uncertainty settings and reporting-hazard assumptions; the selected width candidate C deliberately stops short of the score optimum. The live record of 18 shipped rounds and rolling-origin replay jointly trigger narrower intervals (explanation L78–L84, L636–L675), establishing error calibration and previous_forecast_scoring. Reporting adjustments include persistent ascertainment/reporting shifts, window shocks, missed sitreps and bulk reclassification: \"Missed-sitrep and bulk-reclassification hazards are\" (explanation L530), \"applied last.\" (explanation L531). Observed health-zone expansion explicitly confirms retaining the trend shrinkage, so spatial_adjustment applies; there is no separate predicted-spread input. The MMWR model is an external comparison only: \"Its most optimistic scenarios have been overtaken by the realised trajectory.\" (explanation L132); this supports external_model_reference without a borrowed parameter or central projection. Both publications are mentioned_only: the medRxiv-attributed naive benchmark is coded and scored only for comparison, and no benchmark output sets the shipped path, parameters or interval choice (explanation L700–L716; code block 19 L2708–L2709, L2755–L2777). The final width patch and final-horizon missing-sitrep correction are documented revisions (code blocks 17 and 22), consistent with the final saved model in code block 34. Cumulative counts are pathwise sums, not independently forecast methods. Intervention context does not produce a separate transmission/fatality adjustment (explanation L595–L621)."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "ratio_extrapolation",
+      "central_method_other": ["count_extrapolation"],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": ["data_derived", "judgemental"],
+      "uncertainty_methods": ["distributional", "simulation", "judgemental", "error_calibrated"],
+      "computation": "code",
+      "flags": ["reporting_adjustment", "cfr_based_deaths", "previous_forecast_scoring", "external_model_reference"],
+      "misc": {
+        "spatial_information": ["spatial_adjustment"],
+        "literature": [
+          {
+            "citation": "medRxiv 10.64898/2026.07.28.26359159 — \"How Predictable Was the 2026 Bundibugyo Virus Disease Outbreak? A Rolling-Origin Evaluation of Short-Term Forecast Models\"",
+            "location": "explanation L131",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "CDC MMWR 75(22) — \"Modeled Scenario Projections for the Ebola Disease Outbreak Caused by Bundibugyo Virus, 2026\"",
+            "location": "explanation L132",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"mu_d_day = rho_d * inten_lag * wshock * wd_adj\" (code block 34 L4200); \"inten_lag[:, lag:] = inten[:, :-lag]\" (code block 34 L4195); \"inten = est[\"L0\"] * (lvl * regime)[:, None] * np.exp(drift + rw) * wd_c[None, :]\" (code block 34 L4144); \"rec = raw * math.exp(r0 * W / 2.0)\" (code block 34 L4086); \"ρ × L0 × 7   = 0.520267 × 463.70 = 241.25 reported confirmed deaths per week\" (explanation L512)",
+        "parameter_selection": "\"rhos[W] = rd / rc\" (code block 34 L4098); \"rho = (num / den if den > 0 else 0.5) * P[\"RHO_ADJ\"]\" (code block 34 L4100); \"r0 = (1.0 - P[\"GROWTH_PERSISTENCE_WEIGHT\"]) * r_fit\" (code block 34 L4078); \"Holds (a) the named PARAMS block -- every judgment call in this forecast is one of these --\" (code block 34 L3719); \"This is the judgment call most likely to be wrong\" (explanation L798); \"C is taken rather than the grid optimum D.\" (explanation L668); \"K_DAY_DEATHS        = 70.0,         # [CHANGED 60 -> 70; evidence F] measured 52.7 / 66.9 /\" (code block 34 L3918)",
+        "uncertainty_methods": "\"Every figure is a marginal quantile of the simulated\" (explanation L154); \"regime shift (lognormal, 0.042), and a ratio slope (0.022 × standardised t(5)); then **one\" (explanation L525); \"out_d[:, k] = rng.negative_binomial(kk, p)\" (code block 34 L4207); \"q = np.quantile(sim[key], QLEVELS, axis=0)\" (code block 34 L4235); \"C is taken rather than the grid optimum D.\" (explanation L668); \"live record, 18 shipped rounds (evidence P)\" (explanation L638)",
+        "computation": "\"No value in the CSV was typed by hand.\" (explanation L154); \"sim = M.simulate(fr, est, n_paths=N_PATHS, seed=SEED)\" (code block 24 L3069); \"q = M.quantiles(sim)\" (code block 24 L3070); \"mu_d_day = rho_d * inten_lag * wshock * wd_adj\" (code block 34 L4200); \"out_d[:, k] = rng.negative_binomial(kk, p)\" (code block 34 L4207); \"q = np.quantile(sim[key], QLEVELS, axis=0)\" (code block 34 L4235); \"joint distribution produced by `numbers_forecast_2026-12-01.py`.\" (explanation L836)",
+        "spatial_information": "\"mu_d_day = rho_d * inten_lag * wshock * wd_adj\" (code block 34 L4200); \"~0, but it is HELD at 0.65 for a fifth round on the same four arguments, all re-measured:\" (code block 34 L3780); \"NO PUBLISHED SOURCE CALLS A DECLINE.  ECDC's 2026-11-26 update reports 69 of 178\" (code block 34 L3790); \"health zones (68 a week earlier), contact follow-up 85.1% (up from 81.6%), and\" (code block 34 L3791)"
+      },
+      "confidence": "high",
+      "notes": "Every death horizon scales the upstream case intensity by an empirically estimated reported death/case ratio with one fixed day of lag, then adds ratio uncertainty, correlated case noise, negative-binomial counting noise and reporting corrections. This is ratio_extrapolation with upstream count_extrapolation, not a delay-distribution convolution. The reported death/case conversion materially shapes deaths, establishing cfr_based_deaths. Data-derived ratio estimates, upstream growth, measured dispersion and forecast errors combine with judgementally selected ratio weights/no-drift choice, conventional lag, noise-sharing exponent, uncertainty settings and reporting-hazard assumptions. The case-side width recalibration propagates to deaths, and live death coverage plus death backtest scores explicitly enter the shared choice of candidate C (explanation L636–L675), establishing error_calibrated and previous_forecast_scoring. Reporting adjustments include shared reporting shocks and ascertainment shifts, death-only missed reports, and bulk reclassifications (code block 34 L3896–L3909, L4209–L4220); \"Missed-sitrep and bulk-reclassification hazards are\" (explanation L530), \"applied last.\" (explanation L531). The spatially supported 0.65 growth shrinkage feeds the case intensity used by deaths, so spatial_adjustment applies upstream. The MMWR comparison supports external_model_reference: \"Its most optimistic scenarios have been overtaken by the realised trajectory.\" (explanation L132), with no adopted projection or borrowed parameter. Both papers remain mentioned_only: the medRxiv-attributed naive benchmark is an evaluation comparison with no demonstrated consequence for the shipped death forecast, and the MMWR scenarios provide background comparison (explanation L700–L716; code block 19 L2708–L2709, L2755–L2777). The final width patch and final-horizon missing-sitrep correction are documented revisions (code blocks 17 and 22), consistent with final code block 34. Cumulative deaths are pathwise sums of weekly deaths. Intervention discussion does not introduce a separate transmission/fatality adjustment (explanation L595–L621)."
+    }
+  ]
+}

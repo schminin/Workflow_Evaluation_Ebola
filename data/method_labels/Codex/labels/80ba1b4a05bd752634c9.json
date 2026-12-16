@@ -1,0 +1,110 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "80ba1b4a05bd752634c9",
+  "input_file": "results/forecast_methods/inputs/2026-10-27/Claude_counts_online_all_80ba1b4a05bd752634c9.md",
+  "labelled_by": "GPT-6",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "scenario",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "confidence": "low",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_model",
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "Dalziel et al. (2018)",
+            "location": "explanation L251",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "the published whole-outbreak importation model whose relative hazards order Uganda ≫ South Sudan ≫ Rwanda ≫",
+            "location": "explanation L254",
+            "use": "unclear"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"0.35×478.7 + 0.25×486.0 + 0.20×493.0 + 0.20×474.3 = **482.5**.\" (explanation L574); \"`R_k = 0.531·0.970^k + 0.405·1.055^k + 0.064·0.970^k`\" (explanation L618); \"CENTRAL_WK_C = [L0_CASES*(R**W_BLOC) for R in R_CENTRAL]\" (code block 12 L3445); \"align_c.append(CENTRAL_WK_C[k]/qtl(wc,0.5))\" (code block 12 L3464)",
+        "parameter_selection": "\"**The measured bloc ratios are shrunk hard, as in every previous round.**\" (explanation L511); \"# ---- JUDGMENT CALL: estimator weights\" (code block 12 L3273); \"the cases target 0.200 comes from the three realised\" … \"`+1` log errors (0.085, 0.142, 0.013; RMS 0.098) inflated roughly 2×\" (explanation L691–L692); ABSENT: the quarter-strength shock multiplier in code block 12 L3408–L3410 and the numeric share bounds at L3380–L3382 have no documented origin in the simulator or explanation L569–L599.",
+        "uncertainty_methods": "\"Each path draws a shared level factor `LogNormal(0, 0.075)`.\" (explanation L576); \"**13%** of blocks get a shock — half a backlog release (×1.12–1.50),\" … \"half a reporting gap (×0.68–0.92)\" (explanation L589–L590); \"**The cases interval targets narrow slightly**\" (explanation L361); \"`+1` log errors (0.085, 0.142, 0.013; RMS 0.098) inflated roughly 2×\" (explanation L692); \"quantiles are read off the\" … \"path distribution, never added.\" (explanation L598–L599)",
+        "computation": "\"paths = simulate(N_FULL, tuple(widen_c), tuple(widen_d), tuple(align_c), tuple(align_d))\" (code block 12 L3467); \"q = mono_int([qtl(series[k], p) for p in QL], floor=(0 if typ == \"new\" else anchor))\" (code block 12 L3493); \"**the forecast: all five CSVs, seed 20261027, three calibration passes, 120,000 published paths**\" (explanation L266)",
+        "spatial_information": "\"Provincial cumulative figures from sources 1 and 2, differenced, with the residual assigned to\" … \"\"other\" so the blocs sum to the repo's national increments exactly:\" (explanation L495–L496); \"The upward asymmetry on North Kivu is sources 6 and 8\" (explanation L582); \"R = sI*math.exp(lI) + sN*math.exp(lN) + sO*math.exp(lO)\" (code block 12 L3411)"
+      },
+      "notes": "The published simulation is centered on the same arithmetic rule at all horizons: projections of observed levels in three geographic blocs, aggregated and geometrically blended with national persistence. Observed shares and growth rates and prior forecast errors inform the parameters. The forecaster chose weights, shrinkage, shock probabilities and target widths, but the code leaves some substantive shock and composition adjustments unexplained. Region-specific upward, downward and ordinary regimes and the reporting-gap/backlog mixture feed the simulated intervals. The case level excludes a shifted reporting window (L393–L401). Regional controls change the North Kivu growth assumption and the vaccine assessment retains a larger lower tail (L725–L739). Prior scores confirm the structure and narrow the spread (L341–L364)."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "scenario",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "confidence": "low",
+      "metric": "deaths",
+      "central_method": "ratio_extrapolation",
+      "central_method_other": [
+        "count_extrapolation",
+        "statistical_model"
+      ],
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "cfr_based_deaths"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_model",
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "Dalziel et al. (2018)",
+            "location": "explanation L251",
+            "use": "unclear"
+          },
+          {
+            "citation": "the published whole-outbreak importation model whose relative hazards order Uganda ≫ South Sudan ≫ Rwanda ≫",
+            "location": "explanation L254",
+            "use": "unclear"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"**Adopted:** a mean-reverting D/C ratio, `ρ_k = 0.500 + (0.5915 − 0.500)·0.50^k`, applied to the\" … \"case path.\" (explanation L459–L460); \"CENTRAL_WK_D = [c*r for c, r in zip(CENTRAL_WK_C, RHO_CENTRAL)]\" (code block 12 L3447); \"align_d.append(CENTRAL_WK_D[k]/(qtl(wd,0.5)*align_c[k]))\" (code block 12 L3465); \"D/C white noise: AR(1) on ln(D/C) including the partial week\" (explanation L457); \"0.35×478.7 + 0.25×486.0 + 0.20×493.0 + 0.20×474.3 = **482.5**.\" (explanation L574); \"`R_k = 0.531·0.970^k + 0.405·1.055^k + 0.064·0.970^k`\" (explanation L618); \"CENTRAL_WK_C = [L0_CASES*(R**W_BLOC) for R in R_CENTRAL]\" (code block 12 L3445); \"align_c.append(CENTRAL_WK_C[k]/qtl(wc,0.5))\" (code block 12 L3464)",
+        "parameter_selection": "\"Reversion target **0.500** sits between the 12-week mean 0.507 and the pre-step five-week\" … \"mean 0.477, nudged up for the rising in-facility share\" (explanation L462–L463); \"the weekly AR coefficient **0.50** means\" … \"half the step survives one week and 6% survives four.\" (explanation L463–L464); \"the two states are 283 and ~242/week, a log half-separation of 0.078\" (explanation L359); \"**The measured bloc ratios are shrunk hard, as in every previous round.**\" (explanation L511); \"# ---- JUDGMENT CALL: estimator weights\" (code block 12 L3273); \"the cases target 0.200 comes from the three realised\" … \"`+1` log errors (0.085, 0.142, 0.013; RMS 0.098) inflated roughly 2×\" (explanation L691–L692); ABSENT: the quarter-strength shock multiplier in code block 12 L3408–L3410 and the numeric share bounds at L3380–L3382 have no documented origin in the simulator or explanation L569–L599.",
+        "uncertainty_methods": "\"The deaths target 0.250 adds the two-state question in quadrature\" (explanation L694); \"`dc_target ~ N(0.500, 0.030)` and `φ ~ N(0.50, 0.28)` clipped to [0,1]\" (explanation L592); \"**The deaths interval targets widen**\" (explanation L357); \"quantiles are read off the\" … \"path distribution, never added.\" (explanation L598–L599); \"deaths inherit the cases widening (deaths = cases x ratio), so subtract it too\" (code block 12 L3457)",
+        "computation": "\"paths = simulate(N_FULL, tuple(widen_c), tuple(widen_d), tuple(align_c), tuple(align_d))\" (code block 12 L3467); \"q = mono_int([qtl(series[k], p) for p in QL], floor=(0 if typ == \"new\" else anchor))\" (code block 12 L3493); \"**the forecast: all five CSVs, seed 20261027, three calibration passes, 120,000 published paths**\" (explanation L266)",
+        "spatial_information": "\"Provincial cumulative figures from sources 1 and 2, differenced, with the residual assigned to\" … \"\"other\" so the blocs sum to the repo's national increments exactly:\" (explanation L495–L496); \"The upward asymmetry on North Kivu is sources 6 and 8\" (explanation L582); \"R = sI*math.exp(lI) + sN*math.exp(lN) + sO*math.exp(lO)\" (code block 12 L3411) The upstream reported case path is applied in \"lvl_d_rep = lvl_c_rep*rho*align_d[k-1]*math.exp(widen_d[k-1]*wz_d)\" (code block 12 L3427)."
+      },
+      "notes": "All four horizons are centered on the case extrapolation multiplied by a mean-reverting reported deaths-to-cases ratio. The past ratio and statistical reversion estimates informed the chosen target and persistence; the competing independent paths served as supporting estimates only. The ratio reflects the shift in death reporting (L462–L472). The death forecast inherits the geographically structured case scenario mix and intervention adjustment, and its own persistence/reversion scenarios inform extra variance. The same-model prior undershoot prompted the ratio route and wider intervals (L329–L364). Numerical origins for some shared adjustments are missing. Dalziel supplies the underreporting calibration, and the explanation uses an underreporting-derived comparison to defend the ratio choice after publication (L1253–L1270). Its role in setting the ratio is unresolved. The other citation describes a specific published spillover model without identifying its publication."
+    }
+  ]
+}

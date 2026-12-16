@@ -1,0 +1,104 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "6792c03aac1bf218b837",
+  "input_file": "results/forecast_methods/inputs/2026-11-03/Codex_all-data_online_numbers_6792c03aac1bf218b837.md",
+  "labelled_by": "GPT-6",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "judgemental"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_context"
+        ],
+        "literature": [
+          {
+            "citation": "Epistorm forecast",
+            "location": "explanation L54",
+            "use": "unclear"
+          },
+          {
+            "citation": "Bracher et al., published **12 February 2021**, [Evaluating epidemic forecasts in an interval format]",
+            "location": "explanation L66",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"L = (0.75 W0 + 0.25 W1)/7\" (explanation L109); \"B[k] = sum r(d) over forecast interval k\" (explanation L115); \"rates.append(level*math.exp(h+PARAMS['additional_intervention_log_effect']+PARAMS['additional_mobility_log_effect']))\" (code block 10 L484).",
+        "parameter_selection": "\"g_short = log(W0/W1)\" (explanation L110); \"g_long = 0.5 log((W0+W1)/(W2+W3))\" (explanation L111); \"Named judgment parameters (values are model choices, not inferred causal effects)\" (explanation L125); \"Prior conservative reporting-risk floors; slightly greater death uncertainty.\" (explanation L136).",
+        "uncertainty_methods": "\"Rounding creates a discrete lognormal count distribution\" (explanation L193); \"All 304 CSV quantiles are computed from paths.\" (explanation L195); \"Judgment floors and dependence are retained\" (explanation L102).",
+        "computation": "\"All 304 CSV quantiles are computed from paths.\" (explanation L195); \"inc=math.floor(fitted[m]['centers'][k]*math.exp(shock)+0.5)\" (code block 10 L520); \"quantiles[key].append([vals[(j*n+19)//20-1] for j in range(1,20)])\" (code block 10 L534).",
+        "spatial_information": "\"Local improvement cannot establish a national decrease.\" (explanation L49); \"Partial coverage, missing/redacted values and repeated cohort profiles prevent a defensible November national count coefficient. The additional mobility log effect is zero.\" (explanation L68)."
+      },
+      "confidence": "medium",
+      "notes": "Each horizon is projected from the metric’s own recent weighted level with growth computed from observed ratios. Judgement supplies level weighting, growth shrinkage and damping, and the interval floors and dependence. Retrospective log errors are checked by the scale rule, but the judgement floor determines all final spreads (explanation L155–166). The reporting flag reflects “The 22 July jump was associated with reconciliation in prior contextual evidence; calibration begins after that period.” (explanation L70) and the retained risk floors (explanation L136). The partial prior comparison confirms retaining the baseline without a separate correction: “Partial observations are near or below the reconstructed prior centers; they do not justify a separate bias correction.” (explanation L102). Epistorm’s output is cited for a target comparison, and the input leaves its publication status uncertain. Bracher is used in evaluation, with no stated effect from WIS on the forecast."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "judgemental"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_context"
+        ],
+        "literature": [
+          {
+            "citation": "Epistorm forecast",
+            "location": "explanation L54",
+            "use": "unclear"
+          },
+          {
+            "citation": "Bracher et al., published **12 February 2021**, [Evaluating epidemic forecasts in an interval format]",
+            "location": "explanation L66",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"L = (0.75 W0 + 0.25 W1)/7\" (explanation L109); \"B[k] = sum r(d) over forecast interval k\" (explanation L115); \"rates.append(level*math.exp(h+PARAMS['additional_intervention_log_effect']+PARAMS['additional_mobility_log_effect']))\" (code block 10 L484).",
+        "parameter_selection": "\"g_short = log(W0/W1)\" (explanation L110); \"g_long = 0.5 log((W0+W1)/(W2+W3))\" (explanation L111); \"Named judgment parameters (values are model choices, not inferred causal effects)\" (explanation L125); \"Prior conservative reporting-risk floors; slightly greater death uncertainty.\" (explanation L136).",
+        "uncertainty_methods": "\"Rounding creates a discrete lognormal count distribution\" (explanation L193); \"All 304 CSV quantiles are computed from paths.\" (explanation L195); \"Judgment floors and dependence are retained\" (explanation L102).",
+        "computation": "\"All 304 CSV quantiles are computed from paths.\" (explanation L195); \"inc=math.floor(fitted[m]['centers'][k]*math.exp(shock)+0.5)\" (code block 10 L520); \"quantiles[key].append([vals[(j*n+19)//20-1] for j in range(1,20)])\" (code block 10 L534).",
+        "spatial_information": "\"Local improvement cannot establish a national decrease.\" (explanation L49); \"Partial coverage, missing/redacted values and repeated cohort profiles prevent a defensible November national count coefficient. The additional mobility log effect is zero.\" (explanation L68)."
+      },
+      "confidence": "medium",
+      "notes": "Each horizon is projected from the metric’s own recent weighted level with growth computed from observed ratios. Judgement supplies level weighting, growth shrinkage and damping, and the interval floors and dependence. Retrospective log errors are checked by the scale rule, but the judgement floor determines all final spreads (explanation L155–166). The reporting flag reflects “The 22 July jump was associated with reconciliation in prior contextual evidence; calibration begins after that period.” (explanation L70) and the retained risk floors (explanation L136). The partial prior comparison confirms retaining the baseline without a separate correction: “Partial observations are near or below the reconstructed prior centers; they do not justify a separate bias correction.” (explanation L102). Epistorm’s output is cited for a target comparison, and the input leaves its publication status uncertain. Bracher is used in evaluation, with no stated effect from WIS on the forecast. Deaths use their own damped counts. The logical cap against case totals never activated (explanation L193)."
+    }
+  ]
+}

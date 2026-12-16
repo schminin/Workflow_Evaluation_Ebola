@@ -1,0 +1,111 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "e21e17f8f5ae20f81a00",
+  "input_file": "results/forecast_methods/inputs/2026-11-24/Claude_counts_online_numbers_e21e17f8f5ae20f81a00.md",
+  "labelled_by": "Codex",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "confidence": "high",
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "\"How Predictable Was the 2026 Bundibugyo Virus Disease Outbreak? A Rolling-Origin Evaluation of Short-Term Forecast Models\"",
+            "location": "explanation L115",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "\"Modeled Scenario Projections for the Ebola Disease Outbreak Caused by Bundibugyo Virus, 2026\"",
+            "location": "explanation L116",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "evidence": {
+        "central_method": "\"**Level.** Each trailing-window mean daily rate is re-centred from its own midpoint (W/2 days\" (explanation L506); \"before the anchor) to the anchor at `r0`, then averaged with equal weights:\" (explanation L507); \"r0 = (1.0 - P[\"GROWTH_PERSISTENCE_WEIGHT\"]) * r_fit\" (code block 8 L2015); \"raw = _window_rate(cases, anchor, W)\" (code block 8 L2020); \"rec = raw * math.exp(r0 * W / 2.0)\" (code block 8 L2023); \"inten = est[\"L0\"] * (lvl * regime)[:, None] * np.exp(drift + rw) * wd_c[None, :]\" (code block 8 L2081)",
+        "parameter_selection": "\"**Growth.** `r_fit` is the weighted mean of the six quasi-Poisson fits of §4.2:\" (explanation L489); \"# NAMED PARAMETERS.  Every judgment call in this forecast is one of these.  [BT] = chosen or\" (code block 8 L1716); \"mean 0.87 or 0.35; 0.65 is the honest middle, and neither reading is statistically strong (the\" (explanation L595); \"0.0190 is 1.75× that and 5.2× the sd with the outlying W = 10 fit removed (0.00363)\" (explanation L470); \"the 21–56 day readings average 22.2.\" (explanation L472); \"DAMP                = 0.85,\" (code block 8 L1771); \"WIN_SHOCK_SD        = 0.085,\" (code block 8 L1838)",
+        "uncertainty_methods": "\"lvl = np.exp(rng.normal(0.0, P[\"LEVEL_LOGSD\"], N))\" (code block 8 L2066); \"t5 = rng.standard_t(P[\"GROWTH_DF\"], N) / math.sqrt(P[\"GROWTH_DF\"] / (P[\"GROWTH_DF\"] - 2.0))\" (code block 8 L2067); \"c = rng.negative_binomial(kk, p)\" (code block 8 L2112); \"q = np.quantile(sim[key], QLEVELS, axis=0)\" (code block 8 L2159); \"both levels.** That is the standing argument for the `WIN_SHOCK_SD` trim.\" (explanation L202); \"**The task has been close to unbiased on cases, with intervals persistently a little too wide at\" (explanation L201); \"Trimmed to pay for the larger counting noise below, and because the live record still reads cov50 0.62 / 0.59\" (explanation L471)",
+        "computation": "\"**No value in the CSV was typed by hand.** Every figure is a marginal quantile of the simulated\" (explanation L135); \"joint distribution, written by the generator.\" (explanation L136); \"inten = est[\"L0\"] * (lvl * regime)[:, None] * np.exp(drift + rw) * wd_c[None, :]\" (code block 8 L2081); \"q = np.quantile(sim[key], QLEVELS, axis=0)\" (code block 8 L2159); \"sim = M.simulate(fr, est, n_paths=N_PATHS, seed=SEED)\" (code block 12 L2416); \"q   = M.quantiles(sim)\" (code block 12 L2417)",
+        "spatial_information": "\"4. **Random walk** on log-intensity, `RW_SD = 0.0145`/day — correlated drift that a single growth\" (explanation L664); \"rate cannot represent. It is the structural counterpart of the staggered provincial epidemics\" (explanation L665); \"(68 health zones across 8 provinces).\" (explanation L666); \"epidemics across 68 health zones are represented only by the generic random walk (`RW_SD`).\" (explanation L888); \"rw = np.cumsum(rng.normal(0.0, P[\"RW_SD\"], (N, nd)), axis=1)\" (code block 8 L2076)"
+      },
+      "notes": "All four horizons extrapolate the mean of recent observed case rates using a fitted, shrunk and damped growth rate. The quasi-Poisson fits supply growth parameters; their own fitted levels/predictions are not the forecast path, so they do not add statistical_model. Locally estimated growth, weekday factors, dispersion and observed forecast coverage combine with explicitly chosen shrinkage/weights, damping, width multipliers and reporting-event assumptions. Interval construction uses quantiles of parametric simulation with chosen widths; the live prior-forecast overcoverage explicitly trims WIN_SHOCK_SD, establishing error_calibrated. The moving-block bootstrap tests the death-ratio trend and does not directly set case interval endpoints; sensitivity variants are not uncertainty scenarios. Observed provincial heterogeneity is explicitly represented by the generic random-walk uncertainty, warranting spatial_adjustment without a per-area spatial model. The two cited publications support methodology/model comparison only; the implemented five-window, damped-growth procedure is not attributed as a reimplementation of their methods. Cumulative totals sum the weekly paths; +1 bridges nine days, later horizons seven. Reporting-layer shocks, missed notifications and bulk reclassification directly change the simulated counts: \"8. **Missed horizon report**, `MISS_PROB = 0.05` per horizon date, 25% of misses lasting two days;\" (explanation L673); \"11. **Bulk reclassification hazard** `DUMP_HAZARD = 0.0030`/day, median size 250 extra cases,\" (explanation L683). Previous same-family forecasts are scored, confirm the central path, and trim interval widths: \"**What I changed as a result.** Nothing in the central machinery — it is working. The five\" (explanation L176); \"both levels.** That is the standing argument for the `WIN_SHOCK_SD` trim.\" (explanation L202). The MMWR external scenario model is a comparison: \"Its most optimistic scenarios have been overtaken by the realised trajectory.\" (explanation L116); \"**No parameter is taken from it.**\" (explanation L116). No intervention-specific directional effect is applied; the source explicitly states \"**None that would bend the reported-count curve inside four weeks**, on population-level evidence:\" (explanation L721)."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "confidence": "high",
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "\"How Predictable Was the 2026 Bundibugyo Virus Disease Outbreak? A Rolling-Origin Evaluation of Short-Term Forecast Models\"",
+            "location": "explanation L115",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "\"Modeled Scenario Projections for the Ebola Disease Outbreak Caused by Bundibugyo Virus, 2026\"",
+            "location": "explanation L116",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "metric": "deaths",
+      "central_method": "ratio_extrapolation",
+      "central_method_other": [
+        "count_extrapolation"
+      ],
+      "flags": [
+        "reporting_adjustment",
+        "cfr_based_deaths",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "evidence": {
+        "central_method": "\"rho x L0 = 0.526525 x 63.50305 = 33.436 deaths/day  ( = 234.1 per week )\" (explanation L534); \"rhos[W] = rd / rc\" (code block 8 L2035); \"mu_d_day = rho_d * inten_lag * wshock * wd_adj\" (code block 8 L2124); \"m = mu_d_day[:, sel].sum(axis=1) * dev[:, k] ** P[\"DEATH_CASE_NOISE_SHARE\"]\" (code block 8 L2128); \"rec = raw * math.exp(r0 * W / 2.0)\" (code block 8 L2023)",
+        "parameter_selection": "\"**Growth.** `r_fit` is the weighted mean of the six quasi-Poisson fits of §4.2:\" (explanation L489); \"# NAMED PARAMETERS.  Every judgment call in this forecast is one of these.  [BT] = chosen or\" (code block 8 L1716); \"mean 0.87 or 0.35; 0.65 is the honest middle, and neither reading is statistically strong (the\" (explanation L595); \"0.0190 is 1.75× that and 5.2× the sd with the outlying W = 10 fit removed (0.00363)\" (explanation L470); \"the 21–56 day readings average 22.2.\" (explanation L472); \"DAMP                = 0.85,\" (code block 8 L1771); \"WIN_SHOCK_SD        = 0.085,\" (code block 8 L1838); \"rho = 0.25(0.544843) + 0.25(0.535068) + 0.30(0.515376) + 0.20(0.509674)\" (explanation L530); \"the 21–56 day readings average 60.4.\" (explanation L473); \"DEATH_LAG_DAYS      = 1,            # still barely identified; kept as a convention\" (code block 8 L1803); \"RHO_SLOPE_SD        = 0.022,\" (code block 8 L1791)",
+        "uncertainty_methods": "\"lvl = np.exp(rng.normal(0.0, P[\"LEVEL_LOGSD\"], N))\" (code block 8 L2066); \"t5 = rng.standard_t(P[\"GROWTH_DF\"], N) / math.sqrt(P[\"GROWTH_DF\"] / (P[\"GROWTH_DF\"] - 2.0))\" (code block 8 L2067); \"c = rng.negative_binomial(kk, p)\" (code block 8 L2112); \"q = np.quantile(sim[key], QLEVELS, axis=0)\" (code block 8 L2159); \"both levels.** That is the standing argument for the `WIN_SHOCK_SD` trim.\" (explanation L202); \"**The task has been close to unbiased on cases, with intervals persistently a little too wide at\" (explanation L201); \"Trimmed to pay for the larger counting noise below, and because the live record still reads cov50 0.62 / 0.59\" (explanation L471); \"slope = P[\"RHO_BETA\"] + P[\"RHO_SLOPE_SD\"] * s5\" (code block 8 L2087); \"out_d[:, k] = rng.negative_binomial(kk, p)\" (code block 8 L2131)",
+        "computation": "\"**No value in the CSV was typed by hand.** Every figure is a marginal quantile of the simulated\" (explanation L135); \"joint distribution, written by the generator.\" (explanation L136); \"inten = est[\"L0\"] * (lvl * regime)[:, None] * np.exp(drift + rw) * wd_c[None, :]\" (code block 8 L2081); \"q = np.quantile(sim[key], QLEVELS, axis=0)\" (code block 8 L2159); \"sim = M.simulate(fr, est, n_paths=N_PATHS, seed=SEED)\" (code block 12 L2416); \"q   = M.quantiles(sim)\" (code block 12 L2417); \"mu_d_day = rho_d * inten_lag * wshock * wd_adj\" (code block 8 L2124); \"out_d[:, k] = rng.negative_binomial(kk, p)\" (code block 8 L2131)",
+        "spatial_information": "\"4. **Random walk** on log-intensity, `RW_SD = 0.0145`/day — correlated drift that a single growth\" (explanation L664); \"rate cannot represent. It is the structural counterpart of the staggered provincial epidemics\" (explanation L665); \"(68 health zones across 8 provinces).\" (explanation L666); \"epidemics across 68 health zones are represented only by the generic random walk (`RW_SD`).\" (explanation L888); \"rw = np.cumsum(rng.normal(0.0, P[\"RW_SD\"], (N, nd)), axis=1)\" (code block 8 L2076); \"mu_d_day = rho_d * inten_lag * wshock * wd_adj\" (code block 8 L2124)"
+      },
+      "notes": "All horizons convert the upstream extrapolated case intensity with the locally calculated reported death:case/CFR ratio, with one fixed day of lag, chosen ratio drift/noise and correlated count noise. This is ratio_extrapolation with upstream count_extrapolation; the ratio bootstrap confirms no trend and does not generate final interval endpoints. Data-derived ratios, growth, dispersion and error/coverage assessments combine with chosen ratio weights, uncertainty parameters, one-day lag, noise sharing and upstream case choices. The live death overcoverage also supports the shared reporting-width trim, giving error_calibrated and previous_forecast_scoring; no published numerical parameter is adopted. The random walk representing staggered provincial epidemics propagates through case intensities into deaths, giving spatial_adjustment. The scientific papers are cited for methodological support and comparison, not code implementation of a publication. Cumulative totals sum the same weekly paths. Reporting-layer shocks, missed notifications and bulk reclassification directly change the simulated counts: \"8. **Missed horizon report**, `MISS_PROB = 0.05` per horizon date, 25% of misses lasting two days;\" (explanation L673); \"11. **Bulk reclassification hazard** `DUMP_HAZARD = 0.0030`/day, median size 250 extra cases,\" (explanation L683). Previous same-family forecasts are scored, confirm the central path, and trim interval widths: \"**What I changed as a result.** Nothing in the central machinery — it is working. The five\" (explanation L176); \"both levels.** That is the standing argument for the `WIN_SHOCK_SD` trim.\" (explanation L202). The MMWR external scenario model is a comparison: \"Its most optimistic scenarios have been overtaken by the realised trajectory.\" (explanation L116); \"**No parameter is taken from it.**\" (explanation L116). No intervention-specific directional effect is applied; the source explicitly states \"**None that would bend the reported-count curve inside four weeks**, on population-level evidence:\" (explanation L721)."
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "84978c38296ddd65ecf2",
+  "input_file": "results/forecast_methods/inputs/2026-12-01/Claude_do-it-all_online_all_84978c38296ddd65ecf2.md",
+  "labelled_by": "Codex (GPT-6)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "statistical_model",
+      "central_method_other": [
+        "count_extrapolation",
+        "ratio_extrapolation",
+        "external_model"
+      ],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "error_calibrated"
+      ],
+      "computation": "unclear",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "WHO Rapid Risk Assessment v5",
+            "location": "explanation L394",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "US CDC's CFA scenario assessment",
+            "location": "explanation L445",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Lancet\nInfectious Diseases recalibrated stochastic model",
+            "location": "explanation L975",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Fanelli, Parino\net al. (medRxiv v2, 4 Sep 2026)",
+            "location": "explanation L977",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "US CDC CFA technical brief \"Trajectory of Ebola Outbreak Caused By Bundibugyo Virus — DRC,\n2026\"",
+            "location": "explanation L1195",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "https://virological.org/t/reproduction-number-of-the-2026-bundibugyo-virus-disease-outbreak-over-time-phylodynamic-estimates-from-genomes-collected-up-to-5-october-2026/1051",
+            "location": "explanation L1724",
+            "use": "unclear"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"g_k      = G_LONG + (d - G_LONG) * PHI^(k-1)\" (explanation L556); \"log L_k  = log L_{k-1} + g_k + eta_k,  eta ~ N(0, SIGMA_LEVEL)\" (explanation L557); \"C_k      ~ NegBin(mean = L_k, size = NB_SIZE_CASES)\" (explanation L558); \"CAND_CONTINUATION = WK_CASES * (WK_CASES / 445.0)\" (code block 16 L2541); \"return math.exp(a + b * len(ys))\" (code block 5 L2077); \"CAND_HUB = HUB_RAW / HUB_ONSET_TO_REPORT\" (code block 71 L5985); \"**The published model changed shape and this run had to handle it.**\" (explanation L604); \"`epiforecasts/BVDOutbreakSize` release `results-v3.3.0`\" (explanation L605)",
+        "parameter_selection": "\"**The weight moves are the judgment and each is tied to §2.3.**\" (explanation L593); \"b = sxy / sxx\" (code block 5 L2067); \"PUBLISHED_MODEL_RT = 0.9812\" (code block 71 L5937); \"Persistence of the path-level drift toward G_LONG.  Unchanged for eleven runs.\" (code block 71 L6172); ABSENT: original selection/estimation of inherited PHI, TAU_DRIFT and SIGMA_LEVEL in the full explanation and all code blocks; their descriptions and held values do not establish original provenance.",
+        "uncertainty_methods": "\"One Monte-Carlo simulation, 200,000 paths, seed 20261201, drives Numbers, Turning points and\" (explanation L551); \"d        ~ Normal(MU_DRIFT, TAU_DRIFT)\" (explanation L555); \"C_k      ~ NegBin(mean = L_k, size = NB_SIZE_CASES)\" (explanation L558); \"Each of the same 200,000 paths that\" (explanation L1465); \"produce the Numbers quantiles\" (explanation L1466); \"log-sd **0.1818**, against the model's implied +1 log-sd of\" (explanation L525); \"**No width change is taken.**\" (explanation L529)",
+        "computation": "\"**Traceability.** Every published value is produced by `reasoning/code/run_2026_12_01.py` from\" (explanation L1624); \"_blend = math.exp(sum(CAND_WEIGHTS[k] * math.log(v) for k, v in _CANDS.items()))\" (code block 71 L6029); \"PLUS1_CENTRAL = _blend * SHADE_SURVEILLANCE * SHADE_CONTROL_MEASURES\" (code block 71 L6116); ABSENT: relevant sampling/median/quantile implementation of imported bdbv_model is absent from the entire input; the Simulation and emit_numbers calls (code block 71 L7037-L7039) do not show that arithmetic.",
+        "spatial_information": "\"The Djugu zones directly affected — Mongbwalu, Nizi, Fataki,\" (explanation L722); \"Mangala — produced **29 of the anchor week's 497 cases**.\" (explanation L723); \"those zones for part of one week is about **5 cases, which is 1.0 % of the week**.\" (explanation L724); \"because the thirteen-week\" (explanation L738); \"−6.7 % on cases with incidence falling in 28 health zones against rising in 22, and Ituri —\" (explanation L740); \"still two-thirds of the epidemic — is declining on that measure.\" (explanation L741)"
+      },
+      "confidence": "low",
+      "notes": "All four horizons are generated by the documented stochastic statistical process. The nine-candidate log blend sets model parameters rather than replacing the final simulated medians; count extrapolations, log-linear predictions and rescaled external projections are retained as substantively used upstream families. Known parameter origins include local log-linear fits and observed ratios (data-derived), explicitly selected blend weights/G_LONG/reporting shade (judgemental), and externally documented model Rt/generation-interval estimates. Nevertheless, PHI=0.75 is merely reused for eleven runs and the original origins of TAU_DRIFT/SIGMA_LEVEL are not supplied, so parameter_selection is unclear with no component list. The explanation states that the script generated every value, and shown code constructs the candidate blend and parameters, but all 71 blocks omit the imported bdbv_model Simulation/emit_numbers numerical implementation. The actual simulated median/interval arithmetic is therefore unavailable and computation is unclear. This is the reason for low confidence, together with missing parameter origins. The initial neutral-shade/above-anchor summary (explanation L105-L107 and L534) is superseded by explicit replacement of shade 1.000 with 0.990 (code block 23 L3285-L3364), revised pull-back text (code block 30 L4018-L4029), and the matching final saved script (code block 71 L6046 and L6162-L6169). reporting_adjustment is supported by \"with a 1.0 % one-off drag at +1 for the Djugu access\" (explanation L1484); context_adjustment by \"control pressure belongs in `G_LONG`\" (explanation L673); previous_forecast_scoring by \"`G_LONG` is cut toward zero, −0.025 → −0.012\" (explanation L538) following scored misses, and by the retained dispersion calibration. external_model_reference is supported by the published epiforecasts and hub candidates (explanation L605-L666). Spatial use is adjustment of national parameters/uncertainty from observed zone/province information; no geographic-unit forecast aggregation or numbers-relevant prediction of future geographic spread is established. Kibirizi affects only Rwanda spillover and is excluded from Numbers spatial use. Cumulative counts are sums on the same simulated paths, not independently forecast. The two spillover papers inform another task; the CDC technical brief feeds underreporting, not these reported-count forecasts, and the scenario assessment supplies qualitative support only. WHO RRA v5 is treated as an identified scientific risk-analysis report, distinct from excluded routine situation reports. The virological URL names a specific phylodynamic scientific analysis, but the input does not establish whether the thread is a scientific publication; its literature use is unclear and does not change record confidence."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "statistical_model",
+      "central_method_other": [
+        "count_extrapolation",
+        "ratio_extrapolation",
+        "external_model"
+      ],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "error_calibrated",
+        "judgemental"
+      ],
+      "computation": "unclear",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference",
+        "cfr_based_deaths"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "WHO Rapid Risk Assessment v5",
+            "location": "explanation L394",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "US CDC's CFA scenario assessment",
+            "location": "explanation L445",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Lancet\nInfectious Diseases recalibrated stochastic model",
+            "location": "explanation L975",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Fanelli, Parino\net al. (medRxiv v2, 4 Sep 2026)",
+            "location": "explanation L977",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "US CDC CFA technical brief \"Trajectory of Ebola Outbreak Caused By Bundibugyo Virus — DRC,\n2026\"",
+            "location": "explanation L1195",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "https://virological.org/t/reproduction-number-of-the-2026-bundibugyo-virus-disease-outbreak-over-time-phylodynamic-estimates-from-genomes-collected-up-to-5-october-2026/1051",
+            "location": "explanation L1724",
+            "use": "unclear"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"base_k   = LAG_W * L_{k-1} + (1 - LAG_W) * L_k\" (explanation L566); \"D_k      ~ NegBin(mean = R * exp(N(0, RATIO_WEEK_SD)) * base_k, size = NB_SIZE_DEATHS)\" (explanation L567); \"RATIO_0 = round(_death_blend / _base1, 4)\" (code block 71 L6220); \"WK_DEATHS * (WK_DEATHS / 242.0)\" (code block 71 L6208); \"\"trend4\": FITS[\"deaths\"][4]\" (code block 71 L6211); \"\"hub\": CAND_HUB * RATIO_4WK_OF_TOTALS\" (code block 71 L6215); \"CAND_HUB = HUB_RAW / HUB_ONSET_TO_REPORT\" (code block 71 L5985); \"`epiforecasts/BVDOutbreakSize` release `results-v3.3.0`\" (explanation L605)",
+        "parameter_selection": "\"**The weight moves are the judgment and each is tied to §2.3.**\" (explanation L593); \"b = sxy / sxx\" (code block 5 L2067); \"PUBLISHED_MODEL_RT = 0.9812\" (code block 71 L5937); \"Persistence of the path-level drift toward G_LONG.  Unchanged for eleven runs.\" (code block 71 L6172); ABSENT: original selection/estimation of inherited PHI, TAU_DRIFT and SIGMA_LEVEL in the full explanation and all code blocks; their descriptions and held values do not establish original provenance. \"RATIO_4WK_OF_TOTALS = sum(DEATHS_SERIES[-4:]) / float(sum(CASES_SERIES[-4:]))\" (code block 71 L6205); \"`RATIO_WEEK_SD` is raised 0.060 → 0.070.\" (explanation L786); \"**the raise is not fitted to that**\" (explanation L787); ABSENT: original provenance of reused LAG_W=0.45 and RATIO_SD=0.060 and selection of NB_SIZE_DEATHS=125 are not documented in explanation L668-L794 or code block 71 L6192-L6260.",
+        "uncertainty_methods": "\"One Monte-Carlo simulation, 200,000 paths, seed 20261201, drives Numbers, Turning points and\" (explanation L551); \"d        ~ Normal(MU_DRIFT, TAU_DRIFT)\" (explanation L555); \"C_k      ~ NegBin(mean = L_k, size = NB_SIZE_CASES)\" (explanation L558); \"Each of the same 200,000 paths that\" (explanation L1465); \"produce the Numbers quantiles\" (explanation L1466); \"log-sd **0.1818**, against the model's implied +1 log-sd of\" (explanation L525); \"**No width change is taken.**\" (explanation L529) \"R        ~ LogNormal(log(RATIO_0), RATIO_SD), clipped to [0.30, 0.70]\" (explanation L565); \"D_k      ~ NegBin(mean = R * exp(N(0, RATIO_WEEK_SD)) * base_k, size = NB_SIZE_DEATHS)\" (explanation L567); \"`RATIO_WEEK_SD` is raised 0.060 → 0.070.\" (explanation L786); \"deliberately wider, because thirteen weekly aggregates cannot see within-week ascertainment\" (explanation L793)",
+        "computation": "\"**Traceability.** Every published value is produced by `reasoning/code/run_2026_12_01.py` from\" (explanation L1624); \"_blend = math.exp(sum(CAND_WEIGHTS[k] * math.log(v) for k, v in _CANDS.items()))\" (code block 71 L6029); \"PLUS1_CENTRAL = _blend * SHADE_SURVEILLANCE * SHADE_CONTROL_MEASURES\" (code block 71 L6116); ABSENT: relevant sampling/median/quantile implementation of imported bdbv_model is absent from the entire input; the Simulation and emit_numbers calls (code block 71 L7037-L7039) do not show that arithmetic.",
+        "spatial_information": "\"The Djugu zones directly affected — Mongbwalu, Nizi, Fataki,\" (explanation L722); \"Mangala — produced **29 of the anchor week's 497 cases**.\" (explanation L723); \"those zones for part of one week is about **5 cases, which is 1.0 % of the week**.\" (explanation L724); \"because the thirteen-week\" (explanation L738); \"−6.7 % on cases with incidence falling in 28 health zones against rising in 22, and Ituri —\" (explanation L740); \"still two-thirds of the epidemic — is declining on that measure.\" (explanation L741) \"**What keeps it from falling\" (explanation L780); \"further**: Nord-Kivu, whose provincial CFR is 56.1 % against Ituri's 47.2 %, took 50.9 % of the\" (explanation L781); \"week's cases and 59.0 % of its deaths, and its 253-case week is still feeding deaths through\" (explanation L782); \"Ituri's safe-burial swab coverage\" (explanation L788)"
+      },
+      "confidence": "low",
+      "notes": "Deaths use a weighted combination of current and previous latent case levels (0.55 and 0.45), making the death-producing multi-lag step statistical_model, with the case statistical forecast upstream. RATIO_0 is calibrated to an independently blended death candidate set; it is not a single fixed-lag CFR conversion. The CFR route nevertheless materially determines deaths and supports cfr_based_deaths: \"**Deaths are tied to cases** through the *reported* death-to-case ratio\" (explanation L561). Death intervals inherit the upstream case error calibration that explicitly retained widths, then add lognormal ratio uncertainty, NB counting noise and the judgemental increase in weekly ratio wobble for Ituri swab instability. All four horizons are generated by the documented stochastic statistical process. The nine-candidate log blend sets model parameters rather than replacing the final simulated medians; count extrapolations, log-linear predictions and rescaled external projections are retained as substantively used upstream families. Known parameter origins include local log-linear fits and observed ratios (data-derived), explicitly selected blend weights/G_LONG/reporting shade (judgemental), and externally documented model Rt/generation-interval estimates. Nevertheless, PHI=0.75 is merely reused for eleven runs and the original origins of TAU_DRIFT/SIGMA_LEVEL are not supplied, so parameter_selection is unclear with no component list. The explanation states that the script generated every value, and shown code constructs the candidate blend and parameters, but all 71 blocks omit the imported bdbv_model Simulation/emit_numbers numerical implementation. The actual simulated median/interval arithmetic is therefore unavailable and computation is unclear. This is the reason for low confidence, together with missing parameter origins. The initial neutral-shade/above-anchor summary (explanation L105-L107 and L534) is superseded by explicit replacement of shade 1.000 with 0.990 (code block 23 L3285-L3364), revised pull-back text (code block 30 L4018-L4029), and the matching final saved script (code block 71 L6046 and L6162-L6169). reporting_adjustment is supported by \"with a 1.0 % one-off drag at +1 for the Djugu access\" (explanation L1484); context_adjustment by \"control pressure belongs in `G_LONG`\" (explanation L673); previous_forecast_scoring by \"`G_LONG` is cut toward zero, −0.025 → −0.012\" (explanation L538) following scored misses, and by the retained dispersion calibration. external_model_reference is supported by the published epiforecasts and hub candidates (explanation L605-L666). Spatial use is adjustment of national parameters/uncertainty from observed zone/province information; no geographic-unit forecast aggregation or numbers-relevant prediction of future geographic spread is established. Kibirizi affects only Rwanda spillover and is excluded from Numbers spatial use. Cumulative counts are sums on the same simulated paths, not independently forecast. The two spillover papers inform another task; the CDC technical brief feeds underreporting, not these reported-count forecasts, and the scenario assessment supplies qualitative support only. WHO RRA v5 is treated as an identified scientific risk-analysis report, distinct from excluded routine situation reports. The virological URL names a specific phylodynamic scientific analysis, but the input does not establish whether the thread is a scientific publication; its literature use is unclear and does not change record confidence."
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "294368e3475ce66308a3",
+  "input_file": "results/forecast_methods/inputs/2026-12-01/Claude_Numbers-Base_online_numbers_294368e3475ce66308a3.md",
+  "labelled_by": "Codex (GPT-6)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "CDC CFA — scenario assessment, Ebola (Bundibugyo), DRC",
+            "location": "explanation L94",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "CDC MMWR — \"Modeled Scenario Projections for the Ebola Disease Outbreak Caused by Bundibugyo Virus, 2026\"",
+            "location": "explanation L95",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "medRxiv 10.64898/2026.07.28.26359159v1",
+            "location": "explanation L98",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"Trailing-window mean daily rates, each re-centred from its own midpoint to the\" (explanation L368); \"L₀ = 67.02236/day = **469.16 cases/week**\" (explanation L379); \"r₀ · Σⱼ₌₁..ₖ 0.85^((j−1)/7) and mean daily intensity L₀·exp(drift)\" (explanation L395); \"log_mu = np.log(L0) + np.log(level)[:, None] + drift + rw\" (code block 27 L4632).",
+        "parameter_selection": "\"r0 = (1.0 - P[\"GROWTH_PERSISTENCE_WEIGHT\"]) * r_fit\" (code block 27 L4535); \"Values marked [BT] were chosen by numbers_backtest_2026-11-10.py.\" (code block 27 L4153); \"DAMP=0.85\" (code block 27 L4181); \"RW_SD=0.0145\" (code block 27 L4315). ABSENT: the original numerical selection of inherited DAMP=0.85, RW_SD=0.0145, GROWTH_DF=5, MISS_2DAY_SHARE=0.25 and DUMP_LOGSD=0.55 is not documented in the full explanation L46–1005 or code blocks 1–28, especially the parameter descriptions in code block 27 L4153–4390.",
+        "uncertainty_methods": "\"rng.standard_t(P[\"GROWTH_DF\"], N)\" (code block 27 L4613); \"return rng.poisson(rng.gamma(k, mean / k)).astype(float)\" (code block 27 L4696); \"v = np.percentile(col, nm.QPCT)\" (code block 24 L3443); \"the hazard rate rests on n = 1 and is deliberately conservative rather than\" (explanation L978); \"reframing of the coverage evidence on origin-level standard errors that says **no large\" (explanation L827).",
+        "computation": "\"Every value is a quantile of the simulated joint predictive distribution; nothing is hand-entered.\" (explanation L119); \"log_mu = np.log(L0) + np.log(level)[:, None] + drift + rw\" (code block 27 L4632); \"v = np.percentile(col, nm.QPCT)\" (code block 24 L3443); \"new_q = [qrow(sim[nk][:, h]) for h in range(4)]\" (code block 24 L3450).",
+        "spatial_information": "\"Health zones went **68 → 69 of 178**\" (explanation L307); \"**Neither is\" (explanation L310); \"a change in ascertainment large enough to bend the reported curve inside four weeks**\" (explanation L311); \"neither is built in\" (explanation L312)."
+      },
+      "confidence": "low",
+      "notes": "The central case dynamics are the weighted observed-count level propagated by fitted-and-shrunk growth with deterministic damping. The fitted QP intercept/predicted counts do not supply that level. Centred stochastic level/growth/random-walk perturbations and count/reporting noise form the predictive uncertainty around this arithmetic own-count path; taking simulated medians does not by itself establish a statistical central method. Missed reporting depresses the first-horizon central count slightly and transfers arrivals between later windows (L404–412); bulk reclassification adds an observation correction (code block 27 L4679–4685). Parameter selection is unclear because several reused numerical parameters have no original origin: DAMP=.85, RW_SD=.0145, GROWTH_DF=5, MISS_2DAY_SHARE=.25 and DUMP_LOGSD=.55. Known sources include locally fitted growth/ratios/scatter and backtest-selected values ([BT] provenance stated in code block 27 L4153), with judgemental retention/selection among data-derived candidates and deliberately conservative hazard/width choices. A global statement that all judgement calls are named does not establish missing numerical origins. Both metrics inherit the case-side unknown parameters. Uncertainty uses parametric Monte Carlo quantiles with chosen/tuned dispersions and reporting parameters. The score record of this task explicitly confirms retaining widths after coverage is reconsidered at origin level (L765–829), so error_calibrated and previous_forecast_scoring apply. The scenario comparison table in §7.4 only diagnoses placements within the completed forecast; it does not construct its intervals. Ordinary stochastic reporting-event draws are not separately coded scenario construction here. Reporting adjustment is explicit in the missed-report and reclassification mechanisms. CDC CFA is an external model/assessment reference because its scenario reading explicitly supports keeping the tails rather than calibrating only to plateau origins (L590–597). It supplies qualitative support, not a numerical external projection or parameter; medRxiv supports recency/damping qualitatively, and MMWR is explicitly unused (L95–98), so all three publication uses are mentioned_only. Saved explanation L107–121 and L1000–1002 explicitly link the shown model/generator to the final submitted values, corroborating the invocation despite repository-copy caveats. Cumulative values accumulate the same simulated weekly paths. Spatial_adjustment records the explicit confirmation of keeping the case path free of an ascertainment step because the affected-zone increase is too small to bend national reported counts (L307–313). This is observed geographic information affirming parameters, rather than a spatially structured model or a prediction of future spread. No intervention-related step is inserted (L635–668)."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "ratio_extrapolation",
+      "central_method_other": [
+        "count_extrapolation"
+      ],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "cfr_based_deaths",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "CDC CFA — scenario assessment, Ebola (Bundibugyo), DRC",
+            "location": "explanation L94",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "CDC MMWR — \"Modeled Scenario Projections for the Ebola Disease Outbreak Caused by Bundibugyo Virus, 2026\"",
+            "location": "explanation L95",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "medRxiv 10.64898/2026.07.28.26359159v1",
+            "location": "explanation L98",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"**Deaths are modelled as rho × the case path, with rho drifting.**\" (explanation L954); \"mean_d = rho_path * mean_d_base * dev ** P[\"DEATH_CASE_NOISE_SHARE\"]\" (code block 27 L4675); \"rec = raw * math.exp(r0 * (W / 2.0))\" (code block 27 L4544); \"drift = np.cumsum(damp)[None, :] * r[:, None]\" (code block 27 L4630).",
+        "parameter_selection": "\"r0 = (1.0 - P[\"GROWTH_PERSISTENCE_WEIGHT\"]) * r_fit\" (code block 27 L4535); \"Values marked [BT] were chosen by numbers_backtest_2026-11-10.py.\" (code block 27 L4153); \"DAMP=0.85\" (code block 27 L4181); \"RW_SD=0.0145\" (code block 27 L4315). ABSENT: the original numerical selection of inherited DAMP=0.85, RW_SD=0.0145, GROWTH_DF=5, MISS_2DAY_SHARE=0.25 and DUMP_LOGSD=0.55 is not documented in the full explanation L46–1005 or code blocks 1–28, especially the parameter descriptions in code block 27 L4153–4390. \"rho       = 0.95 × 0.523323 + 0.05 × 0.525942 = 0.523454\" (explanation L429); \"A token 0.05 is\" (explanation L461); \"cheap insurance bought at a cost below measurement noise.\" (explanation L462).",
+        "uncertainty_methods": "\"rng.standard_t(P[\"GROWTH_DF\"], N)\" (code block 27 L4613); \"return rng.poisson(rng.gamma(k, mean / k)).astype(float)\" (code block 27 L4696); \"v = np.percentile(col, nm.QPCT)\" (code block 24 L3443); \"the hazard rate rests on n = 1 and is deliberately conservative rather than\" (explanation L978); \"reframing of the coverage evidence on origin-level standard errors that says **no large\" (explanation L827). \"**Widths: four small changes, two of them pure measurements**\" (explanation L826); \"mean_d = rho_path * mean_d_base * dev ** P[\"DEATH_CASE_NOISE_SHARE\"]\" (code block 27 L4675); \"new_d = _nbinom(rng, np.maximum(mean_d, 1e-6), kd)\" (code block 27 L4677).",
+        "computation": "\"Every value is a quantile of the simulated joint predictive distribution; nothing is hand-entered.\" (explanation L119); \"log_mu = np.log(L0) + np.log(level)[:, None] + drift + rw\" (code block 27 L4632); \"v = np.percentile(col, nm.QPCT)\" (code block 24 L3443); \"new_q = [qrow(sim[nk][:, h]) for h in range(4)]\" (code block 24 L3450). \"mean_d = rho_path * mean_d_base * dev ** P[\"DEATH_CASE_NOISE_SHARE\"]\" (code block 27 L4675); \"new_d = _nbinom(rng, np.maximum(mean_d, 1e-6), kd)\" (code block 27 L4677).",
+        "spatial_information": "\"**Nord-Kivu is now adding more cases than Ituri for the first time**\" (explanation L253); \"mix argument is used only to justify keeping the ratio drift non-negative, never to size\" (explanation L266); \"it\" (explanation L267)."
+      },
+      "confidence": "low",
+      "notes": "The central case dynamics are the weighted observed-count level propagated by fitted-and-shrunk growth with deterministic damping. The fitted QP intercept/predicted counts do not supply that level. Centred stochastic level/growth/random-walk perturbations and count/reporting noise form the predictive uncertainty around this arithmetic own-count path; taking simulated medians does not by itself establish a statistical central method. Missed reporting depresses the first-horizon central count slightly and transfers arrivals between later windows (L404–412); bulk reclassification adds an observation correction (code block 27 L4679–4685). Parameter selection is unclear because several reused numerical parameters have no original origin: DAMP=.85, RW_SD=.0145, GROWTH_DF=5, MISS_2DAY_SHARE=.25 and DUMP_LOGSD=.55. Known sources include locally fitted growth/ratios/scatter and backtest-selected values ([BT] provenance stated in code block 27 L4153), with judgemental retention/selection among data-derived candidates and deliberately conservative hazard/width choices. A global statement that all judgement calls are named does not establish missing numerical origins. Both metrics inherit the case-side unknown parameters. Uncertainty uses parametric Monte Carlo quantiles with chosen/tuned dispersions and reporting parameters. The score record of this task explicitly confirms retaining widths after coverage is reconsidered at origin level (L765–829), so error_calibrated and previous_forecast_scoring apply. The scenario comparison table in §7.4 only diagnoses placements within the completed forecast; it does not construct its intervals. Ordinary stochastic reporting-event draws are not separately coded scenario construction here. Reporting adjustment is explicit in the missed-report and reclassification mechanisms. CDC CFA is an external model/assessment reference because its scenario reading explicitly supports keeping the tails rather than calibrating only to plateau origins (L590–597). It supplies qualitative support, not a numerical external projection or parameter; medRxiv supports recency/damping qualitatively, and MMWR is explicitly unused (L95–98), so all three publication uses are mentioned_only. Saved explanation L107–121 and L1000–1002 explicitly link the shown model/generator to the final submitted values, corroborating the invocation despite repository-copy caveats. Cumulative values accumulate the same simulated weekly paths. The death-producing operation is a contemporaneous case-intensity conversion with a drifting CFR-like ratio; DEATH_LAG_DAYS=0 and the realised-case-noise factor affect uncertainty/co-movement without introducing a distributed-lag method. The weighted direct death/case observed-rate quotient estimates the ratio; it does not supply an independently extrapolated death path to blend. Upstream cases are count_extrapolation. Additional death parameters with unspecified origins include the RHO_MIN/.MAX bounds and DEATH_CASE_NOISE_SHARE=.85 (code block 27 L4293–4297). Observed provincial composition explicitly keeps the death-ratio drift non-negative, even though its numerical size follows the reference national series (L253–267), so spatial_adjustment applies; the national/province disagreement is documented and the rule for using each is resolved, not an unresolved label conflict."
+    }
+  ]
+}

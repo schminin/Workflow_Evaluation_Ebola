@@ -1,0 +1,86 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "aad284ae2f71a244fda4",
+  "input_file": "results/forecast_methods/inputs/2026-11-24/Claude_Numbers-Base_offline_numbers_aad284ae2f71a244fda4.md",
+  "labelled_by": "GPT-6",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "hand_in_text",
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": []
+      },
+      "confidence": "high",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "evidence": {
+        "central_method": "\"daily rate +1 = 63.5 × 0.990 = **62.865**\" (explanation L316); \"daily rate +4 = 60.68359 × 0.975 = **59.16650**\" (explanation L319)",
+        "parameter_selection": "\"(i) and (ii) averaged: (455.65 + 442.0)/2 = **448.8/week** (64.12/day)\" (explanation L271); \"The downward nudge is a named judgement call\" (explanation L273); \"**Central call: 0.990 / 0.985 / 0.980 / 0.975 per week**\" (explanation L294); \"λ₀ level uncertainty **0.065** (realised case level log errors rms = 0.0605, rounded up a little for estimation error\" (explanation L484)",
+        "uncertainty_methods": "\"Each `new` increment is distributed about its median as median × exp(±φ(|z|) · σ · |z|)\" (explanation L477); \"I publish **cases base σ = 0.160 / 0.175 / 0.191 / 0.210**\" (explanation L486); \"The multiple is cut because: (i) **sixteen** rounds have produced **zero** 90%-band breaches\" (explanation L486)",
+        "computation": "\"62.865 × 8.91 = 560.13 → **560**\" (explanation L316); \"lo90 = 560 × e^(−1.6449 × 0.146789) = 560 × e^(−0.2414493) = 560 × 0.785489 = 439.9 → **440**\" (explanation L510); \"All arithmetic above was done by hand; no script was written or executed.\" (explanation L568)",
+        "spatial_information": "ABSENT: no sub-national geographic or spread information enters the DRC case construction in the complete explanation L37–L568; the static mobility inventory is explicitly unused (L55)."
+      },
+      "notes": "All four weekly case medians are the recent own-count level propagated by selected decline multipliers. Data-derived numerical levels, fitted/block growth estimates and observed residual/error scales are combined with a chosen level nudge, growth path, day-of-week factors, dispersion inflation, skew and dependence assumptions. Intervals use analytic modified-lognormal quantiles, not simulated draws; conceptual path draws at L467 do not establish Monte Carlo interval computation. Widths are reduced using prior forecast coverage (L136, L486), while reporting uncertainty/backlog and the extended reporting lag affect widths and the bridge (L68, L495). The scenario comparison at L326–L338 does not construct endpoints. Cumulative totals and dependence shrinkage are secondary arithmetic."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "central_method_other": [
+        "ratio_extrapolation",
+        "count_extrapolation"
+      ],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "hand_in_text",
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": []
+      },
+      "confidence": "high",
+      "metric": "deaths",
+      "central_method": "mixed",
+      "flags": [
+        "reporting_adjustment",
+        "cfr_based_deaths",
+        "previous_forecast_scoring"
+      ],
+      "evidence": {
+        "central_method": "\"Same-window ratio, drifting 0.535 → 0.550, applied to the case medians.\" (explanation L425); \"Direct death-series extrapolation\" (explanation L426); \"Lagged ratio 0.515 on the case path shifted back one window.\" (explanation L427); \"Blend with weights **1 / 1 / 0.5**\" (explanation L429)",
+        "parameter_selection": "\"(i) and (ii) averaged: (243.36 + 236.5)/2 = **239.93/week = 34.28/day**\" (explanation L385); \"Named as a judgement call with two supports\" (explanation L404); \"I set the drifting ratio at **0.535 / 0.540 / 0.545 / 0.550**\" (explanation L417); \"Mean of eleven = 5.466/11 = **0.4969**\" (explanation L419); \"Use **0.515** and down-weight it\" (explanation L419)",
+        "uncertainty_methods": "\"Each `new` increment is distributed about its median as median × exp(±φ(|z|) · σ · |z|)\" (explanation L477); \"**Base σ for deaths = 1.17 × cases: 0.187 / 0.205 / 0.223 / 0.246.**\" (explanation L488); \"the realised death level errors (+0.219, −0.002, −0.174, +0.078, +0.014; rms **0.1300**)\" (explanation L492)",
+        "computation": "\"+1 = (299.60 + 301.70 + 0.5 × 292.21)/2.5\" (explanation L431); \"lo90 = 299 × e^(−0.2821790) = 299 × 0.754139 = 225.5 → **225**\" (explanation L512); \"All arithmetic above was done by hand; no script was written or executed.\" (explanation L568)",
+        "spatial_information": "ABSENT: no sub-national geographic or spread information enters the death forecast or its upstream case path in the complete explanation L37–L568; mobility data are explicitly unused (L55)."
+      },
+      "notes": "All four horizons blend direct own-death count extrapolation with contemporaneous and one-fixed-lag CFR conversions of the case path; no delay-distribution convolution is used. Upstream cases are count extrapolation. Numeric observed death/case ratios and residual/error scales, plus upstream data-derived case inputs, combine with judgemental growth paths, conversion-ratio selection, blend weights, uncertainty inflation/skew and day-of-week factors. Death widths use the case width calibration from prior forecast coverage, death forecast level errors and the measured innovation-SD ratio (L486–L493), so error_calibrated and previous_forecast_scoring apply. Reporting-related skew is shared through the case forecast and specifically justified for deaths at L495. The interval quantiles and medians are calculated by explicit hand arithmetic; no simulation code exists."
+    }
+  ]
+}

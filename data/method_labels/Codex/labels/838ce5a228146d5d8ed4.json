@@ -1,0 +1,106 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "838ce5a228146d5d8ed4",
+  "input_file": "results/forecast_methods/inputs/2026-11-10/Codex_counts_online_numbers_838ce5a228146d5d8ed4.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_context"
+        ],
+        "literature": [
+          {
+            "citation": "[Hyndman & Athanasopoulos, Forecasting: Principles and Practice, 3rd ed.; 2021](https://otexts.com/fpp3/exponential-smoothing.html)",
+            "location": "explanation L55",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "[Bracher et al.; 2021-02-12](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1008618)",
+            "location": "explanation L56",
+            "use": "implemented"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"rate = weekly[-1]/P['weekly_window_days']\" (code block 5 L395); \"growth = P['trend_shrinkage']*math.log(weekly[-1]/weekly[0])/(len(weekly)-1)\" (code block 5 L396); \"centers.append(sum(rate*math.exp(growth*A(t)\" (code block 5 L408)",
+        "parameter_selection": "\"growth = P['trend_shrinkage']*math.log(weekly[-1]/weekly[0])/(len(weekly)-1)\" (code block 5 L396); \"cv = statistics.stdev(daily)/statistics.mean(daily)\" (code block 5 L402); \"Only the scale is calibrated; all other judgments remain documented below.\" (explanation L127); \"trend_shrinkage | `0.75` | Regularization toward zero\" (explanation L206); \"case_death_gaussian_correlation | `0.6`\" (explanation L214)",
+        "uncertainty_methods": "\"new[h] = floor(M[h]*exp(selected_scale*shock[h]) + 0.5)\" (explanation L101); \"Every quantile uses an inverse empirical CDF order statistic\" (explanation L114); \"Select the smallest mean normalized WIS among grid candidates satisfying pooled 50%, 80%, and 90% coverage floors.\" (explanation L127); \"weekly_report_log_sd_floor | `0.1` | Protects against smooth but incomplete or revised reporting.\" (explanation L210)",
+        "computation": "\"increment = math.floor(center*math.exp(scale*shock)+0.5)\" (code block 5 L434); \"return {name: ordered[(k*n+19)//20-1] for k, name in enumerate(QNAMES, 1)}\" (code block 5 L444); \"Every forecast value is computed from the sample paths.\" (explanation L234)",
+        "spatial_information": "\"uneven geographic progress, no confirmed peak at that time, reporting completeness concerns, uncertain pharmaceutical protection.\" (explanation L57); \"The September context is old and cannot establish November conditions.\" (explanation L59)"
+      },
+      "confidence": "medium",
+      "notes": "Both metrics extrapolate their own latest observed rates by a reproducible damped growth rule; the codebook therefore gives count_extrapolation despite the explanation calling the specification statistical. Parameters combine observed growth, CV and selected retrospective scale with judgemental trend shrinkage, damping, uncertainty floors/components and cross-metric correlation. Scale is chosen by coded WIS/coverage over earlier retrospective forecasts, supporting error_calibrated and previous_forecast_scoring (L116–179); the mounted prior itself has only partial observations, which confirm lower fitted rates without a bias correction. Reporting_adjustment records the uncertainty floor against incomplete/revised reporting (L210). Geography is discussed in the old contextual source, but no geographic-specific effect on values is stated; the source also discusses reporting completeness and protection, so its general uncertainty support is insufficient to identify a spatial adjustment. Bracher is implemented: the cited WIS method is coded (code block 5 L447–454), and its scores select the final scale (L499–511). Hyndman supplies conceptual justification alone, with no imported parameter (L55). The Africa CDC item at L57 is a news/press release, excluded from scientific publications. Medium confidence reflects inference about the limited spatial role; code use is explicitly linked by the saved explanation and script invocation."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_context"
+        ],
+        "literature": [
+          {
+            "citation": "[Hyndman & Athanasopoulos, Forecasting: Principles and Practice, 3rd ed.; 2021](https://otexts.com/fpp3/exponential-smoothing.html)",
+            "location": "explanation L55",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "[Bracher et al.; 2021-02-12](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1008618)",
+            "location": "explanation L56",
+            "use": "implemented"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"rate = weekly[-1]/P['weekly_window_days']\" (code block 5 L395); \"growth = P['trend_shrinkage']*math.log(weekly[-1]/weekly[0])/(len(weekly)-1)\" (code block 5 L396); \"centers.append(sum(rate*math.exp(growth*A(t)\" (code block 5 L408)",
+        "parameter_selection": "\"growth = P['trend_shrinkage']*math.log(weekly[-1]/weekly[0])/(len(weekly)-1)\" (code block 5 L396); \"cv = statistics.stdev(daily)/statistics.mean(daily)\" (code block 5 L402); \"Only the scale is calibrated; all other judgments remain documented below.\" (explanation L127); \"trend_shrinkage | `0.75` | Regularization toward zero\" (explanation L206); \"case_death_gaussian_correlation | `0.6`\" (explanation L214)",
+        "uncertainty_methods": "\"new[h] = floor(M[h]*exp(selected_scale*shock[h]) + 0.5)\" (explanation L101); \"Every quantile uses an inverse empirical CDF order statistic\" (explanation L114); \"Select the smallest mean normalized WIS among grid candidates satisfying pooled 50%, 80%, and 90% coverage floors.\" (explanation L127); \"weekly_report_log_sd_floor | `0.1` | Protects against smooth but incomplete or revised reporting.\" (explanation L210)",
+        "computation": "\"increment = math.floor(center*math.exp(scale*shock)+0.5)\" (code block 5 L434); \"return {name: ordered[(k*n+19)//20-1] for k, name in enumerate(QNAMES, 1)}\" (code block 5 L444); \"Every forecast value is computed from the sample paths.\" (explanation L234)",
+        "spatial_information": "\"uneven geographic progress, no confirmed peak at that time, reporting completeness concerns, uncertain pharmaceutical protection.\" (explanation L57); \"The September context is old and cannot establish November conditions.\" (explanation L59)"
+      },
+      "confidence": "medium",
+      "notes": "Both metrics extrapolate their own latest observed rates by a reproducible damped growth rule; the codebook therefore gives count_extrapolation despite the explanation calling the specification statistical. Parameters combine observed growth, CV and selected retrospective scale with judgemental trend shrinkage, damping, uncertainty floors/components and cross-metric correlation. Scale is chosen by coded WIS/coverage over earlier retrospective forecasts, supporting error_calibrated and previous_forecast_scoring (L116–179); the mounted prior itself has only partial observations, which confirm lower fitted rates without a bias correction. Reporting_adjustment records the uncertainty floor against incomplete/revised reporting (L210). Geography is discussed in the old contextual source, but no geographic-specific effect on values is stated; the source also discusses reporting completeness and protection, so its general uncertainty support is insufficient to identify a spatial adjustment. Bracher is implemented: the cited WIS method is coded (code block 5 L447–454), and its scores select the final scale (L499–511). Hyndman supplies conceptual justification alone, with no imported parameter (L55). The Africa CDC item at L57 is a news/press release, excluded from scientific publications. Medium confidence reflects inference about the limited spatial role; code use is explicitly linked by the saved explanation and script invocation."
+    }
+  ]
+}

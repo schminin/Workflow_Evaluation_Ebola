@@ -1,0 +1,78 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "7ec6ca60f686481dcf18",
+  "input_file": "results/forecast_methods/inputs/2026-10-27/Codex_all-data_online_all_7ec6ca60f686481dcf18.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "statistical_model",
+      "central_method_other": [],
+      "parameter_selection": "judgemental",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment"
+      ],
+      "misc": {
+        "spatial_information": [
+          "unclear"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"states = [categorical(rng, regime_prob[m]) for _ in range(N)]\" (code block 27 L1400); \"mean = now[m] * factors[i][k] * process[i][k] * durations[k] / 7.0\" (code block 27 L1425); \"inc.append([max(0, int(round(incident[i][k] + recoverable_missing[i] * alloc[m][i][k])) ) for k in range(4)])\" (code block 27 L1434); \"vals = quantile_row([row[k - 1] for row in matrix], integer=True)\" (code block 27 L1471)",
+        "parameter_selection": "\"These are judgment parameters, not output probabilities\" (explanation L84); \"# Judgment parameters.\" (code block 27 L1352); \"reporting artifacts keep the scenario mixture broad.\" (code block 27 L1353); \"The scenario prior is therefore based on cumulative-series behavior and the CDC nowcasting principle that recent declines can be reporting-delay artifacts.\" (explanation L155); \"# First four cells are reports in +1..+4; last cell is after +4.\" (code block 27 L1387); \"alpha = [v * 80.0 for v in late_alloc[m]]\" (code block 27 L1391)",
+        "uncertainty_methods": "\"High-level response activity supports retaining plateau and decline paths\" (explanation L62); \"A lognormal process perturbation\" (explanation L84); \"return max(0, int(round(rng.gauss(mean, sd))))\" (code block 27 L1309); \"# A small Dirichlet draw represents uncertainty in delay shape.\" (code block 27 L1388); \"the same pathwise late-allocation draws add backlog arrivals to future reported increments.\" (explanation L162)",
+        "computation": "\"the paths above are the last successful run.\" (explanation L52); \"inc.append([max(0, int(round(incident[i][k] + recoverable_missing[i] * alloc[m][i][k])) ) for k in range(4)])\" (code block 27 L1434); \"out.append(x[lo] + (x[hi] - x[lo]) * (pos - lo))\" (code block 27 L1268); \"The validator was run after the final generation and reported: **PASS**\" (explanation L171)",
+        "spatial_information": "\"which describes ongoing transmission, geographic expansion and cross-border risk\" (explanation L60); \"for population-level surveillance, access, response and cross-border context\" (explanation L62); ABSENT: L75–L95 and code block 27 L1343–L1476 give the national simulation without identifying a role for the observed geographic findings in its regime settings."
+      },
+      "confidence": "low",
+      "notes": "The submitted medians and bands are quantiles of a national scenario mixture that uses metric-specific reported-count levels, count noise and an additive recoverable reporting component. Scenario and reporting inputs are treated as subjective judgments. High-level response activity supports including plateau and decline scenarios. The geographic findings are part of shared context and clearly enter spillover, while their role in eliciting the numbers setting is unresolved. The October 20 comparison is partial, and L167 attributes the updated medians to the new anchor, recent counts and explicit backlog."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "statistical_model",
+      "central_method_other": [],
+      "parameter_selection": "judgemental",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment"
+      ],
+      "misc": {
+        "spatial_information": [
+          "unclear"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"states = [categorical(rng, regime_prob[m]) for _ in range(N)]\" (code block 27 L1400); \"mean = now[m] * factors[i][k] * process[i][k] * durations[k] / 7.0\" (code block 27 L1425); \"inc.append([max(0, int(round(incident[i][k] + recoverable_missing[i] * alloc[m][i][k])) ) for k in range(4)])\" (code block 27 L1434); \"vals = quantile_row([row[k - 1] for row in matrix], integer=True)\" (code block 27 L1471)",
+        "parameter_selection": "\"These are judgment parameters, not output probabilities\" (explanation L84); \"# Judgment parameters.\" (code block 27 L1352); \"reporting artifacts keep the scenario mixture broad.\" (code block 27 L1353); \"The scenario prior is therefore based on cumulative-series behavior and the CDC nowcasting principle that recent declines can be reporting-delay artifacts.\" (explanation L155); \"# First four cells are reports in +1..+4; last cell is after +4.\" (code block 27 L1387); \"alpha = [v * 80.0 for v in late_alloc[m]]\" (code block 27 L1391)",
+        "uncertainty_methods": "\"High-level response activity supports retaining plateau and decline paths\" (explanation L62); \"A lognormal process perturbation\" (explanation L84); \"return max(0, int(round(rng.gauss(mean, sd))))\" (code block 27 L1309); \"# A small Dirichlet draw represents uncertainty in delay shape.\" (code block 27 L1388); \"the same pathwise late-allocation draws add backlog arrivals to future reported increments.\" (explanation L162)",
+        "computation": "\"the paths above are the last successful run.\" (explanation L52); \"inc.append([max(0, int(round(incident[i][k] + recoverable_missing[i] * alloc[m][i][k])) ) for k in range(4)])\" (code block 27 L1434); \"out.append(x[lo] + (x[hi] - x[lo]) * (pos - lo))\" (code block 27 L1268); \"The validator was run after the final generation and reported: **PASS**\" (explanation L171)",
+        "spatial_information": "\"which describes ongoing transmission, geographic expansion and cross-border risk\" (explanation L60); \"for population-level surveillance, access, response and cross-border context\" (explanation L62); ABSENT: L75–L95 and code block 27 L1343–L1476 give the national simulation without identifying a role for the observed geographic findings in its regime settings."
+      },
+      "confidence": "low",
+      "notes": "The submitted medians and bands are quantiles of a national scenario mixture that uses metric-specific reported-count levels, count noise and an additive recoverable reporting component. Scenario and reporting inputs are treated as subjective judgments. High-level response activity supports including plateau and decline scenarios. The geographic findings are part of shared context and clearly enter spillover, while their role in eliciting the numbers setting is unresolved. The October 20 comparison is partial, and L167 attributes the updated medians to the new anchor, recent counts and explicit backlog."
+    }
+  ]
+}

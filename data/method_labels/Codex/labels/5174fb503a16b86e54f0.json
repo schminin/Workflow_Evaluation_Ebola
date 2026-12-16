@@ -1,0 +1,98 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "5174fb503a16b86e54f0",
+  "input_file": "results/forecast_methods/inputs/2026-12-01/Claude_all-data_offline_all_5174fb503a16b86e54f0.md",
+  "labelled_by": "Codex (GPT-6)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "hand_in_text",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment",
+          "spatial_prediction"
+        ],
+        "literature": [
+          {
+            "citation": "WHO's June SEIRD 12-week importation probabilities",
+            "location": "explanation L67",
+            "use": "unclear"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"Cases: b = 0.45 × 480 + 0.30 × 454 + 0.25 × 458.67\" (explanation L176); \"Medians: new_k = 467 · e^(0.001165k)\" (explanation L200).",
+        "parameter_selection": "\"σ_obs = 0.082 and baseline uncertainty σ_b = 0.040\" (explanation L205); \"**cut σ_obs from 0.090 to 0.082 for cases and from 0.100 to 0.098 for deaths**\" (explanation L119); \"I therefore let it tilt weight toward B/C rather than impose a step.\" (explanation L196). ABSENT: the numerical origin of baseline uncertainty σ_b=0.040 (cases) and σ_b=0.044 (deaths/upstream) is not documented in explanation L37–477, including L205 and L256.",
+        "uncertainty_methods": "\"r a scenario-level weekly ratio drawn from a seven-point grid\" (explanation L172); \"**σ_down = 0.93·s_k, σ_up = 1.14·s_k**\" (explanation L207); \"lo90 = 467.54 · e^(−1.645 × 0.114434)\" (explanation L209).",
+        "computation": "\"All arithmetic below was done by hand; no code was executed.\" (explanation L54); \"467 × 1.001166 = **467.54 → 468**\" (explanation L201); \"lo90 = 467.54 · e^(−1.645 × 0.114434)\" (explanation L209).",
+        "spatial_information": "\"**The geography shifted.**\" (explanation L110); \"a new provincial focus or a large backlog release\" (explanation L188); \"North Kivu outnumbering Ituri on four of five days\" (explanation L194); \"The grid is near-symmetric\" (explanation L194)."
+      },
+      "confidence": "low",
+      "notes": "Parameter selection is unclear: σ_b=0.040 for cases and σ_b=0.044 for deaths are supplied without the origin of those numerical baseline dispersions. Known sources include data-derived regressions, observed ratio scatter and their numerical influence on selected noise/ratio values, plus judgemental scenario rates/weights, baseline weights, asymmetry factors and reporting-revision probabilities. The external epiforecasts estimates support the grid qualitatively/comparatively rather than supplying a complete adopted projection. Reporting adjustments include setting baselines below the latest week for strike-end catch-up (L176), laboratory-throughput risk in lower-tail scenario weights (L451), and the death reporting revision. Context adjustment is explicit: the funeral-gathering restriction tilts scenario B/C weights (L196). Earlier forecast scoring re-centres the growth grid (L153–156); width changes are attributed to current ISO-week residual/ratio evidence, so a scoring check alone is not labelled error_calibrated here. Every calculation is explicitly by hand (L54). Observed provincial dynamics set grid weights (L194); prediction of a new provincial focus is scenario G (L188), so spatial_adjustment and spatial_prediction apply, without geographic-unit model aggregation. Routine sitreps, Reuters news analysis and project/data snapshots are excluded from literature. The identified WHO June SEIRD model may refer to a scientific modelling report, but no title/author/publication URL or direct Numbers use is established; its ambiguous publication identity is retained with use unclear. The cases central path is an observed-count weighted level multiplied by the median growth ratio of the chosen scenario grid. No fitted model predicted counts supply the base. Analytic lognormal error propagation and scenario-wise cumulative path sums supply intervals; describing scenario draws does not establish Monte Carlo simulation. Cumulative medians sum the same case path."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "mixed",
+      "central_method_other": [
+        "count_extrapolation",
+        "ratio_extrapolation"
+      ],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "hand_in_text",
+      "flags": [
+        "reporting_adjustment",
+        "cfr_based_deaths",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment",
+          "spatial_prediction"
+        ],
+        "literature": [
+          {
+            "citation": "WHO's June SEIRD 12-week importation probabilities",
+            "location": "explanation L67",
+            "use": "unclear"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"**Organic medians** are the average of two reads\" (explanation L250); \"d = 245 × r^k\" (explanation L251); \"*From cases × forward ratio 0.525:*\" (explanation L252); \"a 1.5% chance of a +314 step lifts the reported median by about 1\" (explanation L263).",
+        "parameter_selection": "\"σ_obs = 0.082 and baseline uncertainty σ_b = 0.040\" (explanation L205); \"**cut σ_obs from 0.090 to 0.082 for cases and from 0.100 to 0.098 for deaths**\" (explanation L119); \"I therefore let it tilt weight toward B/C rather than impose a step.\" (explanation L196). ABSENT: the numerical origin of baseline uncertainty σ_b=0.040 (cases) and σ_b=0.044 (deaths/upstream) is not documented in explanation L37–477, including L205 and L256. \"**Forward ratio set at 0.525**\" (explanation L121); \"log-sd **0.060, 0.070, 0.080, 0.090**\" (explanation L256).",
+        "uncertainty_methods": "\"r a scenario-level weekly ratio drawn from a seven-point grid\" (explanation L172); \"same two-piece skew (0.93 / 1.14)\" (explanation L257); \"F(x) = (1−p)·F_org(x) + p·F_org(x−314) = q\" (explanation L259); \"incremental probabilities **0.015, 0.013, 0.011, 0.009**\" (explanation L259).",
+        "computation": "\"All arithmetic below was done by hand; no code was executed.\" (explanation L54); \"Averages: **245.38, 245.66, 245.95, 246.23**\" (explanation L254); \"x = 245.38 · e^(0.003224) = 246.2 → **246**\" (explanation L263); \"x = 245.38 · e^(0.304921) = 332.9 → **333**\" (explanation L264).",
+        "spatial_information": "\"a new provincial focus or a large backlog release\" (explanation L188); \"North Kivu outnumbering Ituri on four of five days\" (explanation L194); \"Deaths = the same r-grid combined with a forward death:case ratio\" (explanation L172); \"**The +314 Ituri harmonisation**\" (explanation L77)."
+      },
+      "confidence": "low",
+      "notes": "Parameter selection is unclear: σ_b=0.040 for cases and σ_b=0.044 for deaths are supplied without the origin of those numerical baseline dispersions. Known sources include data-derived regressions, observed ratio scatter and their numerical influence on selected noise/ratio values, plus judgemental scenario rates/weights, baseline weights, asymmetry factors and reporting-revision probabilities. The external epiforecasts estimates support the grid qualitatively/comparatively rather than supplying a complete adopted projection. Reporting adjustments include setting baselines below the latest week for strike-end catch-up (L176), laboratory-throughput risk in lower-tail scenario weights (L451), and the death reporting revision. Context adjustment is explicit: the funeral-gathering restriction tilts scenario B/C weights (L196). Earlier forecast scoring re-centres the growth grid (L153–156); width changes are attributed to current ISO-week residual/ratio evidence, so a scoring check alone is not labelled error_calibrated here. Every calculation is explicitly by hand (L54). Observed provincial dynamics set grid weights (L194); prediction of a new provincial focus is scenario G (L188), so spatial_adjustment and spatial_prediction apply, without geographic-unit model aggregation. Routine sitreps, Reuters news analysis and project/data snapshots are excluded from literature. The identified WHO June SEIRD model may refer to a scientific modelling report, but no title/author/publication URL or direct Numbers use is established; its ambiguous publication identity is retained with use unclear. At every horizon the organic death central path averages own-death count extrapolation and contemporaneous CFR-scaled upstream case extrapolation. A two-branch +314 reporting-revision mixture then shifts submitted death medians and intervals; this is a reporting correction to the documented blended count/CFR path. The same mixture is solved on cumulative organic path sums using cumulative revision probability, so cumulative medians need not equal sums of weekly medians. Both central families therefore remain mixed; scenario weights and analytic CDF inversion determine the revision shift. Geographic use propagates through the common grid and upstream case forecast, and the specified Ituri revision is itself a spatial reporting adjustment."
+    }
+  ]
+}

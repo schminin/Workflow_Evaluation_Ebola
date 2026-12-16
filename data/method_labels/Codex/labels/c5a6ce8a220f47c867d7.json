@@ -1,0 +1,147 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "c5a6ce8a220f47c867d7",
+  "input_file": "results/forecast_methods/inputs/2026-10-27/Claude_all-data_offline_all_c5a6ce8a220f47c867d7.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental",
+        "literature_value"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "hand_in_text",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment",
+          "spatial_prediction"
+        ],
+        "literature": [
+          {
+            "citation": "WHO stochastic SEIRD 12-week importation probabilities",
+            "location": "explanation L71",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "second IHR EC report",
+            "location": "explanation L71",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "epiforecasts BVDOutbreakSize release of 2026-10-23",
+            "location": "explanation L71",
+            "use": "numbers_forecast"
+          },
+          {
+            "citation": "IOM DTM South Sudan Ebola-preparedness flow monitoring Round 3",
+            "location": "explanation L71",
+            "use": "unclear"
+          },
+          {
+            "citation": "Imperial MRC GIDA report of 2026-05-18",
+            "location": "explanation L73",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"**Baseline b = 492.**\" (explanation L154); \"Medians: `new` = b · (8/7 at +1) · r^m with r = 1.009\" (explanation L178)",
+        "parameter_selection": "\"**+0.0242 per week**, weekly ratio exp(0.0242) = **1.0245**\" (explanation L105); \"matching both the six-week Saturday fit (+2.4%) and the epiforecasts latest growth band\" (explanation L135); \"the **latest growth rate at 0.001–0.011 per day (30% CrI)**\" (explanation L109); \"I use **σ_obs = 0.095** for one week of reported cases (a little above the fitted residual to carry the risk of a late-September-style one-week dip)\" (explanation L111); \"Right skew is applied as a two-piece lognormal: σ_down = 0.92·s_k, σ_up = 1.15·s_k\" (explanation L188)",
+        "uncertainty_methods": "\"while the reporting-noise term stays fixed at one window's worth\" (explanation L192); \"I use **σ_obs = 0.095** for one week of reported cases\" (explanation L111); \"It widens because scenario uncertainty in r compounds as m² in the variance\" (explanation L192); \"Right skew is applied as a two-piece lognormal\" (explanation L188); \"read its quantiles by interpolating ln S at the scenario cumulative-weight midpoints\" (explanation L196)",
+        "computation": "\"All arithmetic below was done by hand; no code was executed.\" (explanation L56); \"Medians: `new` = b · (8/7 at +1) · r^m with r = 1.009\" (explanation L178); \"lo90 = 567.7·exp(−1.645×0.12661) = 567.7×0.81198 = 461.0\" (explanation L190)",
+        "spatial_information": "\"re-ignition at Mahagi and Tchomia and three reset 21-day counters at Muyisa, Misebere and Kihinga\" (explanation L172); \"a new provincial focus (Nord-Ubangi, Tshopo) or the Mongbwalu/Bunia chain takes off\" (explanation L166)"
+      },
+      "confidence": "high",
+      "notes": "The recent-count baseline is projected with the interpolated scenario-grid median growth for all four weeks, including day-count alignment in week 1. In-run trend fits and the external BVDOutbreakSize growth range informed the judgemental growth grid and weights (L105–109, L134–135, L156–174). Fitted residual scatter informs the judgementally widened reporting-noise term, with selected baseline uncertainty and skew (L111, L186–188). Prior case forecast scoring informed the growth revision (L123–135). Intervention and service effects shape the scenario weights (L165, L172–174), while reporting volatility and anticipated backlog recovery shape the interval (L150, L186–192, L376). The IOM mention identifies a named flow-monitoring release of uncertain publication type."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "mixed",
+      "central_method_other": [
+        "count_extrapolation",
+        "ratio_extrapolation"
+      ],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental",
+        "literature_value"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "scenario",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "hand_in_text",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference",
+        "cfr_based_deaths"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment",
+          "spatial_prediction"
+        ],
+        "literature": [
+          {
+            "citation": "WHO stochastic SEIRD 12-week importation probabilities",
+            "location": "explanation L71",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "second IHR EC report",
+            "location": "explanation L71",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "epiforecasts BVDOutbreakSize release of 2026-10-23",
+            "location": "explanation L71",
+            "use": "numbers_forecast"
+          },
+          {
+            "citation": "IOM DTM South Sudan Ebola-preparedness flow monitoring Round 3",
+            "location": "explanation L71",
+            "use": "unclear"
+          },
+          {
+            "citation": "Imperial MRC GIDA report of 2026-05-18",
+            "location": "explanation L73",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"**From the deaths series itself:** base 250\" (explanation L206); \"**From cases × ratio:** 567.7 / 501.5 / 506.1 / 510.6 × 0.505, 0.505, 0.500, 0.495\" (explanation L207); \"Published medians are the average of the two reads\" (explanation L209); \"**Baseline b = 492.**\" (explanation L154); \"Medians: `new` = b · (8/7 at +1) · r^m with r = 1.009\" (explanation L178)",
+        "parameter_selection": "\"The forward ratio of 0.505 sits between the six-week pooled 0.494 and the three-week pooled 0.512, and is trimmed only slightly at +3/+4\" (explanation L209); \"Log-sd of the six weekly ratios = **0.074**, which sets the forward ratio uncertainty in §4.4.\" (explanation L113); \"I use **σ_obs = 0.105** for deaths because the 280 week may contain batch-validated community deaths.\" (explanation L111); \"**+0.0242 per week**, weekly ratio exp(0.0242) = **1.0245**\" (explanation L105); \"matching both the six-week Saturday fit (+2.4%) and the epiforecasts latest growth band\" (explanation L135); \"the **latest growth rate at 0.001–0.011 per day (30% CrI)**\" (explanation L109); \"I use **σ_obs = 0.095** for one week of reported cases (a little above the fitted residual to carry the risk of a late-September-style one-week dip)\" (explanation L111); \"Right skew is applied as a two-piece lognormal: σ_down = 0.92·s_k, σ_up = 1.15·s_k\" (explanation L188)",
+        "uncertainty_methods": "\"the death:case ratio (log-sd 0.07, 0.08, 0.09, 0.10 at +1…+4, against a realised weekly ratio log-sd of 0.074)\" (explanation L211); \"same two-piece skew\" (explanation L212); \"Cumulative deaths use the same path-sum machinery on scenario-specific death sums\" (explanation L214); \"**Changes made this week as a result.**\" (explanation L134); \"The death:case-ratio uncertainty term is widened from 0.06–0.09 to **0.07–0.10** per horizon\" (explanation L137)",
+        "computation": "\"All arithmetic below was done by hand; no code was executed.\" (explanation L56); \"**From the deaths series itself:** base 250\" (explanation L206); \"**From cases × ratio:** 567.7 / 501.5 / 506.1 / 510.6 × 0.505, 0.505, 0.500, 0.495\" (explanation L207); \"Published medians are the average of the two reads\" (explanation L209); \"lo90(+1) = 287.6·exp(−1.645×0.14923) = 287.6×0.78232 = 225.0\" (explanation L212)",
+        "spatial_information": "\"re-ignition at Mahagi and Tchomia and three reset 21-day counters at Muyisa, Misebere and Kihinga\" (explanation L172); \"a new provincial focus (Nord-Ubangi, Tshopo) or the Mongbwalu/Bunia chain takes off\" (explanation L166)"
+      },
+      "confidence": "high",
+      "notes": "At every horizon, the arithmetic mean blends a recent-death count extrapolation with case forecasts scaled by a reported death-to-case ratio. Both components use the growth grid informed by recent fits, published model estimates and judgemental scenario choices (L105–109, L135, L156–174, L206–207). Pooled observed ratios inform the judgementally selected conversion ratio and its later trim for care capacity (L209). Observed residual and ratio variability informs selected dispersion and skew (L111–113, L137, L211–212). The earlier death forecast missed high on two successive weeks, prompting a revised ratio and wider ratio uncertainty (L123–137). The baseline is lowered from the last observed week in part for suspected backlog clearance (L376). The growth grid carries spatial influences into both components."
+    }
+  ]
+}

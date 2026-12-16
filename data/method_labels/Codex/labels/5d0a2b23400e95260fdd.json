@@ -1,0 +1,76 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "5d0a2b23400e95260fdd",
+  "input_file": "results/forecast_methods/inputs/2026-10-27/Codex_counts-report-summaries_offline_all_5d0a2b23400e95260fdd.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "unclear",
+      "central_method_other": [],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "unclear",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "unclear"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"I constructed one joint hand-built ensemble of 100 equal-weight scenario paths.\" (explanation L94); \"median new values are 570, 550, 550 and 550.\" (explanation L98); ABSENT: L92–L101 do not give the individual path rules or the generation of their median support.",
+        "parameter_selection": "\"100 equal-weight scenario paths\" (explanation L94); ABSENT: L92–L101 do not give how the path values or numerical inputs were set.",
+        "uncertainty_methods": "\"The displayed new-count quantiles are the marginal quantiles of those joint paths.\" (explanation L96); \"Recoverable late reports are included in the reported-count paths, especially in the upper near-term tail.\" (explanation L94); \"The current upward weekly ratios increase the near-term reacceleration mass\" (explanation L118)",
+        "computation": "\"The displayed new-count quantiles are the marginal quantiles of those joint paths.\" (explanation L96); ABSENT: L94–L101 show new-count summaries and hand checks on cumulative values, without path values or arithmetic establishing calculation of the primary new-count quantiles.",
+        "spatial_information": "\"These findings support both intervention-compatible plateau/decline paths and continued/reaccelerating paths\" (explanation L52); \"This widening represents accumulated regime uncertainty, geographic extension, and delayed reporting\" (explanation L101)"
+      },
+      "confidence": "low",
+      "notes": "A manually assembled scenario ensemble supplies the submitted marginal quantiles. Its path-generating procedure, numerical input origins, and full primary quantile derivation are unresolved. The observed response and geographic context informed the scenarios, and late reports influenced the upper tails. The prior comparison at L88 leaves its separate effect on numbers unclear. L101 gives geographic expansion as an uncertainty source without specifying a future spread prediction."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "unclear",
+      "central_method_other": [],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "unclear",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "unclear"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"I constructed one joint hand-built ensemble of 100 equal-weight scenario paths.\" (explanation L94); \"median new values are 300, 300, 295 and 295.\" (explanation L99); ABSENT: L92–L101 do not give the individual path rules or the generation of their median support.",
+        "parameter_selection": "\"100 equal-weight scenario paths\" (explanation L94); ABSENT: L92–L101 do not give how the path values or numerical inputs were set.",
+        "uncertainty_methods": "\"The displayed new-count quantiles are the marginal quantiles of those joint paths.\" (explanation L96); \"Recoverable late reports are included in the reported-count paths, especially in the upper near-term tail.\" (explanation L94); \"The current upward weekly ratios increase the near-term reacceleration mass\" (explanation L118)",
+        "computation": "\"The displayed new-count quantiles are the marginal quantiles of those joint paths.\" (explanation L96); ABSENT: L94–L101 show new-count summaries and hand checks on cumulative values, without path values or arithmetic establishing calculation of the primary new-count quantiles.",
+        "spatial_information": "\"These findings support both intervention-compatible plateau/decline paths and continued/reaccelerating paths\" (explanation L52); \"This widening represents accumulated regime uncertainty, geographic extension, and delayed reporting\" (explanation L101)"
+      },
+      "confidence": "low",
+      "notes": "A manually assembled scenario ensemble supplies the submitted marginal quantiles. Its path-generating procedure, numerical input origins, and full primary quantile derivation are unresolved. The observed response and geographic context informed the scenarios, and late reports influenced the upper tails. The prior comparison at L88 leaves its separate effect on numbers unclear. L101 gives geographic expansion as an uncertainty source without specifying a future spread prediction."
+    }
+  ]
+}

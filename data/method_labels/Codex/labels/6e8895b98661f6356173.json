@@ -1,0 +1,187 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "6e8895b98661f6356173",
+  "input_file": "results/forecast_methods/inputs/2026-12-01/Claude_counts-report-summaries_online_all_6e8895b98661f6356173.md",
+  "labelled_by": "Codex (GPT-6)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "statistical_model",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_model",
+          "spatial_adjustment",
+          "spatial_prediction"
+        ],
+        "literature": [
+          {
+            "citation": "BRAVO study daily figures",
+            "location": "explanation L202",
+            "use": "unclear"
+          },
+          {
+            "citation": "CDC Center for Forecasting and Outbreak Analytics, *Scenario assessment: 2026 Ebola disease outbreak caused by Bundibugyo virus in the Democratic Republic of Congo*",
+            "location": "explanation L218",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Dalziel et al., *Unreported cases in the 2014–2016 Ebola epidemic: spatiotemporal variation*, PLoS NTD 2018",
+            "location": "explanation L220",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "BlueDot, *Estimating the true size of the Ebola Bundibugyo virus disease outbreak in the DRC as of June 9, 2026*",
+            "location": "explanation L221",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "van Zandvoort, Procter, Azam, Sherratt, Davies (CMMID/LSHTM), *Epidemiology and Risk Profile of Ebola Cases Outside Africa, 1976–May 2026*",
+            "location": "explanation L222",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Chamla et al., recalibrated stochastic modelling study, *Lancet Infect Dis* 2026",
+            "location": "explanation L223",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Park et al., *Estimating epidemiological delay distributions for infectious diseases*",
+            "location": "explanation L225",
+            "use": "implemented"
+          },
+          {
+            "citation": "WHO Ebola Response Team, *N Engl J Med* 2014;371:1481-95",
+            "location": "explanation L226",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "CDC, *Modeled Scenario Projections for the Ebola Disease Outbreak Caused by Bundibugyo Virus, 2026*, MMWR 75",
+            "location": "explanation L227",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"r_new = rinf + (r_cur - rinf) * decay + eps[wk_i] * math.sqrt(dtw)\" (code block 32 L4113); \"lamI = I0[None, :] * np.exp(GI + AC)\" (code block 32 L4144); \"lamE = E0[None, :] * np.exp(GE + AC)\" (code block 32 L4145); \"lamC = lamI + lamE\" (code block 32 L4146)",
+        "parameter_selection": "\"RAW_NATIONAL_READ = +0.00488        # simple mean of the eleven\" (code block 23 L2217); \"The forward prior `R_PRIOR = −0.020/week` is a judgement and is named as one.\" (explanation L365); \"W_READ, R_PRIOR = 0.70, -0.020\" (code block 23 L2228); \"Every judgement call is a NAMED CONSTANT in section 2 with the evidence that sets it in the\" (code block 23 L2060); \"**Level uncertainty is cut only slightly**, `L0_SD` 0.100 → **0.090**.\" (explanation L146)",
+        "uncertainty_methods": "\"return np.percentile(a, QLEVELS)\" (code block 32 L4221); \"rinf = R_INF_MU + _norm(R_INF_SD, N)\" (code block 32 L4085); \"CP_BRANCH_P = [0.40, 0.38, 0.22]\" (code block 32 L3881); \"cp_branch = RNG.choice(3, N, p=CP_BRANCH_P)\" (code block 32 L4088); \"Both are stated as judgements.\" (explanation L510); \"obs[k] = lat[k] * np.exp(_norm(sig * math.sqrt(7.0 / BLOCK_LEN[k]), N))\" (code block 32 L4176)",
+        "computation": "\"* `all_forecast_2026-12-01.py` — the model (numpy seed `20261201`; 250 000 latent daily paths,\" (explanation L58); \"400 000 underreporting draws, 120 000 delay scenarios); **writes the five CSVs**.\" (explanation L59); \"Run with `/usr/local/bin/python3.13`\" (explanation L63); \"return np.percentile(a, QLEVELS)\" (code block 32 L4221); \"qn = np.round(q(nw)).astype(int)\" (code block 32 L4231)",
+        "spatial_information": "\"lamC = lamI + lamE\" (code block 32 L4146); \"COMP_SHRINK` is raised 0.15 → **0.20**.\" (explanation L417); \"**Kibirizi (North Kivu) became the 69th affected health zone on 22 November**\" (explanation L425); \"**Scenario C** (very large, sustained outbreak, high-intensity transmission in multiple areas, geographic expansion, higher cross-border risk)\" (explanation L218); \"This is the main external reason `R_PRIOR` is only −0.020/week and `W_READ` only 0.70\" (explanation L218)"
+      },
+      "confidence": "high",
+      "notes": "Across +1–+4 the published medians and all interval endpoints are quantiles of the same simulated reported-count paths. Cases use a phenomenological two-area geometric intensity model with AR(1) drift, random innovations and changepoints; there is no renewal/branching transmission equation, and the quoted Rt conversions are descriptive only. The recent means and fitted endpoints set the anchor level, rather than forming separately projected forecast paths. Parameter provenance is data-derived for the eleven growth reads, component growth and estimated level inputs, and judgemental for tuned level/drift/component weights, forward/relaxation priors, noise scales, reporting probabilities and scenario weights; no numerical publication estimate feeds the numbers model. The weighted control/extension-escalation/Ituri-rebound mixture supplies scenario uncertainty in addition to parametric simulation. Geographic components are modelled separately and summed; new-zone and province-specific surveillance evidence changes component/scenario weights. The predicted geographic expansion in CDC CFA Scenario C explicitly constrains the forward prior and read weight, supporting spatial_prediction. Reporting adjustment is explicit in the missing-Sunday/deferral/backlog observation layer (explanation L546–L557 and L630–L634). Context adjustment follows vaccination/response effects on the control branch and drift prior: \"what vaccination does is enter (a) the `control` changepoint branch\" (explanation L509), \"and (b) the −0.020/week forward prior in `R0_NATIONAL`\" (explanation L510). Previous forecast scoring changed level-blend weights (explanation L124–L145); width changes are explained by observed-series variability rather than an empirical forecast-error interval calibration, so error_calibrated is not selected. CDC CFA provides an external scenario-model reference: \"This is the main external reason `R_PRIOR` is only −0.020/week and `W_READ` only 0.70\" (explanation L218); its qualitative support is mentioned_only in literature. Park is implemented in the attributed half-day censoring correction (code block 32 L4479–L4488); the resulting late-reporting calculation explicitly informs the choice against a backfill ramp and the recent level (explanation L1085–L1114), so it informs this numbers forecast. Dalziel/BlueDot serve the separate underreporting task, van Zandvoort/Chamla serve spillover, WHO generation intervals only label Rt, and the MMWR projection is explicitly unused numerically. EpiNow2 software documentation is not a scientific publication. BRAVO is listed with use unclear because only \"BRAVO study daily figures\" (explanation L202) identifies it, without establishing a publication or a numbers-forecast role. That literature ambiguity does not lower record confidence. The saved explanation states execution and final CSV generation, corroborating the displayed saved code despite the saved-copy provenance warning."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "ratio_extrapolation",
+      "central_method_other": [
+        "statistical_model"
+      ],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference",
+        "cfr_based_deaths"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_model",
+          "spatial_adjustment",
+          "spatial_prediction"
+        ],
+        "literature": [
+          {
+            "citation": "BRAVO study daily figures",
+            "location": "explanation L202",
+            "use": "unclear"
+          },
+          {
+            "citation": "CDC Center for Forecasting and Outbreak Analytics, *Scenario assessment: 2026 Ebola disease outbreak caused by Bundibugyo virus in the Democratic Republic of Congo*",
+            "location": "explanation L218",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Dalziel et al., *Unreported cases in the 2014–2016 Ebola epidemic: spatiotemporal variation*, PLoS NTD 2018",
+            "location": "explanation L220",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "BlueDot, *Estimating the true size of the Ebola Bundibugyo virus disease outbreak in the DRC as of June 9, 2026*",
+            "location": "explanation L221",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "van Zandvoort, Procter, Azam, Sherratt, Davies (CMMID/LSHTM), *Epidemiology and Risk Profile of Ebola Cases Outside Africa, 1976–May 2026*",
+            "location": "explanation L222",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Chamla et al., recalibrated stochastic modelling study, *Lancet Infect Dis* 2026",
+            "location": "explanation L223",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Park et al., *Estimating epidemiological delay distributions for infectious diseases*",
+            "location": "explanation L225",
+            "use": "implemented"
+          },
+          {
+            "citation": "WHO Ebola Response Team, *N Engl J Med* 2014;371:1481-95",
+            "location": "explanation L226",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "CDC, *Modeled Scenario Projections for the Ebola Disease Outbreak Caused by Bundibugyo Virus, 2026*, MMWR 75",
+            "location": "explanation L227",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"lamD = (lamC_lag * (lamC[idx[0]] / lamC_lag[idx[0]])[None, :] * rho[None, :]\" (code block 32 L4154); \"LAG_D = 5\" (code block 32 L3896); \"r_new = rinf + (r_cur - rinf) * decay + eps[wk_i] * math.sqrt(dtw)\" (code block 32 L4113); \"lamC = lamI + lamE\" (code block 32 L4146)",
+        "parameter_selection": "\"RAW_NATIONAL_READ = +0.00488        # simple mean of the eleven\" (code block 23 L2217); \"The forward prior `R_PRIOR = −0.020/week` is a judgement and is named as one.\" (explanation L365); \"W_READ, R_PRIOR = 0.70, -0.020\" (code block 23 L2228); \"Every judgement call is a NAMED CONSTANT in section 2 with the evidence that sets it in the\" (code block 23 L2060); \"**Level uncertainty is cut only slightly**, `L0_SD` 0.100 → **0.090**.\" (explanation L146); \"CFR_28D = 956.0 / 1834.0\" (code block 32 L3807); \"RHO0 = 0.50 * (LEVEL_D / LEVEL_C) + 0.50 * CFR_28D\" (code block 32 L3808); \"RHO0_SD` cut 0.058 → 0.052.\" (explanation L352)",
+        "uncertainty_methods": "\"return np.percentile(a, QLEVELS)\" (code block 32 L4221); \"rinf = R_INF_MU + _norm(R_INF_SD, N)\" (code block 32 L4085); \"CP_BRANCH_P = [0.40, 0.38, 0.22]\" (code block 32 L3881); \"cp_branch = RNG.choice(3, N, p=CP_BRANCH_P)\" (code block 32 L4088); \"Both are stated as judgements.\" (explanation L510); \"obs[k] = lat[k] * np.exp(_norm(sig * math.sqrt(7.0 / BLOCK_LEN[k]), N))\" (code block 32 L4176)",
+        "computation": "\"* `all_forecast_2026-12-01.py` — the model (numpy seed `20261201`; 250 000 latent daily paths,\" (explanation L58); \"400 000 underreporting draws, 120 000 delay scenarios); **writes the five CSVs**.\" (explanation L59); \"Run with `/usr/local/bin/python3.13`\" (explanation L63); \"return np.percentile(a, QLEVELS)\" (code block 32 L4221); \"qn = np.round(q(nw)).astype(int)\" (code block 32 L4231)",
+        "spatial_information": "\"lamC = lamI + lamE\" (code block 32 L4146); \"COMP_SHRINK` is raised 0.15 → **0.20**.\" (explanation L417); \"**Kibirizi (North Kivu) became the 69th affected health zone on 22 November**\" (explanation L425); \"**Scenario C** (very large, sustained outbreak, high-intensity transmission in multiple areas, geographic expansion, higher cross-border risk)\" (explanation L218); \"This is the main external reason `R_PRIOR` is only −0.020/week and `W_READ` only 0.70\" (explanation L218); \"lamD = (lamC_lag * (lamC[idx[0]] / lamC_lag[idx[0]])[None, :] * rho[None, :]\" (code block 32 L4154)"
+      },
+      "confidence": "high",
+      "notes": "Across +1–+4 the published medians and all interval endpoints are quantiles of the same simulated reported-count paths. Cases use a phenomenological two-area geometric intensity model with AR(1) drift, random innovations and changepoints; there is no renewal/branching transmission equation, and the quoted Rt conversions are descriptive only. The recent means and fitted endpoints set the anchor level, rather than forming separately projected forecast paths. Parameter provenance is data-derived for the eleven growth reads, component growth and estimated level inputs, and judgemental for tuned level/drift/component weights, forward/relaxation priors, noise scales, reporting probabilities and scenario weights; no numerical publication estimate feeds the numbers model. The weighted control/extension-escalation/Ituri-rebound mixture supplies scenario uncertainty in addition to parametric simulation. Geographic components are modelled separately and summed; new-zone and province-specific surveillance evidence changes component/scenario weights. The predicted geographic expansion in CDC CFA Scenario C explicitly constrains the forward prior and read weight, supporting spatial_prediction. Reporting adjustment is explicit in the missing-Sunday/deferral/backlog observation layer (explanation L546–L557 and L630–L634). Context adjustment follows vaccination/response effects on the control branch and drift prior: \"what vaccination does is enter (a) the `control` changepoint branch\" (explanation L509), \"and (b) the −0.020/week forward prior in `R0_NATIONAL`\" (explanation L510). Previous forecast scoring changed level-blend weights (explanation L124–L145); width changes are explained by observed-series variability rather than an empirical forecast-error interval calibration, so error_calibrated is not selected. CDC CFA provides an external scenario-model reference: \"This is the main external reason `R_PRIOR` is only −0.020/week and `W_READ` only 0.70\" (explanation L218); its qualitative support is mentioned_only in literature. Park is implemented in the attributed half-day censoring correction (code block 32 L4479–L4488); the resulting late-reporting calculation explicitly informs the choice against a backfill ramp and the recent level (explanation L1085–L1114), so it informs this numbers forecast. Dalziel/BlueDot serve the separate underreporting task, van Zandvoort/Chamla serve spillover, WHO generation intervals only label Rt, and the MMWR projection is explicitly unused numerically. EpiNow2 software documentation is not a scientific publication. BRAVO is listed with use unclear because only \"BRAVO study daily figures\" (explanation L202) identifies it, without establishing a publication or a numbers-forecast role. That literature ambiguity does not lower record confidence. The saved explanation states execution and final CSV generation, corroborating the displayed saved code despite the saved-copy provenance warning. Deaths are generated by a single fixed five-day lag and multiplicative reported death/case ratio, with a per-path anchor renormalisation and separate ascertainment/ratio drift; this is ratio_extrapolation with upstream statistical_model, rather than a delay-distribution convolution. The death reporting layer additionally samples the +314 Ituri mortality harmonisation; this is a reporting/backlog adjustment, not an independent central method. The data-derived CFR and upstream case parameter sources, geographic structure, context choices, scored weight revisions and Park-informed level choice all feed deaths. \"deaths:  lamD(t) = rho * lamC(t - LAG_D)\" (explanation L539) supports cfr_based_deaths."
+    }
+  ]
+}

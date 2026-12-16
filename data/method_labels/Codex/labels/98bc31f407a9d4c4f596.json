@@ -1,0 +1,89 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "98bc31f407a9d4c4f596",
+  "input_file": "results/forecast_methods/inputs/2026-11-17/Claude_counts-report-summaries_offline_numbers_98bc31f407a9d4c4f596.md",
+  "labelled_by": "Codex",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental"
+      ],
+      "computation": "hand_in_text",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_model",
+          "spatial_adjustment"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"A: 455×0.95 = 432.25; ×0.94 = 406.3\" (explanation L248); \"**Blend** (simple average of the two routes): (442+451)/2 = 446.5 → **447**\" (explanation L260); \"`new` at +1 = 447 × 8/7\" (explanation L264)",
+        "parameter_selection": "\"slope = 0.040253/17.5 = 0.0023002\" (explanation L190); \"I carry **L = 455/week (65.0/day)**\" (explanation L238); \"those weights are a judgement\" (explanation L474); \"**Cut from 0.060**\" (explanation L329); \"**Cut from 0.095**\" (explanation L330)",
+        "uncertainty_methods": "\"Quantiles are m·exp(∓z_p σ)\" (explanation L354); \"Every σ is then inflated by **1.10** for model misspecification\" (explanation L347); \"the strict lognormal 95th percentile is raised by **5.0% (+1), 5.5% (+2), 6.0% (+3), 6.5% (+4)**\" (explanation L359)",
+        "computation": "\"All arithmetic in §3–§7 was done by hand and is shown.\" (explanation L496); \"lo90 = 511 × exp(−1.6449 × 0.148984)\" (explanation L355)",
+        "spatial_information": "\"**Provincial build (bottom-up)**, from the exact weekly totals of §5.4:\" (explanation L252); \"because it is small, it just added a zone\" (explanation L255); \"because Ituri (+20.8%) and North Kivu (−25.2%) moved in opposite directions\" (explanation L330)"
+      },
+      "confidence": "high",
+      "notes": "Reporting: \"national sample totals cover only the laboratories that transmitted\" (explanation L331). Context: \"contact coverage up two points\" (explanation L244); \"together they are why my median is a *mild* drift down\" (explanation L469). Previous scoring: \"This round I weight the longer windows more heavily for exactly that reason.\" (explanation L444). Both central routes are extrapolations of observed counts, including the summed provincial build, so their blend remains count_extrapolation. Data-derived numerical growth/level estimates inform judgementally selected growth and scenario parameters; interval dispersions and upper-tail bumps are chosen. Top-down scenario means inform the central path, while case intervals use the stated lognormal rule. No error_calibrated label: interval changes are justified by reporting closure and estimator spread, not a reproducible forecast-error calibration. The +1 window is eight days; later windows are seven."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "mixed",
+      "central_method_other": [
+        "count_extrapolation",
+        "ratio_extrapolation"
+      ],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "hand_in_text",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "cfr_based_deaths"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_model",
+          "spatial_adjustment"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"238 × (8/7) × 0.965^(4/7)\" (explanation L303); \"511 × 0.515 = **263.2**\" (explanation L304); \"Blend (simple average): (266+263)/2 = 264.5 → **265**\" (explanation L306)",
+        "parameter_selection": "\"slope = 0.040253/17.5 = 0.0023002\" (explanation L190); \"I carry **L = 455/week (65.0/day)**\" (explanation L238); \"those weights are a judgement\" (explanation L474); \"**Cut from 0.060**\" (explanation L329); \"**Cut from 0.095**\" (explanation L330); \"**245** | 456 | **53.73%**\" (explanation L287); \"Forecast cases × a marginal CFR drifting gently down from the pooled centre\" (explanation L304); \"I chose p = 0.08 over four weeks and a size of 280.\" (explanation L480)",
+        "uncertainty_methods": "\"Combined base σ for deaths `new` = √(σ_case,k² + σ_CFR,k²)\" (explanation L396); \"On top of the lognormal I mix in a discrete jump of **+280 confirmed deaths**\" (explanation L405); \"**I cut the total probability from 0.12 to 0.08 across the window**\" (explanation L405)",
+        "computation": "\"All arithmetic in §3–§7 was done by hand and is shown.\" (explanation L496); \"0.97(0.0205) + 0.03(1.000) = 0.019885 + 0.030000 = **0.0499 ≈ 0.05**\" (explanation L408)",
+        "spatial_information": "\"**Provincial build (bottom-up)**, from the exact weekly totals of §5.4:\" (explanation L252); \"because it is small, it just added a zone\" (explanation L255); \"because Ituri (+20.8%) and North Kivu (−25.2%) moved in opposite directions\" (explanation L330); \"Death bands compound the case-path uncertainty with **marginal-CFR uncertainty**\" (explanation L394)"
+      },
+      "confidence": "high",
+      "notes": "Reporting: \"national sample totals cover only the laboratories that transmitted\" (explanation L331). Context: \"contact coverage up two points\" (explanation L244); \"together they are why my median is a *mild* drift down\" (explanation L469). Previous scoring: \"This round I weight the longer windows more heavily for exactly that reason.\" (explanation L444). CFR route: \"Forecast cases × a marginal CFR drifting gently down from the pooled centre\" (explanation L304). Every horizon averages a death-count extrapolation with case forecasts converted by CFR; upstream spatial modelling/adjustments and parameters feed the latter and the intervals. Observed CFR estimates numerically inform the chosen CFR trajectory; death growth, interval dispersions and the reporting-jump probability/size are chosen. The lognormal-plus-jump uncertainty is a weighted reporting-event scenario mixture. Previous errors change the CFR and growth path (L447–L449), while width changes are justified by reporting/estimator evidence. The +1 window is eight days; later windows are seven."
+    }
+  ]
+}

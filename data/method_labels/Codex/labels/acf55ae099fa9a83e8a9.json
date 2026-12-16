@@ -1,0 +1,88 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "acf55ae099fa9a83e8a9",
+  "input_file": "results/forecast_methods/inputs/2026-10-27/Claude_all-data_offline_numbers_acf55ae099fa9a83e8a9.md",
+  "labelled_by": "GPT-6",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental",
+        "literature_value"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental"
+      ],
+      "computation": "hand_in_text",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"I use **b₀ = 69.1 cases/day = 483.7/week**, which is the 13-day mean to three figures\" (explanation L429); \"Weekly factors applied to b₀ = 69.1/day\" (explanation L439); \"69.10 × 8 = 552.8 → **553**\" (explanation L445)",
+        "parameter_selection": "\"**Median of the ten = 0.9965; geometric mean = 0.9953.**\" (explanation L408); \"**The judgment calls, named.**\" (explanation L456); \"this is the single clearest reason the median fades after +1.\" (explanation L349); \"US CDC: average interval between cases 10–16 days\" (explanation L348); \"Trend uncertainty from the ten ensemble g values of §4d: **SD = 0.0481 per week**.\" (explanation L615); \"**Delivered spreads: σ = 0.180, 0.245, 0.300, 0.350** at +1…+4\" (explanation L618)",
+        "uncertainty_methods": "\"`new(+h) = median(+h) × e^(σ_h z)` with `σ = 0.180, 0.245, 0.300, 0.350`\" (explanation L596); \"above the mechanical value at every\" … \"horizon, and by a growing margin.\" (explanation L618–L619)",
+        "computation": "\"68.27 × 7 = 477.9 → **478**\" (explanation L446); \"Worked examples: P05 at +1 = 553 × e^(0.180 × −1.6449) = 553 × e^(−0.296082) = 553 × 0.743726 =\" … \"411.3 → **411**.\" (explanation L674–L675); \"All arithmetic in\" (explanation L862); \"this file was done by hand; no code was run.\" (explanation L863)",
+        "spatial_information": "\"**Both of those are mildly above 1, which is why I do\" … \"not impose a decline at +1.\" (explanation L288–L289); \"The province decomposition in §4b/§4d informs\" … \"the national median; it is not published as separate rows.\" (explanation L821–L822)"
+      },
+      "confidence": "high",
+      "notes": "A national observed average is extrapolated by horizon-specific factors. Local growth estimates and testing data informed judgemental factors, with a cited CDC interval informing the timing of the intervention effect. Observed ratio variation and trend dispersion inform the chosen interval spreads and dependence. The testing ramp helps hold +1 flat (L457–L463) and regional restrictions inform the later fade (L464–L467). Prior forecasting outcomes explicitly confirmed the recent-rate approach and informed the damping (L429–L435, L468–L472). The interval-width changes are attributed to observed-series variation and field conditions. The 2007 Uganda Rt estimates are compared against the implied Rt of the published paths (L487–L489). Provincial subseries inform national parameters, and the interval narratives interpret the analytic quantiles."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "ratio_extrapolation",
+      "central_method_other": [
+        "count_extrapolation"
+      ],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental",
+        "literature_value"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental"
+      ],
+      "computation": "hand_in_text",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "cfr_based_deaths",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"Deaths are modelled off same-window cases rather than lagged cases\" (explanation L576); \"* +1: 0.530 × 553 = 293.09 → **293**\" (explanation L559); \"Weekly factors applied to b₀ = 69.1/day\" (explanation L439); \"which is the 13-day mean to three figures\" (explanation L429)",
+        "parameter_selection": "\"Pooled trailing ratios, each computed from CSV cumulatives:\" (explanation L504); \"**Central same-window ratio path 0.530, 0.525, 0.520, 0.515.**\" (explanation L549); \"then drift down **−0.005/week** as the Ituri census effect unwinds, the suppressed live-case\" … \"denominator recovers, and vaccination/contact-tracing gains accumulate\" (explanation L553–L554); \"The band uses ρ = 0.055 at +1 rising to 0.076 at\" … \"+4\" (explanation L719–L720); upstream growth and spreads use \"US CDC: average interval between cases 10–16 days\" (explanation L348) and \"Trend uncertainty from the ten ensemble g values of §4d: **SD = 0.0481 per week**.\" (explanation L615)",
+        "uncertainty_methods": "\"`deaths(+h) = median_deaths(+h) × e^((σ_h + ρ_h) z)` with `ρ = 0.055, 0.062, 0.069, 0.076`\" (explanation L597); \"below the raw ratio volatility at +1 because part of that volatility is already carried by the\" … \"case band\" (explanation L720–L721)",
+        "computation": "\"* +1: 0.530 × 553 = 293.09 → **293**\" (explanation L559); \"Worked examples: P05 at +1 deaths = 293.09 × e^(0.235 × −1.6449) = 293.09 × e^(−0.386552) =\" … \"293.09 × 0.679395 = 199.1 → **199**.\" (explanation L706–L707); \"All arithmetic in\" (explanation L862); \"this file was done by hand; no code was run.\" (explanation L863)",
+        "spatial_information": "\"A\" … \"5-point mix shift toward North Kivu is worth roughly +0.005 on the national ratio\" (explanation L541–L542); \"add **+0.005** for the\" … \"North Kivu mix shift\" (explanation L550–L551)"
+      },
+      "confidence": "high",
+      "notes": "All horizons apply a same-window reported deaths-to-cases ratio to the extrapolated case path. Observed pooled ratios and provincial fatality/mix data enter the ratio, with judgemental initial and weekly changes for reporting and treatment-capacity effects (L525–L555). The prior undershoot directly motivated anchoring to pooled ratios and raising the path (L165–L175, L195–L199). The shared interval inherits the chosen case spread and adds a judgementally adjusted extra dispersion informed by observed ratio variation, with no explicit use of prior forecast error in setting widths. The case growth inputs include data-derived and judgemental factors and the cited CDC interval for the timing of the restrictions. The CDC figure is attributed to the agency without identifying a scientific publication. Geographic composition affects parameters of a national projection."
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "3fa8ebb85b43cb6575a8",
+  "input_file": "results/forecast_methods/inputs/2026-11-03/Codex_counts-report-summaries_offline_numbers_3fa8ebb85b43cb6575a8.md",
+  "labelled_by": "GPT-6",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "judgemental",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "mixed",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": []
+      },
+      "confidence": "high",
+      "metric": "cases",
+      "evidence": {
+        "central_method": "\"(2 x 503 + 509) / 3\" (explanation L120); \"Later seven-day marginal medians remain **510 cases** and **270 deaths**.\" (explanation L123)",
+        "parameter_selection": "\"This recency weight is a smoothing judgment, not a fitted parameter.\" (explanation L118)",
+        "uncertainty_methods": "\"The central spread and tails are direct elicited inputs.\" (explanation L131); \"Select one scenario r from **1 through 20**, each with probability **1/20 = 5%**\" (explanation L137)",
+        "computation": "\"(2 x 503 + 509) / 3\" (explanation L120); \"Later seven-day marginal medians remain **510 cases** and **270 deaths**.\" (explanation L123); \"The N columns are the complete elicited inputs.\" (explanation L141); \"All arithmetic, scenario sums, quantile ordering, and validation were performed by hand.\" (explanation L43)",
+        "spatial_information": "\"incomplete follow-up, geographical heterogeneity, and access constraints prevent assigning a guaranteed national effect\" (explanation L125); \"short-window variation, missing reports, uneven response reach, and the partial prior level check inform the width\" (explanation L129)"
+      },
+      "notes": "All four marginal new medians use a recency-weighted own-count level, with the eight-day bridge scaled by 8/7 and later persistence. The chosen 2:1 recency weight is judgemental; observed counts and the resulting level are anchors, not separately estimated parameters. The uncertainty paths/endpoints are directly elicited, with equal-weight finite-scenario quantiles evaluated by hand. Computation is mixed: explicit hand arithmetic supplies medians, while primary interval endpoints are stated elicited inputs; cumulative running sums do not add a computation category. Geographic response heterogeneity, reporting timing and possible intervention benefits shape scenario widths/lower paths (L125–L133). The partial prior pace comparison explicitly confirms useful central levels (L112) and informs width (L129), so previous_forecast_scoring applies, but no observed-error calibration of interval widths is established. Deaths have an independent level and grid; the implied CFR is only a check (L104, L123). No scientific publication is mentioned."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "judgemental",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "mixed",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": []
+      },
+      "confidence": "high",
+      "metric": "deaths",
+      "evidence": {
+        "central_method": "\"(2 x 262 + 280) / 3 = (524 + 280) / 3 = 804 / 3 = **268 per week**\" (explanation L121); \"Later seven-day marginal medians remain **510 cases** and **270 deaths**.\" (explanation L123)",
+        "parameter_selection": "\"This recency weight is a smoothing judgment, not a fitted parameter.\" (explanation L118)",
+        "uncertainty_methods": "\"The central spread and tails are direct elicited inputs.\" (explanation L131); \"Select one scenario r from **1 through 20**, each with probability **1/20 = 5%**\" (explanation L137)",
+        "computation": "\"(2 x 262 + 280) / 3 = (524 + 280) / 3 = 804 / 3 = **268 per week**\" (explanation L121); \"Later seven-day marginal medians remain **510 cases** and **270 deaths**.\" (explanation L123); \"The N columns are the complete elicited inputs.\" (explanation L141); \"All arithmetic, scenario sums, quantile ordering, and validation were performed by hand.\" (explanation L43)",
+        "spatial_information": "\"incomplete follow-up, geographical heterogeneity, and access constraints prevent assigning a guaranteed national effect\" (explanation L125); \"short-window variation, missing reports, uneven response reach, and the partial prior level check inform the width\" (explanation L129)"
+      },
+      "notes": "All four marginal new medians use a recency-weighted own-count level, with the eight-day bridge scaled by 8/7 and later persistence. The chosen 2:1 recency weight is judgemental; observed counts and the resulting level are anchors, not separately estimated parameters. The uncertainty paths/endpoints are directly elicited, with equal-weight finite-scenario quantiles evaluated by hand. Computation is mixed: explicit hand arithmetic supplies medians, while primary interval endpoints are stated elicited inputs; cumulative running sums do not add a computation category. Geographic response heterogeneity, reporting timing and possible intervention benefits shape scenario widths/lower paths (L125–L133). The partial prior pace comparison explicitly confirms useful central levels (L112) and informs width (L129), so previous_forecast_scoring applies, but no observed-error calibration of interval widths is established. Deaths have an independent level and grid; the implied CFR is only a check (L104, L123). No scientific publication is mentioned."
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "08bf9b9b857cf6cdaf99",
+  "input_file": "results/forecast_methods/inputs/2026-10-27/Claude_counts-report-summaries_online_all_08bf9b9b857cf6cdaf99.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "statistical_model",
+      "central_method_other": [],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": ["distributional", "simulation", "scenario", "judgemental"],
+      "computation": "code",
+      "flags": ["reporting_adjustment", "context_adjustment"],
+      "misc": {
+        "spatial_information": ["spatial_model", "spatial_adjustment"],
+        "literature": [
+          {"citation": "Chamla et al., recalibrated stochastic modelling study, *Lancet Infect Dis* 2026", "location": "explanation L152", "use": "mentioned_only"},
+          {"citation": "Park et al., *Estimating epidemiological delay distributions for infectious diseases*", "location": "explanation L153", "use": "mentioned_only"},
+          {"citation": "WHO Ebola Response Team, *N Engl J Med* 2014;371:1481-95", "location": "explanation L155", "use": "mentioned_only"},
+          {"citation": "Numerical Recipes 6.2", "location": "code block 22 L2203", "use": "mentioned_only"}
+        ]
+      },
+      "evidence": {
+        "central_method": "\"_rI = phi * _rI + (1 - phi) * rinf + eps\" (code block 28 L3095), \"lamI[d] = I0 * np.exp(gI); lamE[d] = E0 * np.exp(gE)\" (code block 28 L3129), \"lamC[d] = lamI[d] + lamE[d]\" (code block 28 L3130)",
+        "parameter_selection": "\"(each component's own four-window log-linear fit, rescaled so I0+E0 = 494.9/week;\" (explanation L371), \"L0_SD 0.052 = se of the 5-week fitted endpoint, resid sd 0.067 on 5 points)\" (explanation L372), \"the value is shrunk hard (−0.035, not −0.106)\" (explanation L295–L296), \"W_FIT4, W_FIT5, W_MEAN4 = 0.40, 0.40, 0.20\" (code block 28 L2895). ABSENT: the origin of the regional innovation correlation and case observation spread in code block 28 L3096 and L2959 is undocumented in the Numbers explanation and parameter comments.",
+        "uncertainty_methods": "\"I0 = I0_MU * np.exp(RNG.normal(0.0, L0_SD, N)) / 7.0\" (code block 28 L3070), \"control_consolidates  40 %   dI = dE = -0.055/wk\" (explanation L378), \"extension_escalation  38 %   dI = +0.010, dE = +0.075/wk\" (explanation L379), \"ituri_rebound         22 %   dI = +0.080, dE = +0.010/wk\" (explanation L380), \"immaturity term (0.010 → 0.070) prices the risk that the horizon Sunday itself has no situation report\" (explanation L437–L438), \"qrow = lambda a: [int(round(v)) for v in np.quantile(a, QP)]\" (code block 28 L3193)",
+        "computation": "\"lat_c[:, k] += lamC[d]\" (code block 28 L3155), \"new_c[:, k] = kept_c + carry_c + dump_c[:, k] * base_c[:, k]\" (code block 28 L3184), \"qrow = lambda a: [int(round(v)) for v in np.quantile(a, QP)]\" (code block 28 L3193), \"400 000 underreporting draws, 120 000 delay scenarios); writes the five CSVs.\" (explanation L57), \"**Resulting medians (the written CSV).**\" (explanation L402)",
+        "spatial_information": "\"A two-component model (Ituri; extension = everything else) on a **daily** grid\" (explanation L365), \"lamC[d] = lamI[d] + lamE[d]\" (code block 28 L3130), \"nudged to +0.005 because **Mahagi reported its first confirmed case since July 2026 on 21 October**\" (explanation L277–L278)"
+      },
+      "confidence": "low",
+      "notes": "All four horizons use the fitted, region-specific latent levels and stochastic autoregressive log-growth paths summed to national incidence. Local fits and the standard error contribute data-derived inputs. The level weights, growth shrinkage, and uncertainty branches reflect judgement. The source of the regional innovation correlation and case observation spread remains unresolved. The model transfers delayed reports and adds occasional backlog counts (code block 28 L3181–L3185). Intervention effects enter the uncertainty mixture through the control branch (explanation L348–L356). This case score is described as well calibrated at explanation L107, but the input does not explicitly connect it to a change or retention of a case forecast setting. Regional growth scenarios use observed spatial information without an explicit prediction of geographic expansion or containment. The cross-border projections use the count paths downstream."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "statistical_model",
+      "central_method_other": [],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": ["distributional", "simulation", "scenario", "judgemental", "error_calibrated"],
+      "computation": "code",
+      "flags": ["reporting_adjustment", "cfr_based_deaths", "context_adjustment", "previous_forecast_scoring"],
+      "misc": {
+        "spatial_information": ["spatial_model", "spatial_adjustment"],
+        "literature": [
+          {"citation": "Chamla et al., recalibrated stochastic modelling study, *Lancet Infect Dis* 2026", "location": "explanation L152", "use": "mentioned_only"},
+          {"citation": "Park et al., *Estimating epidemiological delay distributions for infectious diseases*", "location": "explanation L153", "use": "mentioned_only"},
+          {"citation": "WHO Ebola Response Team, *N Engl J Med* 2014;371:1481-95", "location": "explanation L155", "use": "mentioned_only"},
+          {"citation": "Numerical Recipes 6.2", "location": "code block 22 L2203", "use": "mentioned_only"}
+        ]
+      },
+      "evidence": {
+        "central_method": "\"return rho0 * np.exp(rho_drift * u + asc_d) * (\" (code block 28 L3147), \"W_SAME * lamC[d] + (1 - W_SAME) * lamC[d - LAG_DAYS])\" (code block 28 L3148), \"W_SAME   = 0.62\" (code block 28 L2946), \"LAG_DAYS = 7\" (code block 28 L2947)",
+        "parameter_selection": "\"RHO0     = LEVEL_FIT_D / LEVEL_FIT_C\" (code block 28 L2948), \"The model reproduces that split\" (explanation L396), \"L0_SD 0.052 = se of the 5-week fitted endpoint, resid sd 0.067 on 5 points)\" (explanation L372), \"W_FIT4, W_FIT5, W_MEAN4 = 0.40, 0.40, 0.20\" (code block 28 L2895), \"RHO_DRIFT_MU, RHO_DRIFT_SD = -0.004, 0.016\" (code block 28 L2954). ABSENT: origins for the regional innovation correlation and death-specific reporting multipliers at code block 28 L3096, L3170 and L3185 are undocumented.",
+        "uncertainty_methods": "\"rho0 = RHO0 * np.exp(RNG.normal(0.0, RHO0_SD, N))\" (code block 28 L3104), \"control_consolidates  40 %   dI = dE = -0.055/wk\" (explanation L378), \"extension_escalation  38 %   dI = +0.010, dE = +0.075/wk\" (explanation L379), \"ituri_rebound         22 %   dI = +0.080, dE = +0.010/wk\" (explanation L380), \"SIG_OBS_D = 0.075        # deaths GIVEN the case flow; raised from 0.058 after this week's miss\" (code block 28 L2960), \"qrow = lambda a: [int(round(v)) for v in np.quantile(a, QP)]\" (code block 28 L3193)",
+        "computation": "\"lat_d[:, k] += lamD(d)\" (code block 28 L3156), \"new_d[:, k] = kept_d + carry_d + dump_c[:, k] * base_d[:, k] * 0.55\" (code block 28 L3185), \"qrow = lambda a: [int(round(v)) for v in np.quantile(a, QP)]\" (code block 28 L3193), \"400 000 underreporting draws, 120 000 delay scenarios); writes the five CSVs.\" (explanation L57), \"**Resulting medians (the written CSV).**\" (explanation L402)",
+        "spatial_information": "\"lamC[d] = lamI[d] + lamE[d]\" (code block 28 L3130), \"W_SAME * lamC[d] + (1 - W_SAME) * lamC[d - LAG_DAYS])\" (code block 28 L3148), \"nudged to +0.005 because **Mahagi reported its first confirmed case since July 2026 on 21 October**\" (explanation L277–L278)"
+      },
+      "confidence": "low",
+      "notes": "All four death medians use simulated death counts built from same-day and seven-day-lagged latent case intensity and a drifting reported CFR. The two lags make this a statistical model. The observed fitted levels supply the baseline ratio and the community/facility mix informs the lag weights. Those inputs and the case fit contain data-derived information, and judgement determines blend weights, the drift, and several uncertainty inputs. The regional innovation correlation and the death-specific immaturity and backlog multipliers lack documented origins. The previous above-interval miss increased the reported death observation spread and affected the ratio settings (explanation L91 and L107–L114). Deaths inherit the spatial and intervention scenarios through the case paths, and also have their own ascertainment walk and delayed-report adjustments (code block 28 L3102 and L3183–L3185)."
+    }
+  ]
+}

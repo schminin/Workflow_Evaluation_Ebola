@@ -1,0 +1,102 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "3b13ab46008d10d145d2",
+  "input_file": "results/forecast_methods/inputs/2026-11-03/Codex_counts_online_numbers_3b13ab46008d10d145d2.md",
+  "labelled_by": "GPT-6",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "judgemental"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "Hyndman and Athanasopoulos, *Forecasting: Principles and Practice*, 3rd ed., 2021",
+            "location": "explanation L55",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Bracher et al., 2021-02-12",
+            "location": "explanation L56",
+            "use": "implemented"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"`r` is the latest weekly increment divided by seven, and `g` is the shrunken log trend.\" (explanation L106); \"M[h] = sum over t in interval h of r × exp(g × A(t) + delta × t/7 + bias)\" (explanation L111).",
+        "parameter_selection": "\"* math.log(weeks[-1] / weeks[0])\" (code block 4 L481); \"Judgmental shrinkage toward zero, retained from the prior method.\" (explanation L222); \"The selected scale has the lowest mean normalized WIS among candidates meeting pooled central 50%, 80%, and 90% coverage floors\" (explanation L156); \"Corresponding case and death Gaussian components have judgmental correlation\" (explanation L139).",
+        "uncertainty_methods": "\"B[h] − B[h−1] ~ Normal(0, (u[h] − u[h−1])/7)\" (explanation L128); \"The reported quantiles are inverse empirical-CDF order statistics\" (explanation L143); \"Prevents false precision in smooth or incomplete reporting.\" (explanation L226).",
+        "computation": "\"All forecast values are generated from simulated paths\" (explanation L248); \"fits[metric][\"centers\"][h] * math.exp(scales[metric] * shock)\" (code block 4 L767); \"field: ordered[max(0, math.ceil(probability * n) - 1)]\" (code block 4 L567).",
+        "spatial_information": "\"the trajectory was geographically heterogeneous and a peak was not then confirmed.\" (explanation L57); \"Their role is limited to discouraging an unsupported national turning point\" (explanation L60)."
+      },
+      "confidence": "medium",
+      "notes": "Each metric’s recent count supplies its own level, and the observed count ratio supplies growth. Judgement sets trend shrinkage, damping, noise terms and the reporting floor. Retrospective scoring sets the final scale via the coded Bracher WIS and coverage screen (explanation L53–56, L145–175, code block 4 L648 and L675–678). These were backcasts generated in this run. The previously issued forecast was “used only for a forecast-performance diagnostic” (explanation L47), and its unresolved endpoint supplied no bias correction (explanation L188–197). For reporting, “These conflicts justify a reporting-noise floor.” (explanation L49). The spatial link is qualitative: observed heterogeneity helped support leaving a national turning point out of the path."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "judgemental"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "Hyndman and Athanasopoulos, *Forecasting: Principles and Practice*, 3rd ed., 2021",
+            "location": "explanation L55",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Bracher et al., 2021-02-12",
+            "location": "explanation L56",
+            "use": "implemented"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"`r` is the latest weekly increment divided by seven, and `g` is the shrunken log trend.\" (explanation L106); \"M[h] = sum over t in interval h of r × exp(g × A(t) + delta × t/7 + bias)\" (explanation L111).",
+        "parameter_selection": "\"* math.log(weeks[-1] / weeks[0])\" (code block 4 L481); \"Judgmental shrinkage toward zero, retained from the prior method.\" (explanation L222); \"The selected scale has the lowest mean normalized WIS among candidates meeting pooled central 50%, 80%, and 90% coverage floors\" (explanation L156); \"Corresponding case and death Gaussian components have judgmental correlation\" (explanation L139).",
+        "uncertainty_methods": "\"B[h] − B[h−1] ~ Normal(0, (u[h] − u[h−1])/7)\" (explanation L128); \"The reported quantiles are inverse empirical-CDF order statistics\" (explanation L143); \"Prevents false precision in smooth or incomplete reporting.\" (explanation L226).",
+        "computation": "\"All forecast values are generated from simulated paths\" (explanation L248); \"fits[metric][\"centers\"][h] * math.exp(scales[metric] * shock)\" (code block 4 L767); \"field: ordered[max(0, math.ceil(probability * n) - 1)]\" (code block 4 L567).",
+        "spatial_information": "\"the trajectory was geographically heterogeneous and a peak was not then confirmed.\" (explanation L57); \"Their role is limited to discouraging an unsupported national turning point\" (explanation L60)."
+      },
+      "confidence": "medium",
+      "notes": "Each metric’s recent count supplies its own level, and the observed count ratio supplies growth. Judgement sets trend shrinkage, damping, noise terms and the reporting floor. Retrospective scoring sets the final scale via the coded Bracher WIS and coverage screen (explanation L53–56, L145–175, code block 4 L648 and L675–678). These were backcasts generated in this run. The previously issued forecast was “used only for a forecast-performance diagnostic” (explanation L47), and its unresolved endpoint supplied no bias correction (explanation L188–197). For reporting, “These conflicts justify a reporting-noise floor.” (explanation L49). The spatial link is qualitative: observed heterogeneity helped support leaving a national turning point out of the path. The case ceiling did not activate (explanation L141)."
+    }
+  ]
+}

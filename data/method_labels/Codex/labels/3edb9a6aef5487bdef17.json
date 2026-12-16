@@ -1,0 +1,92 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "3edb9a6aef5487bdef17",
+  "input_file": "results/forecast_methods/inputs/2026-11-03/Claude_all-data_offline_numbers_3edb9a6aef5487bdef17.md",
+  "labelled_by": "GPT-6",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental",
+        "literature_value"
+      ],
+      "computation": "hand_in_text",
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": []
+      },
+      "confidence": "high",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "evidence": {
+        "central_method": "\"Weekly factors applied to b₀ = 71.0/day\" (explanation L437); \"71.852 × 8 = 574.8 → **575**\" (explanation L444); \"71.565 × 7 = 501.0 → **501**\" (explanation L445)",
+        "parameter_selection": "\"**Median of the ten = 1.0405; geometric mean = 1.0241**\" (explanation L406); \"**+1 set to 1.012, well below the ensemble median of 1.040.**\" (explanation L457); \"at a 10–16-day average interval between cases\" (explanation L466); \"(US CDC: average interval between cases 10–16 days)\" (explanation L332)",
+        "uncertainty_methods": "\"`new_cases(+h) = median_cases(+h) × e^(σ_h z)`\" (explanation L586); \"**Delivered spreads: σ = 0.170, 0.225, 0.275, 0.320**\" (explanation L607); \"and last run's +1 landing at ≈ P58 / ≈ P53\" (explanation L612)",
+        "computation": "\"71.852 × 8 = 574.8 → **575**\" (explanation L444); \"574.8 × e^(0.170 × −1.6449)\" (explanation L663); \"this file was done by hand; no code was run.\" (explanation L902)",
+        "spatial_information": "\"geographic spread has stalled at 67/178 zones\" (explanation L462); \"**I take a point between\" (explanation L462); \"\"flat\" and the ensemble, nearer to flat**\" (explanation L463)"
+      },
+      "notes": "All horizons project the national observed-count level using selected growth factors; fitted slopes estimate growth inputs rather than supplying a fitted statistical forecast. Data-derived ensemble growth/dispersion and observed ratio/noise estimates combine with judgemental growth damping and interval inflation, and a borrowed US CDC 10–16-day interval times the restrictions' expected effect (L331–L332, L465–L467). That external reference is not identified as a scientific publication. Prior forecasts change the level/growth and explicitly justify interval narrowing (L180–L191, L607–L612), hence previous_forecast_scoring and error_calibrated. Reporting/testing contraction and response disruption affect the median or widths (L341–L362, L613–L617). Historical external Rt estimates are comparisons only (L487–L489), supporting external_model_reference rather than another central method. Provincial counts and stalled spread affect selected national factors; the per-province build is a cross-check informing those choices (L471–L476), not the final summed spatial forecast. The percentile scenario narratives interpret analytically generated case endpoints rather than generating them. L839–L843 says vaccine effects enter lower intervals only, while L465–L468 also mentions them in median reasoning; this does not change any field because restrictions establish context_adjustment and both are judgemental parameter choices."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental",
+        "literature_value"
+      ],
+      "computation": "hand_in_text",
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": []
+      },
+      "confidence": "high",
+      "metric": "deaths",
+      "central_method": "ratio_extrapolation",
+      "central_method_other": [
+        "count_extrapolation"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "scenario",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "flags": [
+        "reporting_adjustment",
+        "cfr_based_deaths",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "evidence": {
+        "central_method": "\"0.525 × 574.8 = 301.77 → **302**\" (explanation L551); \"0.513 × 480.6 = 246.55 → **247**\" (explanation L554); \"Weekly factors applied to b₀ = 71.0/day\" (explanation L437)",
+        "parameter_selection": "\"(5103−4336)/(10467−8978) = 767/1489 = **0.5151**\" (explanation L507); \"add **+0.005** for the continued North Kivu mix shift\" (explanation L544); \"then drift down **−0.004/week**\" (explanation L545); \"(US CDC: average interval between cases 10–16 days)\" (explanation L332)",
+        "uncertainty_methods": "\"`new_deaths(+h) = median_deaths(+h) × e^((σ_h + ρ_h) z) + A_h(p)`\" (explanation L587); \"**one-sided upper-tail add-on, R = 300**\" (explanation L680); \"and last run's +1 landing at ≈ P58 / ≈ P53\" (explanation L612); \"I assume ~30 % over\" (explanation L834)",
+        "computation": "\"0.525 × 574.8 = 301.77 → **302**\" (explanation L551); \"246.55 × e^(0.392 × 1.6449) + 75\" (explanation L739); \"this file was done by hand; no code was run.\" (explanation L902)",
+        "spatial_information": "\"add **+0.005** for the continued North Kivu mix shift\" (explanation L544); \"raised Ituri's cumulative confirmed deaths from **3,436 to 3,750 (+314)**\" (explanation L674)"
+      },
+      "notes": "At every horizon central deaths are the count-extrapolated case forecast × the chosen same-window CFR; the reporting add-on starts above P70 and leaves medians unchanged. Data-derived pooled CFR, ratio scatter and revision size combine with judgemental mix/community corrections, CFR fade, interval exponents, partial-revision size/timing and upstream case choices; the borrowed US CDC generation interval also feeds the upstream case path. The revision/no-revision outcomes set the one-sided upper-tail add-on (L680–L689); the explicit Bernoulli-mixture calculation at L693–L703 is a validation comparison, not the generating distribution, and no simulation occurred. Both metrics' prior coverage helps narrow shared sigma (L607–L612). Spatial information enters through the upstream national-case factors, North Kivu's CFR mix correction and Ituri's reporting-reconciliation risk. No scientific publication is specifically identified: the CDC and historical-outbreak numerical references are source/benchmark mentions, not completed or inferred paper citations. The vaccine-role discrepancy described in cases notes does not alter the selected fields."
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "6b0bee4214ad179e89c7",
+  "input_file": "results/forecast_methods/inputs/2026-11-03/Claude_do-it-all_online_all_6b0bee4214ad179e89c7.md",
+  "labelled_by": "GPT-6.2-sol",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "central_method": "statistical_model",
+      "central_method_other": [
+        "count_extrapolation",
+        "external_model"
+      ],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "computation": "unclear",
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "rapid risk assessment that DON622 said was",
+            "location": "explanation L355",
+            "use": "unclear"
+          },
+          {
+            "citation": "Lancet ensemble's 94 % over 12 weeks",
+            "location": "explanation L882",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Fanelli et al.",
+            "location": "explanation L902",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "**CDC's MMWR 75(35) of August 2026 records an average of 10.6 contacts per confirmed case against",
+            "location": "explanation L1077",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "a medRxiv analysis found **175 people left Ituri isolation without formal discharge**",
+            "location": "explanation L1081",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "adjusted 2007 Uganda BDBV re-estimate",
+            "location": "explanation L1157",
+            "use": "unclear"
+          },
+          {
+            "citation": "Akilimali et al., *NEJM* 2026;395(6):610–612, online 24 June 2026",
+            "location": "explanation L1236",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "ECDC — Threat Assessment Brief, importation to Kenya and Nigeria",
+            "location": "explanation L1640",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "CDC MMWR 75(22):285–289, Mooring et al. — scenario projections",
+            "location": "explanation L1672",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "medRxiv — phylodynamics, 686 genomes, emergence late Feb 2026",
+            "location": "explanation L1673",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "a July 2026 mobility preprint",
+            "location": "code block 25 L2908",
+            "use": "unclear"
+          }
+        ]
+      },
+      "confidence": "low",
+      "metric": "cases",
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "evidence": {
+        "central_method": "“One Monte-Carlo simulation of **200,000 paths** (seed 20261103) generates weekly-new reported” (explanation L479), “log L_k  = log L_{k−1} + g_k + η_k ,  η ~ N(0, SIGMA_LEVEL)” (explanation L485), and “C_k      ~ NegBin(mean = L_k, size = NB_SIZE_CASES)” (explanation L486). Inputs to the drift: “503 * (503/509) - one more step of the last log step” (code block 23 L2411), “the 4-week log-linear fit, next step” (code block 23 L2414), “epiforecasts `results-3306`, week-2 increment” (explanation L514), and “MU_DRIFT = math.log(PLUS1_CENTRAL / WK_CASES)” (code block 23 L2513).",
+        "parameter_selection": "“weights are the judgment; the candidate values are arithmetic on the observed” (code block 23 L2392). The fit returns “return math.exp(a + b * len(ys))” (code block 15 L2157). The external candidate is “epiforecasts `results-3306`, week-2 increment” (explanation L514). “Whatever downward pressure control” (explanation L554) … “exerts inside four weeks is carried by `G_LONG`, not asserted twice.” (explanation L555). ABSENT: the original sources of the persistence, path-level dispersion and weekly shock values around code block 23 L2537–L2545 are unspecified. The width comparison at explanation L1441–L1444 confirms the aggregate width but does not trace each component.",
+        "uncertainty_methods": "“same 200,000 simulated paths** that produced the Numbers quantiles” (explanation L1297), “C_k      ~ NegBin(mean = L_k, size = NB_SIZE_CASES)” (explanation L486), and “carried in `SIGMA_LEVEL` and `NB_SIZE_CASES`, not in the mean.” (explanation L1388). “No width change is taken, and none is justified.” (explanation L1443–L1444), after the empirical/model-implied comparison at L1441–L1443.",
+        "computation": "“Every published value in the five CSVs is produced by `reasoning/code/run_2026_11_03.py` driving” (explanation L63). “MU_DRIFT = math.log(PLUS1_CENTRAL / WK_CASES)” (code block 23 L2513). ABSENT: the shown generator delegates simulation and quantile generation to its shared engine (code block 27 L3264–L3266). Neither engine implementation appears in the trimmed code.",
+        "spatial_information": "“retrospective addition of a *new focus*” (explanation L127), “the anchor week is 503, not the 500 the stated daily counts sum to.” (explanation L128). “EpiEstim puts the five largest zones at or below one” (explanation L561) supports the selection of `G_LONG`."
+      },
+      "notes": "At all four horizons, the final weekly medians come from the stochastic latent count model. The first-week blend of persistence, recent-average and growth extrapolations, fitted log-linear predictions and an external projected increment sets initial drift. The local fits and growth arithmetic contribute data-derived inputs, the external projection supplies an input to calibration, and judgment sets the candidate weights, reporting shade and longer-run drift. Scoring supports keeping the case interval width (explanation L1424–L1444) and retaining substantial weight on persistence (code block 23 L2423–L2425). The case anchor incorporates a geographic reporting correction and observed zone trends support the national drift. The external dashboard supplies a candidate without a qualifying paper in the input. The Akilimali estimate informs a separate late-reporting interval. The case forecast draws on the assumed slowdown in reporting, whose timing is justified separately. The source of some active parameters and the internal arithmetic that produced final quantiles are missing."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "central_method": "statistical_model",
+      "central_method_other": [
+        "count_extrapolation",
+        "external_model"
+      ],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "computation": "unclear",
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "rapid risk assessment that DON622 said was",
+            "location": "explanation L355",
+            "use": "unclear"
+          },
+          {
+            "citation": "Lancet ensemble's 94 % over 12 weeks",
+            "location": "explanation L882",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Fanelli et al.",
+            "location": "explanation L902",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "**CDC's MMWR 75(35) of August 2026 records an average of 10.6 contacts per confirmed case against",
+            "location": "explanation L1077",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "a medRxiv analysis found **175 people left Ituri isolation without formal discharge**",
+            "location": "explanation L1081",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "adjusted 2007 Uganda BDBV re-estimate",
+            "location": "explanation L1157",
+            "use": "unclear"
+          },
+          {
+            "citation": "Akilimali et al., *NEJM* 2026;395(6):610–612, online 24 June 2026",
+            "location": "explanation L1236",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "ECDC — Threat Assessment Brief, importation to Kenya and Nigeria",
+            "location": "explanation L1640",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "CDC MMWR 75(22):285–289, Mooring et al. — scenario projections",
+            "location": "explanation L1672",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "medRxiv — phylodynamics, 686 genomes, emergence late Feb 2026",
+            "location": "explanation L1673",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "a July 2026 mobility preprint",
+            "location": "code block 25 L2908",
+            "use": "unclear"
+          }
+        ]
+      },
+      "confidence": "low",
+      "metric": "deaths",
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "judgemental"
+      ],
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference",
+        "cfr_based_deaths"
+      ],
+      "evidence": {
+        "central_method": "“Deaths in week k are generated from 0.45 * (week k-1 latent cases) +” (code block 23 L2563), “0.55 * (week k latent cases).” (code block 23 L2564), and “D_k      ~ NegBin(mean = R · r_k · base_k, size = NB_SIZE_DEATHS)” (explanation L490). The death candidates include “262.0 * (262.0 / 280.0)” (code block 23 L2574), “FITS[\"deaths\"][4]” (code block 23 L2577), and “epiforecasts results-3306, week 2 increment” (code block 23 L2580). The observed-series and external forecasts also feed the upstream case model (explanation L501–L519).",
+        "parameter_selection": "“the *same eight candidates at the same weights* run on the death series,” (explanation L571), “times the same surveillance shade.” (explanation L572), “RATIO_0 = round(_death_blend / _base1, 4)” (code block 23 L2585), “epiforecasts results-3306, week 2 increment” (code block 23 L2580), and “weights are the judgment; the candidate values are arithmetic on the observed” (code block 23 L2392). “BOTH TRIMMED from 0.065.” (code block 23 L2605). ABSENT: the original numerical basis for the lag weight and death count dispersion (code block 23 L2562–L2564, L2618–L2621), and the upstream case persistence and latent variability (L2537–L2545), is unspecified.",
+        "uncertainty_methods": "“same 200,000 simulated paths** that produced the Numbers quantiles” (explanation L1297), “R        ~ LogNormal(log RATIO_0, RATIO_SD), clipped to [0.30, 0.70]” (explanation L488), and “D_k      ~ NegBin(mean = R · r_k · base_k, size = NB_SIZE_DEATHS)” (explanation L490). Judgment adjusts the ratio spreads: “are both **trimmed 0.065 → 0.060**” (explanation L600).",
+        "computation": "“Every published value in the five CSVs is produced by `reasoning/code/run_2026_11_03.py` driving” (explanation L63). “RATIO_0 = round(_death_blend / _base1, 4)” (code block 23 L2585). ABSENT: the shown generator delegates simulation and quantile generation to its shared engine (code block 27 L3264–L3266). Neither engine implementation appears in the trimmed code.",
+        "spatial_information": "“the national mix keeps” (explanation L1329) … “shifting toward Nord-Kivu” (explanation L1330) supports the elevated reported ratio (explanation L592–L596). Deaths inherit the adjusted case anchor and drift: “EpiEstim puts the five largest zones at or below one” (explanation L561), “the anchor week is 503, not the 500 the stated daily counts sum to.” (explanation L128), and “0.55 * (week k latent cases).” (code block 23 L2564)."
+      },
+      "notes": "All four published weekly death medians use a statistical link across two weeks of latent case counts, with a reported death-to-case ratio and a negative-binomial observation model. The week-one blend of death count extrapolations, fitted log-linear predictions and an external projection fixes the ratio. The blend and the upstream case model supply data-derived, external and judgemental inputs, and the ratio spreads are judgementally trimmed using empirical variability. The previous ratio forecast was compared with the realized ratio and informed the new dispersion decision (explanation L590–L602). The case width error check applies to case uncertainty, while the death count uses latent cases and its own observation noise. The input reports no separate calibration of death count bands against earlier death count errors. Both the common reporting shade and the upstream case drift that accounts for control measures feed the death forecast (explanation L550–L564, L570–L572 and L630–L636). The code does not show the engine's final count or interval arithmetic. The numerical source of the lag and several dispersion settings remains undocumented."
+    }
+  ]
+}

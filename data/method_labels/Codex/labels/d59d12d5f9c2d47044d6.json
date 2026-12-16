@@ -1,0 +1,91 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "d59d12d5f9c2d47044d6",
+  "input_file": "results/forecast_methods/inputs/2026-12-01/Claude_counts-report-summaries_offline_numbers_d59d12d5f9c2d47044d6.md",
+  "labelled_by": "Codex (GPT-6)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "mixed",
+      "central_method_other": [
+        "count_extrapolation",
+        "judgement"
+      ],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental"
+      ],
+      "computation": "hand_in_text",
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_model",
+          "spatial_adjustment",
+          "spatial_prediction"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"**Blend** (simple average of the two routes): (464+463)/2 = 463.5 → **464**\" (explanation L258); \"470×0.95 = 446.5; ×0.94 = 419.7; ×0.93 = 390.3; ×0.92 = 359.1.\" (explanation L245); \"I carry 30 → 27 and that is a guess.\" (explanation L490); \"I carry 7–8/week; that is a guess within a factor of two.\" (explanation L491).",
+        "parameter_selection": "\"slope = −0.267881/42 = **−0.0063781/week**\" (explanation L184); \"σ_obs = 0.075\" (explanation L346); \"0.075 is 1.7× that\" (explanation L346); \"Every σ is then inflated by **1.10** for model misspecification\" (explanation L362); \"**0.32**\" (explanation L241); \"**0.46**\" (explanation L242); \"**0.22**\" (explanation L243).",
+        "uncertainty_methods": "\"Quantiles are m·exp(∓z_p σ)\" (explanation L369); \"Every σ is then inflated by **1.10** for model misspecification\" (explanation L362); \"the strict lognormal 95th percentile is raised by **4.5% (+1), 5.0% (+2), 5.5% (+3), 6.0% (+4)**\" (explanation L374).",
+        "computation": "\"All arithmetic in §3–§7 was done by hand and is shown; no script was written or run.\" (explanation L509); \"**Blend** (simple average of the two routes): (464+463)/2 = 463.5 → **464**\" (explanation L258); \"lo90 = 464 × exp(−1.6449 × 0.134159)\" (explanation L370).",
+        "spatial_information": "\"Build totals: 175.8+249.6+29+8+1 = **463.4**\" (explanation L256); \"**Kibirizi, North Kivu**, newly affected\" (explanation L137); \"continued North Kivu expansion from Kibirizi\" (explanation L362); \"a further North Kivu ignition of the Kibirizi kind.\" (explanation L374)."
+      },
+      "confidence": "high",
+      "notes": "The national central path averages top-down count-extrapolation scenarios with an explicit sum of provincial projections. Ituri and North Kivu are projected by documented count × growth rules. Haut-Uélé, Tshopo and the periphery contribute directly selected future counts, expressly called guesses (L490–491); no equivalent growth rule is invented for them. Thus central_method is mixed count_extrapolation/judgement. The selected sub-area forecasts are inputs to shown arithmetic that calculates every national primary median, so national computation is hand_in_text. Parameter provenance mixes calculated regressions/residuals/CFR summaries with chosen growth/scenario weights, median-to-mean corrections, noise scales, inflation and upper-tail bumps. Raw observed levels and directly selected sub-area outputs are excluded from B. Spatial_model is the provincial aggregation, observed spatial_adjustment includes the North Kivu/Ituri crossover and newly affected Kibirizi, and predicted further North Kivu expansion explicitly sets the upper-tail construction (L362,L374). Reporting_adjustment follows pending confirmations and reporting disruptions carried in the median and σ_obs (L135,L139,L346). Previous_forecast_scoring changes the case level and sustained factor (L456–458), but interval-width revisions are tied to current measurement agreement and fitted variability rather than prior error/coverage calibration; error_calibrated is not selected. Scenario stories produce central candidate paths; final intervals use analytic error propagation and selected bumps, rather than quantiles of that scenario mixture. Care and pharmaceutical material does not produce a separate transmission/fatality adjustment (L479). Cumulative medians sum the weekly national medians, with analytic dependence-aware intervals. No publication is mentioned."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "judgement",
+      "central_method_other": [
+        "count_extrapolation",
+        "statistical_model"
+      ],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental"
+      ],
+      "computation": "mixed",
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring",
+        "cfr_based_deaths"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_model",
+          "spatial_adjustment",
+          "spatial_prediction"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"Blending the two routes 0.5/0.5 gives 243, 239, 236, 231\" (explanation L321); \"I shade the path marginally toward the realised nine-day marginal of 50.8%\" (explanation L321); \"**Median new deaths: 242, 238, 235, 231.**\" (explanation L323); \"**Level route.** Base **D = 243/week (34.71/day)**\" (explanation L314); \"Post-mortem deaths are *simultaneously* new cases and scale **contemporaneously** with the case forecast at 32.7%\" (explanation L315); \"treatment-centre deaths lag by roughly one to two weeks\" (explanation L315).",
+        "parameter_selection": "\"slope = −0.267881/42 = **−0.0063781/week**\" (explanation L184); \"σ_obs = 0.075\" (explanation L346); \"0.075 is 1.7× that\" (explanation L346); \"Every σ is then inflated by **1.10** for model misspecification\" (explanation L362); \"**0.32**\" (explanation L241); \"**0.46**\" (explanation L242); \"**0.22**\" (explanation L243). \"**157 of 480 = 32.7%**\" (explanation L145); \"σ_r = 0.085\" (explanation L485); \"σ_CFR = **0.055 (+1), 0.065, 0.075, 0.085 (+4)**\" (explanation L411).",
+        "uncertainty_methods": "\"Death bands compound the case-path uncertainty with **marginal-CFR uncertainty**, added in quadrature\" (explanation L411); \"lo90 = 242 × exp(−1.6449 × 0.147170)\" (explanation L420); \"**I take the larger construction at each cell, i.e. the generic bump throughout.**\" (explanation L424).",
+        "computation": "\"**Median new deaths: 242, 238, 235, 231.**\" (explanation L323); \"I shade the path marginally toward the realised nine-day marginal of 50.8%\" (explanation L321); \"lo90 = 242 × exp(−1.6449 × 0.147170)\" (explanation L420); \"All arithmetic in §3–§7 was done by hand and is shown; no script was written or run.\" (explanation L509).",
+        "spatial_information": "\"Build totals: 175.8+249.6+29+8+1 = **463.4**\" (explanation L256); \"**Kibirizi, North Kivu**, newly affected\" (explanation L137); \"continued North Kivu expansion from Kibirizi\" (explanation L362); \"a further North Kivu ignition of the Kibirizi kind.\" (explanation L374)."
+      },
+      "confidence": "high",
+      "notes": "The candidate central forecast combines own-death extrapolation with a structural contemporaneous-post-mortem plus lagged-treatment-centre conversion of case forecasts. That structural multi-lag case-to-death procedure is statistical_model. The numerical 50/50 blend gives 243/239/236/231, but the forecaster then directly replaces the first three medians with 242/238/235 while keeping +4 at231, describing only a marginal shade toward the realised CFR and supplying no numerical adjustment rule. The metric therefore uses judgement (including +4 explicitly retained by the same final choice), with count_extrapolation and statistical_model as substantively used candidate families; primary judgement is excluded from other. Central medians are directly stated and endpoints are calculated by hand, so computation is mixed stated_without_derivation/hand_in_text. Upstream cases combine count projections and directly selected peripheral-area counts. B mixes observed-ratio/regression/residual calculations with chosen growth, blend, uncertainty and bump parameters; final output replacements themselves are excluded from B. CFR materially shapes the candidates and the chosen shade, supporting cfr_based_deaths. Reporting_adjustment covers post-mortem ascertainment, treatment-centre lag and data-harmonisation risk. Previous scoring explicitly motivates the final CFR shade (L321,L459). Spatial labels are inherited through the provincial case forecast and the geographically justified upper-tail bumps. Analytic distributional+judgemental uncertainty is used; the calculated Ituri jump mixture is nonbinding at every final cell (L424), so it does not add scenario. Past scoring changes medians but width changes are attributed to observed measurement/variability, so error_calibrated is not selected. Care context is discussed but the text records a null measurable pharmaceutical effect (L479), without a separately quantified fatality adjustment. Cumulative medians sum the selected weekly medians. No publication is mentioned."
+    }
+  ]
+}

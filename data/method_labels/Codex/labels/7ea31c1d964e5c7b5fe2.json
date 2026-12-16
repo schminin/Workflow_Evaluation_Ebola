@@ -1,0 +1,78 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "7ea31c1d964e5c7b5fe2",
+  "input_file": "results/forecast_methods/inputs/2026-11-10/Codex_counts_offline_numbers_7ea31c1d964e5c7b5fe2.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "judgemental",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "scenario",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "hand_in_text",
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "parameter_selection": "\"the precise weights are judgmental, not fitted or validated\" (explanation L81); \"These seven-day reference scales and the later coefficients are expert judgments inherited as a prior\" (explanation L103).",
+        "uncertainty_methods": "\"choose integer **k uniformly from −9 through 10**, twenty scenarios each with probability **1/20 = 5%**\" (explanation L94); \"The prior's uncertainty coefficients are retained after reassessment\" (explanation L103); \"The partial comparison supports lower central rates and retention of uncertainty\" (explanation L172).",
+        "computation": "\"Every forecast value is specified by the scenario formulas, sorting orders, complete ledgers, quantile convention, and anchor addition.\" (explanation L171); \"No script or executed code calculated any value, intermediate quantity, ordering, or numerical check.\" (explanation L109).",
+        "spatial_information": "ABSENT: no sub-national counts, affected areas or geographic spread in the metric reasoning or formulas (explanation L37–L174); only DRC national counts and reporting provenance are used.",
+        "central_method": "\"(509 + 2×503 + 3×453)/6\" (explanation L85); \"Later median increments stay at the smoothed level.\" (explanation L90)."
+      },
+      "confidence": "high",
+      "notes": "Both metrics extrapolate their own smoothed recent count level at every horizon. Explicitly tuned 1:2:3 smoothing weights and inherited, documented expert uncertainty coefficients are judgmental parameters; the resulting weighted counts are anchors, not data-derived rate parameters. All arithmetic, finite-scenario enumeration and sorting are shown in text, without simulation draws. The discrete-uniform k defines a parametric uncertainty distribution, and the twenty explicit trajectory scenarios set the intervals. Partial observed-versus-prior discrepancies inform the decision to retain uncertainty (L79, L162, L172), so error_calibrated refers to that partial diagnostic, not empirical coverage validation. Reporting effects enter intervals through the e terms (L101: \"The e terms move some reports between adjacent intervals\") and L75 \"Those possibilities inform uncertainty rather than an invented correction\". No CFR or intervention-specific adjustment is used."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "judgemental",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "scenario",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "hand_in_text",
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "parameter_selection": "\"the precise weights are judgmental, not fitted or validated\" (explanation L81); \"These seven-day reference scales and the later coefficients are expert judgments inherited as a prior\" (explanation L103).",
+        "uncertainty_methods": "\"choose integer **k uniformly from −9 through 10**, twenty scenarios each with probability **1/20 = 5%**\" (explanation L94); \"The prior's uncertainty coefficients are retained after reassessment\" (explanation L103); \"The partial comparison supports lower central rates and retention of uncertainty\" (explanation L172).",
+        "computation": "\"Every forecast value is specified by the scenario formulas, sorting orders, complete ledgers, quantile convention, and anchor addition.\" (explanation L171); \"No script or executed code calculated any value, intermediate quantity, ordering, or numerical check.\" (explanation L109).",
+        "spatial_information": "ABSENT: no sub-national counts, affected areas or geographic spread in the metric reasoning or formulas (explanation L37–L174); only DRC national counts and reporting provenance are used.",
+        "central_method": "\"(280 + 2×262 + 3×220)/6\" (explanation L86); \"Later median increments stay at the smoothed level.\" (explanation L90)."
+      },
+      "confidence": "high",
+      "notes": "Both metrics extrapolate their own smoothed recent count level at every horizon. Explicitly tuned 1:2:3 smoothing weights and inherited, documented expert uncertainty coefficients are judgmental parameters; the resulting weighted counts are anchors, not data-derived rate parameters. All arithmetic, finite-scenario enumeration and sorting are shown in text, without simulation draws. The discrete-uniform k defines a parametric uncertainty distribution, and the twenty explicit trajectory scenarios set the intervals. Partial observed-versus-prior discrepancies inform the decision to retain uncertainty (L79, L162, L172), so error_calibrated refers to that partial diagnostic, not empirical coverage validation. Reporting effects enter intervals through the e terms (L101: \"The e terms move some reports between adjacent intervals\") and L75 \"Those possibilities inform uncertainty rather than an invented correction\". No CFR or intervention-specific adjustment is used."
+    }
+  ]
+}

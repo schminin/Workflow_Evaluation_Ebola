@@ -1,0 +1,64 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "40b97f7c0a0f1c0044b0",
+  "input_file": "results/forecast_methods/inputs/2026-11-03/Codex_counts-report-summaries_online_all_40b97f7c0a0f1c0044b0.md",
+  "labelled_by": "GPT-6.2 Sol (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "statistical_model",
+      "central_method_other": ["count_extrapolation"],
+      "parameter_selection": "judgemental",
+      "parameter_selection_other": [],
+      "uncertainty_methods": ["distributional", "simulation", "scenario", "judgemental"],
+      "computation": "code",
+      "flags": ["reporting_adjustment", "context_adjustment", "previous_forecast_scoring"],
+      "misc": {
+        "spatial_information": ["none"],
+        "literature": [
+          {"citation": "WHO's 20 August 2026 rapid risk assessment", "location": "explanation L48", "use": "mentioned_only"},
+          {"citation": "WHO's October 2026 epidemiological summary", "location": "explanation L48", "use": "mentioned_only"}
+        ]
+      },
+      "evidence": {
+        "central_method": "“The current seven-day bases are 503 cases and 262 deaths.” (explanation L88). “mean=bases[metric]*mults[scenario_names[sidx]][k]*scale*catch*common” (code block 18 L956). “the path mixture and count noise determining the displayed median 647” (explanation L88).",
+        "parameter_selection": "“is a named judgement: continued mild decline, plateau, rebound, or an … early peak followed by decline.” (code block 18 L924). “the simulation mixture and overdispersion are the calibration choices” (explanation L90). “encode a larger early arrival of the current backlog followed by a dragged residual.” (explanation L177).",
+        "uncertainty_methods": "“The model first draws a scenario, a shared surveillance shock, metric-specific overdispersed integer increments, and a small decaying report-catch-up term.” (explanation L79). “return max(0, int(round(rng.gauss(mean, math.sqrt(variance)))))” (code block 18 L897). “The intervals use the 5th through 95th percentiles in 5-point increments” (explanation L90). “the simulation mixture and overdispersion are the calibration choices” (explanation L90).",
+        "computation": "“The generator … generates one joint count-path set, and reuses it for Numbers” (explanation L47). “mean=bases[metric]*mults[scenario_names[sidx]][k]*scale*catch*common” (code block 18 L956). “return [int(round(percentile(vals,q))) for q in qs]” (code block 18 L877).",
+        "spatial_information": "ABSENT: The Numbers method (explanation L68–L90 and L169–L183, code block 18 L916–L972) uses national counts and national scenario parameters. The country-specific inputs are used downstream by Spillover (explanation L118–L137 and L179, code block 18 L1009–L1036)."
+      },
+      "confidence": "medium",
+      "notes": "All four medians are quantiles of a scenario mixture whose components project recent observed case counts with horizon-specific multipliers and a shared reporting shock. The mixture weights and count noise shape the medians and the intervals. The explanation identifies the scenario and dispersion settings as calibration choices and ties the early catch-up to the reporting backlog (L79–L90, L173–L177). The origin of the individual numeric dispersion settings is inferred from this calibration description. The forecaster locates intervention effects in the plateau/decline scenario weights (explanation L181). The prior forecast was compared with the observed bridge and broad dispersion was retained in response (explanation L183)."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "statistical_model",
+      "central_method_other": ["count_extrapolation"],
+      "parameter_selection": "judgemental",
+      "parameter_selection_other": [],
+      "uncertainty_methods": ["distributional", "simulation", "scenario", "judgemental"],
+      "computation": "code",
+      "flags": ["reporting_adjustment", "context_adjustment", "previous_forecast_scoring"],
+      "misc": {
+        "spatial_information": ["none"],
+        "literature": [
+          {"citation": "WHO's 20 August 2026 rapid risk assessment", "location": "explanation L48", "use": "mentioned_only"},
+          {"citation": "WHO's October 2026 epidemiological summary", "location": "explanation L48", "use": "mentioned_only"}
+        ]
+      },
+      "evidence": {
+        "central_method": "“bases={\"cases\":latest_week[0],\"deaths\":latest_week[1]}” (code block 18 L926). “mean=bases[metric]*mults[scenario_names[sidx]][k]*scale*catch*common” (code block 18 L956). “New-count medians decrease after the +1 bridge as the mixture moves toward plateau/decline” (explanation L90).",
+        "parameter_selection": "“is a named judgement: continued mild decline, plateau, rebound, or an … early peak followed by decline.” (code block 18 L924). “the simulation mixture and overdispersion are the calibration choices” (explanation L90). “encode a larger early arrival of the current backlog followed by a dragged residual.” (explanation L177).",
+        "uncertainty_methods": "“The model first draws a scenario, a shared surveillance shock, metric-specific overdispersed integer increments, and a small decaying report-catch-up term.” (explanation L79). “return max(0, int(round(rng.gauss(mean, math.sqrt(variance)))))” (code block 18 L897). “The intervals use the 5th through 95th percentiles in 5-point increments” (explanation L90). “the simulation mixture and overdispersion are the calibration choices” (explanation L90).",
+        "computation": "“The generator … generates one joint count-path set, and reuses it for Numbers” (explanation L47). “v=count_draw(rng,mean,0.050 if metric==\"deaths\" else 0.060)” (code block 18 L958). “return [int(round(percentile(vals,q))) for q in qs]” (code block 18 L877).",
+        "spatial_information": "ABSENT: The Numbers method (explanation L68–L90 and L169–L183, code block 18 L916–L972) uses national counts and national scenario parameters. The country-specific inputs are used downstream by Spillover (explanation L118–L137 and L179, code block 18 L1009–L1036)."
+      },
+      "confidence": "medium",
+      "notes": "All four medians are quantiles of a scenario mixture projecting recent observed deaths, with death-specific scenario weights and count dispersion and a shared reporting shock (code block 18 L922–L961). The mixture and count noise shape the medians and the intervals. The explanation identifies the scenario and dispersion settings as calibration choices and ties the early catch-up to the reporting backlog (L79–L90, L173–L177). The origin of the individual numeric dispersion settings is inferred from this calibration description. The forecaster locates intervention effects in the plateau/decline scenario weights (explanation L181). The prior forecast was compared with the observed bridge and broad dispersion was retained in response (explanation L183)."
+    }
+  ]
+}

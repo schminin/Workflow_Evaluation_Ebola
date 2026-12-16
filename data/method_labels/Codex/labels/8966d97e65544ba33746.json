@@ -1,0 +1,104 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "8966d97e65544ba33746",
+  "input_file": "results/forecast_methods/inputs/2026-11-24/Claude_counts-report-summaries_offline_all_8966d97e65544ba33746.md",
+  "labelled_by": "GPT-6",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental"
+      ],
+      "computation": "hand_in_text",
+      "confidence": "high",
+      "metric": "cases",
+      "central_method": "mixed",
+      "central_method_other": [
+        "count_extrapolation",
+        "judgement"
+      ],
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_model",
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "Wallinga–Lipsitch",
+            "location": "explanation L276",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"Ituri | 227 | **198** | 192 (×0.97) | 186 (×0.97) | 181 (×0.97) | 175 (×0.97)\" (explanation L351); \"**Tshopo re-based to 4–5.**\" (explanation L386); \"Neither elimination nor escalation can be read from one case; a small positive level is the honest call.\" (explanation L388); \"**Total** | **442** | **445** | **436** | **427** | **419** | **410**\" (explanation L356)",
+        "parameter_selection": "\"the 4-week log-linear fit on those four points is\" (explanation L359); \"−0.162428/5 = **−0.0324856/wk (−3.20%)**\" (explanation L360); \"Call: **−3%/week**.\" (explanation L365); \"so I adopt **0.87**\" (explanation L187); \"σ is calibrated to the measured weekly volatility of this series.\" (explanation L456); \"**Adopted σ** — cases **0.115/0.120** (down/up) at `+1`, **0.172/0.180** at `+2`\" (explanation L468)",
+        "uncertainty_methods": "\"Each leg ladder is M × exp(zσ) on the standard-normal z-ladder\" (explanation L452); \"Tail inflation beyond the lognormal: cases ×0.97/×1.03 at the 80% level and ×0.92/×1.10 at the 90% level\" (explanation L469–L470); \"inflated for trend uncertainty and then damped for mean reversion.\" (explanation L481–L482)",
+        "computation": "\"no internet, no code execution; every current-outbreak figure traces to a file\" (explanation L41); \"every parameter is derived by hand with the arithmetic shown.\" (explanation L42); \"`+1` = 115 (weekend of week 47) + 436 = **551**\" (explanation L409); \"Each leg ladder is M × exp(zσ)\" (explanation L452)",
+        "spatial_information": "\"**Total** | **442** | **445** | **436** | **427** | **419** | **410**\" (explanation L356); \"The **Haut-Uélé (+6) and Tshopo (+3) re-basing above the observed week-47 rate is this round's suppression allowance**\" (explanation L398–L399); \"The intervention effect is taken into the median as a **damping** (−1.5%/week, not a decline)\" (explanation L377)"
+      },
+      "notes": "Cases sum separate province forecasts at all horizons: Ituri is its own-count arithmetic extrapolation, North Kivu and Haut-Uélé use rebased count paths, while the Tshopo 4/4/5/5 component is directly selected without a documented arithmetic path. Thus count extrapolation and judgement jointly determine each national central forecast. +1 additionally contains the own-count weekend nowcast. Parameters combine observed ratios, fitted growth and volatility with chosen weekend factors, provincial growth adjustments, dispersions and tail multipliers; direct supplied component medians are excluded from parameter selection. The numerical fit informs the chosen Ituri multiplier, rather than its fitted predictions supplying the path. Reporting adjustments are the explicit suppression allowance (L395–400); intervention damping supports context_adjustment (L374–379); previous-forecast scoring changes the weekend factor (\"**Lesson applied:** this round the weekend factor is set at **0.87**\", L307). L521–527 compares constructed intervals with scenarios, rather than deriving their endpoints from scenarios. Wallinga–Lipsitch supplies a diagnostic Rt proxy, not the forecast-producing procedure."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental"
+      ],
+      "computation": "hand_in_text",
+      "confidence": "high",
+      "metric": "deaths",
+      "central_method": "mixed",
+      "central_method_other": [
+        "count_extrapolation",
+        "ratio_extrapolation",
+        "judgement"
+      ],
+      "flags": [
+        "reporting_adjustment",
+        "cfr_based_deaths",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_model",
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "Wallinga–Lipsitch",
+            "location": "explanation L276",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"Adopt **0.89** ⇒ Sat + Sun deaths = 2 × 36.40 × 0.89 = 64.79 ≈ **65**.\" (explanation L191); \"`+1` = 65 (weekend) + 436 × 0.545 = 65 + 237.6 = **303**\" (explanation L436); \"`+2` = 427 × 0.545 = 232.7 = **233**; `+3` = 419 × 0.545 = 228.4 = **228**\" (explanation L436–L437); \"Ituri | 227 | **198** | 192 (×0.97)\" (explanation L351); \"**Tshopo re-based to 4–5.**\" (explanation L386)",
+        "parameter_selection": "\"(239+247)/(442+445) = 486/887 = **0.54791**\" (explanation L418); \"**Path adopted: 0.545 at every horizon.** Just below the 2-week realised mean (0.548) and above the 3-week\" (explanation L431); \"Adopt **0.89**\" (explanation L191); \"sample sd = √(0.12137100/7) = **0.1317**\" (explanation L460–L461); \"deaths **0.150/0.160**, **0.212/0.228**, **0.258/0.282**, **0.298/0.328**\" (explanation L469); \"Call: **−3%/week**.\" (explanation L365)",
+        "uncertainty_methods": "\"Each leg ladder is M × exp(zσ) on the standard-normal z-ladder\" (explanation L452); \"deaths ×0.97/**×1.06** and ×0.92/**×1.18**, the asymmetry carrying the withheld **+314**.\" (explanation L471); \"Death volatility again exceeds case volatility\" (explanation L461)",
+        "computation": "\"no internet, no code execution\" (explanation L41); \"every parameter is derived by hand with the arithmetic shown.\" (explanation L42); \"`+1` = 65 (weekend) + 436 × 0.545 = 65 + 237.6 = **303**\" (explanation L436); \"Each leg ladder is M × exp(zσ)\" (explanation L452)",
+        "spatial_information": "\"North Kivu, whose provincial CFR is **55.9%** against the national 49.1%, has gained share of national cases\" (explanation L425–L426); \"**Path adopted: 0.545 at every horizon.**\" (explanation L431); \"**Total** | **442** | **445** | **436** | **427** | **419** | **410**\" (explanation L356); \"The **Haut-Uélé (+6) and Tshopo (+3) re-basing above the observed week-47 rate is this round's suppression allowance**\" (explanation L398–L399)"
+      },
+      "notes": "At +1 the death bridge adds an own-death-count weekend extrapolation (65) to 0.545 times the case component forecast; +2–+4 use ratio extrapolation of forecast cases only. The horizon summary is mixed [count_extrapolation, ratio_extrapolation]; upstream directly selected Tshopo case medians add judgement to central_method_other. The upstream case path sums provincial count extrapolations and directly selected Tshopo values, and carries its spatial model, reporting allowances and intervention damping into deaths. Parameter sources combine observed death/case ratios and death volatility, upstream fitted growth/weekend ratios, and chosen CFR, weekend multipliers, case growth adjustments, dispersions and tail inflation. CFR-based deaths is supported by L431–437; context_adjustment propagates the case intervention damping (L374–379). Reporting_adjustment includes the withheld +314 mortality correction explicitly increasing upper-tail multipliers (L492–494). Previous-forecast scoring changes the death ratio (\"**Lesson applied:** the ratio is raised to **0.545**\", L312–313), as well as upstream case nowcasting. Weekly volatility calibration uses observed counts, rather than prior interval errors, so error_calibrated is not assigned."
+    }
+  ]
+}

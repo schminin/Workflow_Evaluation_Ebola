@@ -1,0 +1,83 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "9cd3a152ea85733a9c65",
+  "input_file": "results/forecast_methods/inputs/2026-12-01/Claude_all-data_offline_numbers_9cd3a152ea85733a9c65.md",
+  "labelled_by": "Codex (GPT-6)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental"
+      ],
+      "computation": "hand_in_text",
+      "confidence": "low",
+      "misc": {
+        "spatial_information": [
+          "spatial_model",
+          "spatial_adjustment"
+        ],
+        "literature": []
+      },
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "evidence": {
+        "central_method": "\"**My published median (490, 489, 476, 454) is the average of the build on base 480 and the\" (explanation L544); \"build on base 474**\" (explanation L545); \"* +1: I 185×0.95 = 175.75; NK 255×1.08 = 275.40; O 40×1.05 = 42.00\" (explanation L536).",
+        "parameter_selection": "\"**Median of the eleven = 1.042; geometric mean = 1.0396**\" (explanation L472); \"**The judgment calls, named.**\" (explanation L548); \"**Delivered spreads: σ = 0.160, 0.225, 0.285, 0.335**\" (explanation L723). ABSENT: the original CDC document/reference behind the borrowed 10–16-day interval that determines intervention timing is not identified (explanation L562–564, L939–943).",
+        "uncertainty_methods": "\"`new_cases(+h) = median_cases(+h) × e^(σ_h z)` with `σ = 0.160, 0.225, 0.285, 0.335`,\" (explanation L693); \"I use **s_noise = 0.105**\" (explanation L713); \"I use **s_trend = 0.070**, just below the full ensemble SD.\" (explanation L718).",
+        "computation": "\"All arithmetic in this file was done by hand; no code was run.\" (explanation L1073); \"P05 at +1 = 490 × e^(0.160 × −1.6449)\" (explanation L788); \"(493.15+487.0)/2 = 490.1\" (explanation L545).",
+        "spatial_information": "\"**My published median (490, 489, 476, 454) is the average of the build on base 480 and the\" (explanation L544); \"I therefore\" (explanation L140); \"**damp this week's provincial ratios much less**\" (explanation L141); \"Kibirizi joined the series\" (explanation L552)."
+      },
+      "notes": "All four horizons project each province's own observed counts with selected horizon-specific growth factors, sum those projections, and average versions based on observed national levels 480 and 474. Both paths are count_extrapolation; the ensemble's fitted slopes inform growth-rate parameters rather than supplying a separate statistical predicted-count component. Local data-derived rates/dispersion and judgemental damping, growth and interval inflation are supported. However, the borrowed \"US CDC-cited average interval between cases\" (10–16 days) explicitly locates the intervention effect at +2 (explanation L562–564), while no identifiable CDC document/reference is supplied anywhere in the input; its required numerical provenance is unresolved, hence parameter_selection unclear and low confidence. Observed provincial composition and the newly affected Kibirizi zone explicitly influence factors; final values aggregate geographic projections. Interventions set the central fade (\"**A dated, province-wide NPI is the reason the median turns at +2 rather than at +1**\", explanation L939). Reporting incompleteness sets width (\"s_noise is set at 0.105 rather than at the recent-regime 0.051\", explanation L980). Prior scoring raises the level (\"the direction the +1 scoring demanded\", explanation L497). An external zone-level forecast is compared with observed Beni counts and the disagreement raises the national median (explanation L165–168); it is not copied. Intervals are analytic lognormal transforms with selected widths; the percentile scenario descriptions interpret these quantiles rather than generating alternative scenario-based intervals. Prior forecast errors affect central choices, but no observed prior-error/coverage consequence for widths is established; error_calibrated is not assigned. Cumulative values add the weekly path to the observed anchor."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental"
+      ],
+      "computation": "hand_in_text",
+      "confidence": "low",
+      "misc": {
+        "spatial_information": [
+          "spatial_model",
+          "spatial_adjustment"
+        ],
+        "literature": []
+      },
+      "metric": "deaths",
+      "central_method": "ratio_extrapolation",
+      "central_method_other": [
+        "count_extrapolation"
+      ],
+      "flags": [
+        "reporting_adjustment",
+        "cfr_based_deaths",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "evidence": {
+        "central_method": "\"* +1: 0.519 × 490 = 254.31 → **254**\" (explanation L652); \"* +4: 0.522 × 454 = 236.988 → **237**\" (explanation L655); \"**My published median (490, 489, 476, 454) is the average of the build on base 480 and the\" (explanation L544).",
+        "parameter_selection": "\"**Central same-window ratio path 0.519, 0.520, 0.521, 0.522.**\" (explanation L643); \"I take **0.519 at +1**\" (explanation L646); \"up by only **+0.001/week**\" (explanation L648); \"is **0.0653**\" (explanation L835); \"I use\" (explanation L835); \"ρ = **0.050, 0.058, 0.064, 0.070**.\" (explanation L836). ABSENT: identifiable CDC reference for the upstream case path's numerically used 10–16-day intervention timing (explanation L562–564, L939–943).",
+        "uncertainty_methods": "\"`new_deaths(+h) = median_deaths(+h) × e^((σ_h + ρ_h) z) + A_h(p)`\" (explanation L694); \"I therefore **hold R = 30**\" (explanation L819); \"`new` deaths at **every** horizon is `0.25 × 30 × a(p)`\" (explanation L825).",
+        "computation": "\"All arithmetic in this file was done by hand; no code was run.\" (explanation L1073); \"* +1: 0.519 × 490 = 254.31 → **254**\" (explanation L652); \"P95 at +4 deaths = 236.988 × e^(0.405 × 1.6449) + 8\" (explanation L864).",
+        "spatial_information": "\"**Mix pushes it up.**\" (explanation L623); \"up by only **+0.001/week**, because the mix shift toward North Kivu argues up\" (explanation L648); \"**My published median (490, 489, 476, 454) is the average of the build on base 480 and the\" (explanation L544)."
+      },
+      "notes": "Every horizon applies a selected same-window CFR to the upstream case count extrapolation. Death parameters inherit the case path's local data-derived/judgemental sources and unresolved borrowed CDC timing source; the unidentifiable document behind the explicitly used 10–16-day interval forces parameter_selection unclear/low. Known local sources include observed pooled CFRs, province-mix calculations and empirical ratio variability (data-derived), with selected CFR drift, ratio spreads and R=30 reconciliation allowance (judgemental). Geographic case projections feed deaths, and predicted provincial shares inform the chosen national CFR drift; this is an in-area composition forecast, without a separate explicit future-spread adjustment. Reporting/death ascertainment and reconciliation shape the CFR/upper-tail allowance (explanation L629–633, L819–827). Treatment/vaccination influence the chosen ratio (explanation L634–649), while upstream interventions shape cases. Prior-run errors lower the ratio (\"**Last run's path was too high.**\", explanation L641), and prior case scoring raises the upstream case level. External zone-level model comparison feeds the upstream case choice (explanation L165–168). Intervals are analytic lognormal transforms with selected dispersions and a chosen reporting-reconciliation add-on; descriptive percentile scenarios do not independently generate the intervals. All arithmetic is by hand; cumulative deaths add weekly values to the observed anchor."
+    }
+  ]
+}

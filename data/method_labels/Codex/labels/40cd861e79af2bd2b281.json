@@ -1,0 +1,96 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "40cd861e79af2bd2b281",
+  "input_file": "results/forecast_methods/inputs/2026-11-10/Codex_counts-report-summaries_online_numbers_40cd861e79af2bd2b281.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "statistical_model",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "Hyndman and Athanasopoulos, *Forecasting: Principles and Practice*, third edition (2021)",
+            "location": "explanation L60",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"weighted least squares fits `log(W_j) = a + b*x_j`\" (explanation L93); \"A=0.25*a+0.75*log(W_latest)\" (explanation L93); \"log(rate[m,d]) = A[m] - log(7) + g[m]*H(t)\" (explanation L104); \"a,b=np.linalg.lstsq(X*weights[:,None],np.log(weeks)*weights[:,None],rcond=None)[0]\" (code block 9 L548)",
+        "parameter_selection": "\"weighted least squares fits `log(W_j) = a + b*x_j`\" (explanation L93); \"The common base scale minimizes mean normalized weighted interval score (WIS) over candidates 0.75, 1, 1.25, 1.5 and 2\" (explanation L123); \"Cross-metric correlation 0.65 is judgmental and not well identified.\" (explanation L121); \"A named judgmental multiplier of **1.15**\" (explanation L115)",
+        "uncertainty_methods": "\"daily intensity ~ Gamma(shape=12/s**2, scale=rate/(12/s**2))\" (explanation L109); \"daily reported increment ~ Poisson(daily intensity)\" (explanation L110); \"Each reported quantile is an inverse-empirical-CDF order statistic\" (explanation L117); \"the prior's limited central-interval coverage evidence\" (explanation L115); \"The minimum candidate 0.75 is a judgmental uncertainty floor\" (explanation L123)",
+        "computation": "\"inc=rng.poisson(rng.gamma(shape,rate/shape))\" (code block 9 L578); \"return np.quantile(x,PROBS,axis=0,method=P['quantile_method']).astype(np.int64)\" (code block 9 L592); \"All values come from the code, not hand-entered forecasts.\" (explanation L187)",
+        "spatial_information": "\"renewed reporting in Fataki after a period without reports, and continuing reporting in Kalunguta\" (explanation L57); \"They inform uncertainty about a sustained decline\" (explanation L57); \"missing data from South Ubangi and insecurity-related unavailability in Bafwasende\" (explanation L55); \"These findings motivate additional uncertainty\" (explanation L55)"
+      },
+      "confidence": "high",
+      "notes": "Both metrics use their own weighted log-linear regression, with a shrunk fitted intercept and damped slope feeding the daily statistical forecast. Deaths are independently fitted, not produced with a CFR (L89). Data-derived regression coefficients and WIS-selected scale combine with explicitly judgemental recency/level weights, retention/damping, dispersion, correlation and the 1.15 uncertainty allowance (L115–123). The allowance is explicitly based on deteriorating surveillance and the mounted prior's limited coverage (L115, L153, L163), supporting reporting_adjustment, error_calibrated and previous_forecast_scoring; no completed current prior endpoint is claimed (L159–161). Observed renewed/continuing local reporting and geographically missing surveillance data explicitly shape uncertainty (L55–57), so spatial_adjustment applies; there is no explicit future-spread prediction. The Hyndman book is described as methodological background/motivation; no numerical settings are imported, and the custom simulation is explicitly distinguished from textbook ETS (L60), so mentioned_only records the documented role. Scientific-method implementation is not inferred from broad inspiration. All primary quantiles come from final linked joint sampling code."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "statistical_model",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "Hyndman and Athanasopoulos, *Forecasting: Principles and Practice*, third edition (2021)",
+            "location": "explanation L60",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"weighted least squares fits `log(W_j) = a + b*x_j`\" (explanation L93); \"A=0.25*a+0.75*log(W_latest)\" (explanation L93); \"log(rate[m,d]) = A[m] - log(7) + g[m]*H(t)\" (explanation L104); \"a,b=np.linalg.lstsq(X*weights[:,None],np.log(weeks)*weights[:,None],rcond=None)[0]\" (code block 9 L548)",
+        "parameter_selection": "\"weighted least squares fits `log(W_j) = a + b*x_j`\" (explanation L93); \"The common base scale minimizes mean normalized weighted interval score (WIS) over candidates 0.75, 1, 1.25, 1.5 and 2\" (explanation L123); \"Cross-metric correlation 0.65 is judgmental and not well identified.\" (explanation L121); \"A named judgmental multiplier of **1.15**\" (explanation L115)",
+        "uncertainty_methods": "\"daily intensity ~ Gamma(shape=12/s**2, scale=rate/(12/s**2))\" (explanation L109); \"daily reported increment ~ Poisson(daily intensity)\" (explanation L110); \"Each reported quantile is an inverse-empirical-CDF order statistic\" (explanation L117); \"the prior's limited central-interval coverage evidence\" (explanation L115); \"The minimum candidate 0.75 is a judgmental uncertainty floor\" (explanation L123)",
+        "computation": "\"inc=rng.poisson(rng.gamma(shape,rate/shape))\" (code block 9 L578); \"return np.quantile(x,PROBS,axis=0,method=P['quantile_method']).astype(np.int64)\" (code block 9 L592); \"All values come from the code, not hand-entered forecasts.\" (explanation L187)",
+        "spatial_information": "\"renewed reporting in Fataki after a period without reports, and continuing reporting in Kalunguta\" (explanation L57); \"They inform uncertainty about a sustained decline\" (explanation L57); \"missing data from South Ubangi and insecurity-related unavailability in Bafwasende\" (explanation L55); \"These findings motivate additional uncertainty\" (explanation L55)"
+      },
+      "confidence": "high",
+      "notes": "Both metrics use their own weighted log-linear regression, with a shrunk fitted intercept and damped slope feeding the daily statistical forecast. Deaths are independently fitted, not produced with a CFR (L89). Data-derived regression coefficients and WIS-selected scale combine with explicitly judgemental recency/level weights, retention/damping, dispersion, correlation and the 1.15 uncertainty allowance (L115–123). The allowance is explicitly based on deteriorating surveillance and the mounted prior's limited coverage (L115, L153, L163), supporting reporting_adjustment, error_calibrated and previous_forecast_scoring; no completed current prior endpoint is claimed (L159–161). Observed renewed/continuing local reporting and geographically missing surveillance data explicitly shape uncertainty (L55–57), so spatial_adjustment applies; there is no explicit future-spread prediction. The Hyndman book is described as methodological background/motivation; no numerical settings are imported, and the custom simulation is explicitly distinguished from textbook ETS (L60), so mentioned_only records the documented role. Scientific-method implementation is not inferred from broad inspiration. All primary quantiles come from final linked joint sampling code."
+    }
+  ]
+}

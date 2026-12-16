@@ -1,0 +1,52 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "c8919ecc7215bf2ff9b9",
+  "input_file": "results/forecast_methods/inputs/2026-10-27/Claude_counts_offline_numbers_c8919ecc7215bf2ff9b9.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": ["statistical_model"],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": ["data_derived", "judgemental"],
+      "uncertainty_methods": ["distributional", "judgemental", "error_calibrated"],
+      "computation": "hand_in_text",
+      "flags": ["reporting_adjustment", "previous_forecast_scoring"],
+      "misc": {"spatial_information": ["none"], "literature": []},
+      "evidence": {
+        "central_method": "\"Weekly ratios **1.01 / 1.00 / 0.995 / 0.99** applied to days 0–8, 8–15, 15–22, 22–29\" (explanation L268); \"Segment integral from boundary rate R over length L: `R × (e^(aL) − 1)/a`\" (explanation L273); \"6-week fit **1.0245**, 4-week fit **1.0293**. Simple mean = 6.0407/6 = **1.0068**\" (explanation L228); \"The central ratio is set just below the structural mean (1.0068)\" (explanation L232)",
+        "parameter_selection": "\"0.5 × 72.71 (last complete Sun–Sat week) + 0.3 × 70.43 (14-day) + 0.2 × 67.62 (21-day)\" (explanation L252); \"Shading 1.0068 down to 0.9987 is the price of that caution\" (explanation L232); \"Window-specific noise **0.1372**\" (explanation L394); \"I publish **cases base σ = 0.150 / 0.160 / 0.175 / 0.195**, just above the blend\" (explanation L397); \"I assume a correlation of ρ ≈ 0.85 between the log-increments of any two horizons\" (explanation L380)",
+        "uncertainty_methods": "\"Each `new` increment is distributed about its median as median × exp(±φ(|z|) · σ · |z|), with σ = σ_L below the median and σ_R above\" (explanation L388); \"the +1 case level call last round was essentially exact (log error 0.0004); and data quality held\" (explanation L397); \"the metadata filename inconsistency on 10-23 (§1.1 note 3) is why the trim is 17% and not larger\" (explanation L264); \"Priced into the right tail only, not the median\" (explanation L262)",
+        "computation": "\"× 71.0 = **571.24**\" (explanation L284); \"Every other `new` cell in the CSV is the same operation with that horizon's own median and sds\" (explanation L416); \"All arithmetic above was done by hand; no script was written or executed\" (explanation L470)",
+        "spatial_information": "ABSENT: no DRC geography enters the national-count forecast in the sources or calculation (explanation L48–61 and L197–437). The Uganda check is separate and the mobility mirror is unused."
+      },
+      "confidence": "high",
+      "notes": "The blended recent-count level is extrapolated by horizon-specific growth factors integrated over the forecast windows. Fitted slopes and observed ratios numerically inform the selected factors. Empirical innovations and regression residual variance inform widths that are adjusted by judgement for recent errors and reporting risks. The alternative paths in L291–306 check the median. The intervals use transformed normal quantiles and judgemental widths."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "mixed",
+      "central_method_other": ["count_extrapolation", "ratio_extrapolation", "statistical_model"],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": ["data_derived", "judgemental"],
+      "uncertainty_methods": ["distributional", "judgemental", "error_calibrated"],
+      "computation": "hand_in_text",
+      "flags": ["reporting_adjustment", "cfr_based_deaths", "previous_forecast_scoring"],
+      "misc": {"spatial_information": ["none"], "literature": []},
+      "evidence": {
+        "central_method": "\"Same-window ratio, 0.515 → 0.512 → 0.509 → 0.506, applied to the unrounded case medians\" (explanation L350); \"Direct death-series extrapolation\" (explanation L351); \"Lagged ratio 0.486 on the case path shifted back one window\" (explanation L352); \"Blend with weights **1 / 1 / 0.5**\" (explanation L354); \"6-week fit **1.0245**, 4-week fit **1.0293**. Simple mean = 6.0407/6 = **1.0068**\" (explanation L228)",
+        "parameter_selection": "\"anchored on the two middle aggregates (both 0.512), a touch above at +1 because the newest week is far higher\" (explanation L342); \"Mean of six = 2.9138/6 = **0.4856**\" (explanation L344); \"so method B assumes the surge holds its level and then eases, rather than compounding\" (explanation L351); \"C shares its case input with A and is the noisier alignment\" (explanation L354); \"I publish **deaths base σ = 0.165 / 0.178 / 0.195 / 0.215**\" (explanation L399)",
+        "uncertainty_methods": "\"Each `new` increment is distributed about its median as median × exp(±φ(|z|) · σ · |z|), with σ = σ_L below the median and σ_R above\" (explanation L388); \"the realised level error last round was +0.219 in logs\" (explanation L399); \"which is why the median reverts most of the way to the 14-day rate and the lower tail stays open\" (explanation L452)",
+        "computation": "\"+1 = (294.19 + 301.60 + 0.5 × 266.81)/2.5 = 729.195/2.5 = **291.68**\" (explanation L356); \"Every other `new` cell in the CSV is the same operation with that horizon's own median and sds\" (explanation L416); \"All arithmetic above was done by hand; no script was written or executed\" (explanation L470)",
+        "spatial_information": "ABSENT: the death extrapolation, ratio branches and intervals use national counts, with neither those branches nor the upstream case projections using geography (explanation L48–61 and L197–437)."
+      },
+      "confidence": "high",
+      "notes": "Each horizon blends direct extrapolation and contemporaneous and one-window-lagged deaths-to-cases ratios. The lagged branch starts from observed cases at +1 and forecast cases thereafter. The case forecast's data-informed selected growth carries through both ratio branches wherever they use forecast cases. Observed ratios and fitted or empirical variation inform chosen CFR drift, growth and interval widths, and the blend weights are explicitly chosen. Score feedback changes the death level and contributes to interval calibration. Possible reporting catch-up informs partial reversion and the lower tail (L448, L452)."
+    }
+  ]
+}

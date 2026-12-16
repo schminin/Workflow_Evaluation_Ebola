@@ -1,0 +1,80 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "57bca2ded95555a03fbb",
+  "input_file": "results/forecast_methods/inputs/2026-11-03/Claude_counts_online_numbers_57bca2ded95555a03fbb.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "statistical_model",
+      "central_method_other": [],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": ["distributional", "simulation", "judgemental"],
+      "computation": "code",
+      "flags": ["reporting_adjustment", "context_adjustment", "previous_forecast_scoring", "external_model_reference"],
+      "misc": {
+        "spatial_information": ["spatial_adjustment"],
+        "literature": [
+          {
+            "citation": "How Predictable Was the 2026 Bundibugyo Virus Disease Outbreak? A Rolling-Origin Evaluation of Short-Term Forecast Models",
+            "location": "explanation L99",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Modeled Scenario Projections for the Ebola Disease Outbreak Caused by Bundibugyo Virus, 2026",
+            "location": "explanation L100",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"each trailing-window mean rate re-centred from its own midpoint to the anchor at r0\" (code block 32 L3641). \"random walk on log intensity\" (code block 32 L3704). \"c = rng.negative_binomial(kk, p)\" (code block 32 L3747). \"the small differences are the median-vs-mean gap of a right-skewed predictive distribution plus the upward pull of the reclassification hazard\" (explanation L590).",
+        "parameter_selection": "\"**Growth.** `r_fit` is the weighted mean of the six quasi-Poisson fits of §4.2\" (explanation L366). \"The case bias crosses zero **almost exactly at 0.65** in the regime we are forecasting from\" (explanation L432). \"They are therefore shrunk to a quarter of the measured deviation\" (explanation L282). \"the median size and log-sd are priors, not estimates\" (explanation L736). ABSENT: the origin of the two-day share of missed reports is missing from explanation L497–499 and the corresponding parameter block at code block 32 L3509–3522.",
+        "uncertainty_methods": "\"**Level** multiplier `lognormal(0, LEVEL_LOGSD = 0.070)\" (explanation L478). \"Every figure is a marginal quantile of the simulated…\" (explanation L124). \"written by the generator\" (explanation L125). \"the median size and log-sd are priors, not estimates\" (explanation L736). \"partly average out across the four weeks — reporting wobble mostly re-allocates counts between weeks\" (explanation L658).",
+        "computation": "\"c = rng.negative_binomial(kk, p)\" (code block 32 L3747). \"Q[(metric, typ)] = np.round(np.quantile(sim[key], M.QLEVELS, axis=0)).astype(np.int64)\" (code block 31 L3306). \"Every figure is a marginal quantile of the simulated…\" (explanation L124). \"written by the generator\" (explanation L125).",
+        "spatial_information": "\"It is the structural counterpart of the staggered provincial epidemics\" (explanation L489). \"This is the main reason the upper tail is kept fat\" (explanation L730)."
+      },
+      "confidence": "low",
+      "notes": "All four submitted medians are from a stochastic count model with a random walk, count noise and reporting shocks. The deterministic count extrapolation in the trace table describes its baseline. The fitted growth, weekday factors and counting-noise diagnostics are data-derived, while the shrinkage and reporting-shock assumptions involve judgement. The source of the two-day miss share is unresolved. The model adjusts for missed reporting and reclassification (explanation L495–510). Intervention effects motivate spread in the forecast distribution, as \"these effects enter as **uncertainty**\" (explanation L564). Scoring the latest issued forecast supported keeping the architecture, \"**Nothing in it needs correcting**, which is why this round keeps its architecture\" (explanation L166). The width confirmation replayed the current procedure at historical dates (explanation L666–667, L689–692). The external scenario projections were \"consulted for context on what other forecasts assumed\" (explanation L100), and the preprint comparison supported leaving out saturation (explanation L485–487). Observed provincial divergence motivates the national stochastic spread. The conditional tail check varies incidence within the already affected provinces (explanation L726–731)."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "ratio_extrapolation",
+      "central_method_other": ["statistical_model"],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": ["distributional", "simulation", "judgemental"],
+      "computation": "code",
+      "flags": ["reporting_adjustment", "cfr_based_deaths", "context_adjustment", "previous_forecast_scoring", "external_model_reference"],
+      "misc": {
+        "spatial_information": ["spatial_adjustment"],
+        "literature": [
+          {
+            "citation": "How Predictable Was the 2026 Bundibugyo Virus Disease Outbreak? A Rolling-Origin Evaluation of Short-Term Forecast Models",
+            "location": "explanation L99",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Modeled Scenario Projections for the Ebola Disease Outbreak Caused by Bundibugyo Virus, 2026",
+            "location": "explanation L100",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"each trailing-window mean rate re-centred from its own midpoint to the anchor at r0\" (code block 32 L3641). \"random walk on log intensity\" (code block 32 L3704). \"deaths: rho x lagged case intensity x the SAME window shock, tracking realised case noise\" (code block 32 L3751). \"out_d[:, k] = rng.negative_binomial(kk, p)\" (code block 32 L3767).",
+        "parameter_selection": "\"**Growth.** `r_fit` is the weighted mean of the six quasi-Poisson fits of §4.2\" (explanation L366). \"deaths/cases ratio: weighted mean of same-window ratios\" (code block 32 L3653). \"The tiebreaker is the structural diagnostic of §4.4\" (explanation L468). \"1 day is a convention, not an estimate\" (explanation L733). ABSENT: explanation L501–506 and code block 32 L3479–3482 give no source for the ratio caps or shared case-noise exponent. The source of the upstream two-day miss share is also missing (explanation L497–499 and code block 32 L3509–3522).",
+        "uncertainty_methods": "\"Every figure is a marginal quantile of the simulated…\" (explanation L124). \"written by the generator\" (explanation L125). \"drawn NegBin given cases\" (explanation L502). \"Widened to bracket both reversion to 0.499 and persistence of 0.536\" (explanation L348). \"they carry the case uncertainty through `DEATH_CASE_NOISE_SHARE` **and** their own ratio slope and ratio noise on top\" (explanation L655).",
+        "computation": "\"out_d[:, k] = rng.negative_binomial(kk, p)\" (code block 32 L3767). \"Q[(metric, typ)] = np.round(np.quantile(sim[key], M.QLEVELS, axis=0)).astype(np.int64)\" (code block 31 L3306). \"Every figure is a marginal quantile of the simulated…\" (explanation L124). \"written by the generator\" (explanation L125).",
+        "spatial_information": "\"the provincial decomposition from the three UKHSA editions explains *where* the October death…\" (explanation L321). \"step came from\" (explanation L322). \"**Conclusion carried into the model:** centre the ratio between the recent and the long-run readings rather than chasing the short windows\" (explanation L337). The upstream case random walk is \"the structural counterpart of the staggered provincial epidemics\" (explanation L489)."
+      },
+      "confidence": "low",
+      "notes": "The fixed-lag death-to-case ratio is applied within each simulated path to the statistical case-intensity projection. Death-count noise, shared case noise and death-specific reporting shifts complete the predictive distribution. The published death medians are its marginal quantiles. The observed ratio and much of the dispersion are data-derived. The choice of ratio weights, fixed lag and ratio-slope dispersion includes judgement. The rationale for the ratio bounds and exact shared case-noise exponent is missing. Reporting gaps directly affect deaths (explanation L497–499 and code block 32 L3769–3774), and the ratio diagnostic attributes part of the observed death change to reporting (explanation L329–339). Intervention effects enter as \"uncertainty\" (explanation L564–565). The earlier issued death forecast was scored and supported keeping the architecture (explanation L155–167), while the interval-width checks used historical replays of the current model (explanation L666–667, L689–692). The external scenario projections were \"consulted for context on what other forecasts assumed\" (explanation L100), and avoiding saturation in the upstream case model draws on the preprint comparison (explanation L485–487)."
+    }
+  ]
+}

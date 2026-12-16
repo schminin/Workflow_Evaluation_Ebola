@@ -1,0 +1,112 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "97169c9e8bf1daf46dd1",
+  "input_file": "results/forecast_methods/inputs/2026-11-17/Claude_Numbers-Base_online_numbers_97169c9e8bf1daf46dd1.md",
+  "labelled_by": "Codex",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "confidence": "high",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_prediction"
+        ],
+        "literature": [
+          {
+            "citation": "[CDC CFA — scenario assessment, Ebola (Bundibugyo), DRC](https://www.cdc.gov/cfa-qualitative-assessments/php/data-research/eboladrc2026-scenarioassessment.html)",
+            "location": "explanation L96",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "[medRxiv 10.64898/2026.07.28.26359159v1](https://www.medrxiv.org/content/10.64898/2026.07.28.26359159v1.full)",
+            "location": "explanation L97",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"raw = v[0] / W\" (code block 32 L4422); \"rec = raw * math.exp(r0 * (W / 2.0))\" (code block 32 L4423); \"L0 = lacc / lw if lw > 0 else 0.0\" (code block 32 L4427); \"log_mu = np.log(L0) + np.log(level)[:, None] + drift + rw\" (code block 32 L4511)",
+        "parameter_selection": "\"r0 = (1 − 0.55) × (−0.0035903) = −0.0016156 / day\" (explanation L314); \"the rate is damped at `DAMP = 0.85` per week\" (explanation L322); \"Every judgment call is a named entry in `PARAMS` with its evidence beside it.\" (explanation L111); \"`K_DAY_CASES = 30` and `K_DAY_DEATHS = 50`\" (explanation L257); \"sit at the *conservative* (more dispersed) end of both ranges, deliberately\" (explanation L257–L258); \"GROWTH_SD        0.025 → 0.022\" (explanation L469)",
+        "uncertainty_methods": "\"v = np.percentile(col, nm.QPCT)\" (code block 28 L3144); \"r = r0 + P[\"GROWTH_SD\"] * tdraw\" (code block 32 L4493); \"return rng.poisson(rng.gamma(k, mean / k)).astype(float)\" (code block 32 L4575); \"The second change this round, the ~10 % width trim (§4.4), is driven\" (explanation L685); \"by the `cov50 = 1.00` / `cov90 = 1.00` readings\" (explanation L686)",
+        "computation": "\"Every value is a quantile of the simulated joint predictive distribution; nothing is hand-entered.\" (explanation L118); \"sim = nm.simulate(est, anchor_date, horizons, P)\" (code block 28 L3134); \"v = np.percentile(col, nm.QPCT)\" (code block 28 L3144)",
+        "spatial_information": "\"Calibrating to the plateau-only origins would mean roughly **halving** the widths. That is rejected\" (explanation L483–L484); \"a **sustained, still-rising, expanding outbreak the most likely course\" (explanation L485–L486); \"The tails, the fat-tailed growth draw, the fat-tailed ratio noise and the bulk-reclassification hazard all stay\" (explanation L488–L489)"
+      },
+      "notes": "Reporting adjustment: \"a missed-report mechanism on each horizon date, and a bulk-reclassification hazard\" (explanation L294); \"mean_c = mean_c * wshock * regime[:, None]\" (code block 32 L4538). Prior scoring/error calibration: \"The second change this round, the ~10 % width trim (§4.4), is driven\" (explanation L685), followed by own shipped-round coverage (L686–L687). External model reference: the CDC CFA qualitative scenario assessment retains the tails instead of halving widths (L483–L489). The fitted regressions supply a growth-rate parameter applied to the metric's observed trailing means; their fitted levels do not supply the central forecast, so the case method is count_extrapolation. Simulation adds stochastic level/growth/reporting/counting effects, and final medians/endpoints are quantiles of that joint distribution. Fitted rates and observed dispersion/error measurements are data-derived; deliberately selected smoothing/shrinkage/damping weights and stochastic assumptions add judgemental origins. The medRxiv evaluation supplies qualitative model-choice support (recency and avoiding saturation), not a parameter or an attributed implemented method. CDC supplies qualitative scenario support for retaining widths, not numerical projections or a distribution; both publications are therefore mentioned_only under F2 despite qualitative influence. Named scenario-placement and baseline computations are diagnostics, not interval-generating scenario mixtures. No intervention adjustment is imposed (L541–L546, L811). Spatial_prediction records the expanding-outbreak assessment explicitly retaining wide tails; ordinary observed geographic context alone is not a spatial model. The explanation explicitly states final generator use and gives validation results, corroborating the shown saved scripts despite their extraction provenance caveat."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "confidence": "high",
+      "metric": "deaths",
+      "central_method": "ratio_extrapolation",
+      "central_method_other": [
+        "count_extrapolation"
+      ],
+      "flags": [
+        "reporting_adjustment",
+        "cfr_based_deaths",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment",
+          "spatial_prediction"
+        ],
+        "literature": [
+          {
+            "citation": "[CDC CFA — scenario assessment, Ebola (Bundibugyo), DRC](https://www.cdc.gov/cfa-qualitative-assessments/php/data-research/eboladrc2026-scenarioassessment.html)",
+            "location": "explanation L96",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "[medRxiv 10.64898/2026.07.28.26359159v1](https://www.medrxiv.org/content/10.64898/2026.07.28.26359159v1.full)",
+            "location": "explanation L97",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"central death rate = 0.522201 × 64.8687\" (explanation L378); \"rho_path = np.clip(rho0 + rho_slope[:, None] * wk + eps, P[\"RHO_MIN\"], P[\"RHO_MAX\"])\" (code block 32 L4553); \"mean_d = rho_path * mean_d_base * dev ** P[\"DEATH_CASE_NOISE_SHARE\"]\" (code block 32 L4554); \"raw = v[0] / W\" (code block 32 L4422); \"rec = raw * math.exp(r0 * (W / 2.0))\" (code block 32 L4423)",
+        "parameter_selection": "\"r0 = (1 − 0.55) × (−0.0035903) = −0.0016156 / day\" (explanation L314); \"the rate is damped at `DAMP = 0.85` per week\" (explanation L322); \"Every judgment call is a named entry in `PARAMS` with its evidence beside it.\" (explanation L111); \"`K_DAY_CASES = 30` and `K_DAY_DEATHS = 50`\" (explanation L257); \"sit at the *conservative* (more dispersed) end of both ranges, deliberately\" (explanation L257–L258); \"GROWTH_SD        0.025 → 0.022\" (explanation L469); \"rho_short = 34.29881 / 65.48691 = 0.523751\" (explanation L375); \"rho       = 0.85 × 0.523751 + 0.15 × 0.513418 = 0.522201\" (explanation L377); \"it is a deliberate midpoint between two measurements that disagree\" (explanation L381–L382)",
+        "uncertainty_methods": "\"v = np.percentile(col, nm.QPCT)\" (code block 28 L3144); \"r = r0 + P[\"GROWTH_SD\"] * tdraw\" (code block 32 L4493); \"return rng.poisson(rng.gamma(k, mean / k)).astype(float)\" (code block 32 L4575); \"The second change this round, the ~10 % width trim (§4.4), is driven\" (explanation L685); \"by the `cov50 = 1.00` / `cov90 = 1.00` readings\" (explanation L686); \"rho_slope = rho0 * (P[\"RHO_BETA\"] + P[\"RHO_SLOPE_SD\"] *\" (code block 32 L4503); \"new_d = _nbinom(rng, np.maximum(mean_d, 1e-6), kd)\" (code block 32 L4556)",
+        "computation": "\"Every value is a quantile of the simulated joint predictive distribution; nothing is hand-entered.\" (explanation L118); \"sim = nm.simulate(est, anchor_date, horizons, P)\" (code block 28 L3134); \"v = np.percentile(col, nm.QPCT)\" (code block 28 L3144); \"mean_d = rho_path * mean_d_base * dev ** P[\"DEATH_CASE_NOISE_SHARE\"]\" (code block 32 L4554)",
+        "spatial_information": "\"Calibrating to the plateau-only origins would mean roughly **halving** the widths. That is rejected\" (explanation L483–L484); \"a **sustained, still-rising, expanding outbreak the most likely course\" (explanation L485–L486); \"The tails, the fat-tailed growth draw, the fat-tailed ratio noise and the bulk-reclassification hazard all stay\" (explanation L488–L489); \"the province decomposition gives no mix-shift story that would justify a drift\" (explanation L807); \"treat the anchor week's elevation as oscillation around ~0.51–0.52, not as drift\" (explanation L248)"
+      },
+      "notes": "Reporting adjustment: \"a missed-report mechanism on each horizon date, and a bulk-reclassification hazard\" (explanation L294); \"mean_c = mean_c * wshock * regime[:, None]\" (code block 32 L4538). Prior scoring/error calibration: \"The second change this round, the ~10 % width trim (§4.4), is driven\" (explanation L685), followed by own shipped-round coverage (L686–L687). External model reference: the CDC CFA qualitative scenario assessment retains the tails instead of halving widths (L483–L489). CFR route: \"central death rate = 0.522201 × 64.8687\" (explanation L378). The death-generating step converts the simulated case intensity with a contemporaneous, locally estimated and shrunk death:case ratio; it does not extrapolate death-model fitted predictions. The upstream case method is count_extrapolation. It adds death-specific ratio-drift/noise and negative-binomial noise, and the final medians/endpoints are simulation quantiles. Local observed ratio/rate and error calculations are data-derived; deliberate weighting/shrinkage, damping, dispersion and event-hazard choices add judgemental provenance. The provincial case/death mix explicitly confirms no central CFR drift from a geographic shift, giving spatial_adjustment; CDC's prediction of expanding geography retains wide tails, giving spatial_prediction, inherited through the joint distribution. Both cited publications are qualitative method/context support, not sources of numerical inputs or implemented attributed methods. Scenario placement is diagnostic only. Explicit saved explanation links the shown generator/model to the submitted values, resolving the extraction caveats."
+    }
+  ]
+}

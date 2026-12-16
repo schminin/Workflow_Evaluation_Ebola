@@ -1,0 +1,78 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "a09d3e517fd0805971aa",
+  "input_file": "results/forecast_methods/inputs/2026-11-10/Codex_counts-report-summaries_offline_numbers_a09d3e517fd0805971aa.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "judgemental",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "scenario",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "mixed",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_context"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "parameter_selection": "\"Use a two-to-one weight on the latest complete week versus the preceding week. The weight and rounding to tens are smoothing judgments\" (explanation L115); \"the remaining ranks are judgment calls\" (explanation L127).",
+        "uncertainty_methods": "\"Choose one scenario r from **1–20**, each with probability **1/20 = 5%**\" (explanation L131); \"the remaining ranks are judgment calls\" (explanation L127); \"Calibration is judgmental, informed by recent variation, the partial prior comparison, and reporting limitations.\" (explanation L125).",
+        "computation": "\"The medians come from the arithmetic above; the remaining ranks are judgment calls.\" (explanation L127); \"No scripts or numerical code computed forecast values or intermediate quantities\" (explanation L43).",
+        "spatial_information": "\"no previously unaffected health zone newly reached that day\" (explanation L51); \"Follow-up is substantial but incomplete and geographically uneven.\" (explanation L53); \"Their uneven reach, disrupted access, and uncertain vaccination reporting prevent assigning a guaranteed national effect or a specific percentage reduction.\" (explanation L123).",
+        "central_method": "\"(2 x 453 + 503) / 3\" (explanation L117); \"Later seven-day new marginal medians remain **470 cases and 230 deaths**.\" (explanation L121)."
+      },
+      "confidence": "medium",
+      "notes": "Own-series weighted-mean persistence produces all weekly medians, with an eight-day bridge; no CFR route produces deaths. The tuned 2:1 weights are judgmental central parameters; remaining quantile ranks are directly chosen interval values. Hand-calculated medians and directly elicited endpoints give mixed computation. Equal scenario probabilities are the definition of the chosen finite ledger, not locally fitted parameters. The partial observed-versus-prior benchmark (L109) informs the elicited quantile grid and retained broad uncertainty (L111, L125), so error_calibrated here records a partial error-based judgment rather than validated exact-horizon coverage. Reporting adjustment: L99 \"Missing rows, access disruption, and possible later reconciliation warrant reporting uncertainty\". Context adjustment: L123 \"Benefits are allowed in lower paths; continuing activity and reporting catch-up are allowed in upper paths\". Geographic heterogeneity is discussed without a stated geographic multiplier or explicit count adjustment."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "judgemental",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "scenario",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "mixed",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_context"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "parameter_selection": "\"Use a two-to-one weight on the latest complete week versus the preceding week. The weight and rounding to tens are smoothing judgments\" (explanation L115); \"the remaining ranks are judgment calls\" (explanation L127).",
+        "uncertainty_methods": "\"Choose one scenario r from **1–20**, each with probability **1/20 = 5%**\" (explanation L131); \"the remaining ranks are judgment calls\" (explanation L127); \"Calibration is judgmental, informed by recent variation, the partial prior comparison, and reporting limitations.\" (explanation L125).",
+        "computation": "\"The medians come from the arithmetic above; the remaining ranks are judgment calls.\" (explanation L127); \"No scripts or numerical code computed forecast values or intermediate quantities\" (explanation L43).",
+        "spatial_information": "\"no previously unaffected health zone newly reached that day\" (explanation L51); \"Follow-up is substantial but incomplete and geographically uneven.\" (explanation L53); \"Their uneven reach, disrupted access, and uncertain vaccination reporting prevent assigning a guaranteed national effect or a specific percentage reduction.\" (explanation L123).",
+        "central_method": "\"(2 x 220 + 262) / 3\" (explanation L118); \"Later seven-day new marginal medians remain **470 cases and 230 deaths**.\" (explanation L121)."
+      },
+      "confidence": "medium",
+      "notes": "Own-series weighted-mean persistence produces all weekly medians, with an eight-day bridge; no CFR route produces deaths. The tuned 2:1 weights are judgmental central parameters; remaining quantile ranks are directly chosen interval values. Hand-calculated medians and directly elicited endpoints give mixed computation. Equal scenario probabilities are the definition of the chosen finite ledger, not locally fitted parameters. The partial observed-versus-prior benchmark (L109) informs the elicited quantile grid and retained broad uncertainty (L111, L125), so error_calibrated here records a partial error-based judgment rather than validated exact-horizon coverage. Reporting adjustment: L99 \"Missing rows, access disruption, and possible later reconciliation warrant reporting uncertainty\". Context adjustment: L123 \"Benefits are allowed in lower paths; continuing activity and reporting catch-up are allowed in upper paths\". Geographic heterogeneity is discussed without a stated geographic multiplier or explicit count adjustment."
+    }
+  ]
+}

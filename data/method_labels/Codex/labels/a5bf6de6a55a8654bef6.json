@@ -1,0 +1,159 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "a5bf6de6a55a8654bef6",
+  "input_file": "results/forecast_methods/inputs/2026-11-17/Claude_all-data_online_all_a5bf6de6a55a8654bef6.md",
+  "labelled_by": "Codex",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental",
+        "literature_value"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "code",
+      "confidence": "medium",
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "epiforecasts **BVDOutbreakSize** stable report, data as of 2026-11-01, last updated 2026-11-06",
+            "location": "explanation L118",
+            "use": "numbers_forecast"
+          },
+          {
+            "citation": "https://virological.org/t/reproduction-number-of-the-2026-bundibugyo-virus-disease-outbreak-over-time-phylodynamic-estimates-from-genomes-collected-up-to-6-september-2026/1047/4",
+            "location": "explanation L119",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13380055/",
+            "location": "explanation L120",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "'Bundibugyo virus disease evidence map', EClinicalMedicine",
+            "location": "explanation L121",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "https://www.medrxiv.org/content/10.64898/2026.09.29.26364338v1.full",
+            "location": "explanation L122",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Emerging Infectious Diseases early release … (EID Oct 2026 issue, early release 2026-09-16)",
+            "location": "explanation L123",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "metric": "cases",
+      "central_method": "mixed",
+      "central_method_other": [
+        "statistical_model",
+        "count_extrapolation"
+      ],
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "evidence": {
+        "central_method": "\"`_frame.py` fits, for each look-back window W ∈ {14, 21, 28, 35, 42, 56, 70} days, a\" (explanation L409); \"negative-binomial log-linear model on the **interval** increments,\" (explanation L410); \"L0 = 0.40 × BMA intercept (63.03/day) + 0.35 × 7-day rate (65.14) + 0.25 × 14-day rate (64.93)\" (explanation L464); \"L0_point = (LEVEL_W_BMA * FRAME[\"bma_intercept_cases_per_day\"]\" (code block 61 L4442); \"+ LEVEL_W_7D * FRAME[\"rates\"][\"7d\"][\"cases\"]\" (code block 61 L4443); \"+ g0[:, None] * t_wk[None, :]\" (code block 61 L4461)",
+        "parameter_selection": "\"IRLS Poisson/NB fit of log E[y] = a + b*t + log(exposure), t in weeks from anchor.\" (code block 60 L4165); \"return mu * mu / extra\" (code block 60 L4158); \"# JUDGMENT CALLS — every one is a named parameter, documented in the reasoning file\" (code block 61 L4329); \"EPIFORECASTS_GROWTH_WK = 0.0141   # +0.002/day central of its 30% CrI (-0.002 .. +0.006/day)\" (code block 61 L4339); \"epiforecasts **BVDOutbreakSize** stable report, data as of 2026-11-01, last updated 2026-11-06\" (explanation L118); \"EPIFORECASTS_SD_WK     = 0.070    # trimmed from its 90% CrI (-0.019..+0.025/day): it is fitted to the same series\" (code block 61 L4340); \"LEVEL_LOG_SD = 0.055\" (code block 61 L4362); \"`GROWTH_PRIOR_SD_WK = 0.055`, and the windows are weighted half equally, half by a softmax\" (explanation L418)",
+        "uncertainty_methods": "\"g_bma = rng.normal(mus[comp], sds[comp])\" (code block 61 L4425); \"src = rng.choice(3, size=N_PATHS, p=[W_BMA, W_EPIFORECASTS, W_PLATEAU])\" (code block 61 L4431); \"g0 = np.where(src == 0, g_bma, np.where(src == 1, g_epi, g_flat)) + CALIB_GROWTH_SHIFT_WK\" (code block 61 L4432); \"g = rng.gamma(shape=k, scale=lam / k)\" (code block 61 L4491); \"return rng.poisson(g)\" (code block 61 L4492); \"q = np.percentile(x, QP, method=\"linear\")\" (code block 61 L4557); \"GROWTH_SE_INFLATE = 1.30\" (code block 61 L4344); \"LEVEL_LOG_SD = 0.055\" (code block 61 L4362)",
+        "computation": "\"`forecasts/all/numbers/2026-11-17_full.csv` — 16 rows. Produced by `_model.py`, 400 000\" (explanation L404); \"L0 = L0_point * np.exp(rng.normal(0.0, LEVEL_LOG_SD, N_PATHS))\" (code block 61 L4445); \"lam_c = np.exp(log_lam_c)\" (code block 61 L4486); \"wc_adj = wc * mult + wc * add\" (code block 61 L4532); \"q = np.percentile(x, QP, method=\"linear\")\" (code block 61 L4557)",
+        "spatial_information": "\"WHO 16 Nov: Mongbwalu, Nyankunde, Nizi, Rwampara, Butembo controlled\" (explanation L450); \"Mandima 75 cases in the anchor week; Mambasa ~20/wk rising for three weeks against 28 beds; Watsa and Nord-Ubangi new foci\" (explanation L451); \"g0 = g0 + (rng.random(N_PATHS) < P_CONTROL_EFFECT) * math.log(1 + CONTROL_EFFECT_WK)\" (code block 61 L4435); \"g0 = g0 + (rng.random(N_PATHS) < P_RESURGENCE) * math.log(1 + RESURGENCE_WK)\" (code block 61 L4436)"
+      },
+      "notes": "Across all horizons, the fitted NB/BMA intercept supplies 40% of the starting level and observed 7/14-day count levels supply 60%; the common sampled growth propagates both contributions. This supports a statistical/count blend rather than pure extrapolation of an observed anchor or an unchanged fitted-regression path. The process also contains a log-intensity random walk and regime shifts. Parameter provenance combines locally fitted slopes/intercepts/NB dispersion/day-of-week statistics, an adopted epiforecasts growth centre, and selected shrinkage, mixture weights, reporting-event and uncertainty parameters. The external estimate's dispersion is explicitly trimmed by judgement. Uncertainty combines parametric Monte Carlo quantiles and weighted trend/reporting branches with chosen widths/probabilities; prior scoring changes the central structure but does not establish direct error-based width calibration. Geography affects the named control/resurgence growth adjustments; no per-area projection is summed. Cumulative values add simulated weekly increments to the anchor. Final saved scripts corroborate the explanation and documented edits; medium confidence reflects the interpretation of the blended level and parameter assumptions. Reporting suppression/backfill is explicit: \"**strike-related notification suppression**\" (explanation L508); \"backlog / reconciliation release (both metrics)\" (explanation L511). Transmission intervention effects enter \"**Non-pharmaceutical — included, inside `CONTROL_EFFECT`.**\" (explanation L538). Earlier same-run-family forecasts are scored and change/confirm the central structure: \"sign-stable bias to correct. **`CALIB_GROWTH_SHIFT_WK = 0.0`** (last round applied\" (explanation L246); \"it. That lesson is implemented as structure, not as a shift — see §4.1.\" (explanation L249). The epiforecasts trend estimate supplies an external model reference and a literature-value parameter; its complete projection is not adopted."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental",
+        "literature_value"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "code",
+      "confidence": "medium",
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "epiforecasts **BVDOutbreakSize** stable report, data as of 2026-11-01, last updated 2026-11-06",
+            "location": "explanation L118",
+            "use": "numbers_forecast"
+          },
+          {
+            "citation": "https://virological.org/t/reproduction-number-of-the-2026-bundibugyo-virus-disease-outbreak-over-time-phylodynamic-estimates-from-genomes-collected-up-to-6-september-2026/1047/4",
+            "location": "explanation L119",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13380055/",
+            "location": "explanation L120",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "'Bundibugyo virus disease evidence map', EClinicalMedicine",
+            "location": "explanation L121",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "https://www.medrxiv.org/content/10.64898/2026.09.29.26364338v1.full",
+            "location": "explanation L122",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Emerging Infectious Diseases early release … (EID Oct 2026 issue, early release 2026-09-16)",
+            "location": "explanation L123",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "metric": "deaths",
+      "central_method": "ratio_extrapolation",
+      "central_method_other": [
+        "statistical_model",
+        "count_extrapolation"
+      ],
+      "flags": [
+        "reporting_adjustment",
+        "cfr_based_deaths",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "evidence": {
+        "central_method": "\"### 4.4 Deaths = cases × a mean-reverting death:case ratio\" (explanation L485); \"a week already produces. So λ_D(d) = λ_C(d)·ρ(d) with log ρ an Ornstein–Uhlenbeck path:\" (explanation L489); \"log_lam_d = log_lam_c - np.log(dowc)[None, :] + np.log(dowd)[None, :] + log_rho\" (code block 61 L4484); \"L0 = 0.40 × BMA intercept (63.03/day) + 0.35 × 7-day rate (65.14) + 0.25 × 14-day rate (64.93)\" (explanation L464)",
+        "parameter_selection": "\"IRLS Poisson/NB fit of log E[y] = a + b*t + log(exposure), t in weeks from anchor.\" (code block 60 L4165); \"return mu * mu / extra\" (code block 60 L4158); \"# JUDGMENT CALLS — every one is a named parameter, documented in the reasoning file\" (code block 61 L4329); \"EPIFORECASTS_GROWTH_WK = 0.0141   # +0.002/day central of its 30% CrI (-0.002 .. +0.006/day)\" (code block 61 L4339); \"epiforecasts **BVDOutbreakSize** stable report, data as of 2026-11-01, last updated 2026-11-06\" (explanation L118); \"EPIFORECASTS_SD_WK     = 0.070    # trimmed from its 90% CrI (-0.019..+0.025/day): it is fitted to the same series\" (code block 61 L4340); \"LEVEL_LOG_SD = 0.055\" (code block 61 L4362); \"`GROWTH_PRIOR_SD_WK = 0.055`, and the windows are weighted half equally, half by a softmax\" (explanation L418); \"rho_bar = math.exp(sum(rho_logs) / len(rho_logs))\" (code block 60 L4113); \"RHO_PHI_RANGE  = (0.35, 1.60)\" (code block 61 L4386); \"RHO_DRIFT_SD   = 0.015\" (code block 61 L4389)",
+        "uncertainty_methods": "\"g_bma = rng.normal(mus[comp], sds[comp])\" (code block 61 L4425); \"src = rng.choice(3, size=N_PATHS, p=[W_BMA, W_EPIFORECASTS, W_PLATEAU])\" (code block 61 L4431); \"g0 = np.where(src == 0, g_bma, np.where(src == 1, g_epi, g_flat)) + CALIB_GROWTH_SHIFT_WK\" (code block 61 L4432); \"g = rng.gamma(shape=k, scale=lam / k)\" (code block 61 L4491); \"return rng.poisson(g)\" (code block 61 L4492); \"q = np.percentile(x, QP, method=\"linear\")\" (code block 61 L4557); \"GROWTH_SE_INFLATE = 1.30\" (code block 61 L4344); \"LEVEL_LOG_SD = 0.055\" (code block 61 L4362); \"phi = rng.uniform(*RHO_PHI_RANGE, N_PATHS)\" (code block 61 L4477); \"delta = rng.normal(RHO_DRIFT_MEAN, RHO_DRIFT_SD, N_PATHS)\" (code block 61 L4478); \"wd_adj[:, i] += harm_sz * (harm_wk == i)\" (code block 61 L4541)",
+        "computation": "\"`forecasts/all/numbers/2026-11-17_full.csv` — 16 rows. Produced by `_model.py`, 400 000\" (explanation L404); \"L0 = L0_point * np.exp(rng.normal(0.0, LEVEL_LOG_SD, N_PATHS))\" (code block 61 L4445); \"lam_c = np.exp(log_lam_c)\" (code block 61 L4486); \"wc_adj = wc * mult + wc * add\" (code block 61 L4532); \"q = np.percentile(x, QP, method=\"linear\")\" (code block 61 L4557); \"log_lam_d = log_lam_c - np.log(dowc)[None, :] + np.log(dowd)[None, :] + log_rho\" (code block 61 L4484); \"wd_adj = wd * mult + wd * add\" (code block 61 L4533)",
+        "spatial_information": "\"WHO 16 Nov: Mongbwalu, Nyankunde, Nizi, Rwampara, Butembo controlled\" (explanation L450); \"Mandima 75 cases in the anchor week; Mambasa ~20/wk rising for three weeks against 28 beds; Watsa and Nord-Ubangi new foci\" (explanation L451); \"g0 = g0 + (rng.random(N_PATHS) < P_CONTROL_EFFECT) * math.log(1 + CONTROL_EFFECT_WK)\" (code block 61 L4435); \"g0 = g0 + (rng.random(N_PATHS) < P_RESURGENCE) * math.log(1 + RESURGENCE_WK)\" (code block 61 L4436); \"log_lam_d = log_lam_c - np.log(dowc)[None, :] + np.log(dowd)[None, :] + log_rho\" (code block 61 L4484)"
+      },
+      "notes": "All horizons convert case intensities using the contemporaneous, mean-reverting reported death:case/CFR ratio; the upstream case path combines fitted statistical and count-level contributions. The ratio is not a distributed-lag convolution. Its long-run level and starting ratios are locally estimated, while reversion, drift and uncertainty distributions are chosen, together with the upstream case choices and borrowed epiforecasts growth centre. Deaths additionally carry the documented Ituri mortality harmonisation branch: \"**Ituri mortality harmonisation step (deaths only)**\" (explanation L512). Geographic control/resurgence adjustments propagate through cases, and the geographically identified mortality reconciliation changes the death distribution. The other scientific papers serve benchmarks, proxies or out-of-scope underreporting rather than the reported-count generation; only the epiforecasts analysis supplies a numerical forecast input. Cumulative totals sum the same weekly paths. Final saved scripts and explanatory generation statements establish code computation; medium confidence retains the blended-method and assumption interpretation. Reporting suppression/backfill is explicit: \"**strike-related notification suppression**\" (explanation L508); \"backlog / reconciliation release (both metrics)\" (explanation L511). Transmission intervention effects enter \"**Non-pharmaceutical — included, inside `CONTROL_EFFECT`.**\" (explanation L538). Earlier same-run-family forecasts are scored and change/confirm the central structure: \"sign-stable bias to correct. **`CALIB_GROWTH_SHIFT_WK = 0.0`** (last round applied\" (explanation L246); \"it. That lesson is implemented as structure, not as a shift — see §4.1.\" (explanation L249). The epiforecasts trend estimate supplies an external model reference and a literature-value parameter; its complete projection is not adopted."
+    }
+  ]
+}

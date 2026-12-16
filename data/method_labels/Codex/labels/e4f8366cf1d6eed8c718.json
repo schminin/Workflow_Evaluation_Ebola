@@ -1,0 +1,92 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "e4f8366cf1d6eed8c718",
+  "input_file": "results/forecast_methods/inputs/2026-11-03/Codex_counts-report-summaries_online_numbers_e4f8366cf1d6eed8c718.md",
+  "labelled_by": "GPT-6.2-sol",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "central_method": "statistical_model",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "judgemental"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_context"
+        ],
+        "literature": [
+          {
+            "citation": "Hyndman and Athanasopoulos, *Forecasting: Principles and Practice*, third edition (2021)",
+            "location": "explanation L57",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "“For each metric, weighted least squares fits `log(W_j) = a + b*x_j` to the four weekly increments” (explanation L87). “level = (1-w)*coef[0] + w*np.log(weekly[-1])” (code block 11 L867), “growth = P['slope_retention']*coef[1]” (code block 11 L868), and “lograte = (level - np.log(7) + growth*H” (code block 11 L897). The published median is an empirical quantile of the simulated weekly total (code block 11 L909, L919, L1008–L1016).",
+        "parameter_selection": "“coef = np.linalg.lstsq(x * sw[:, None], np.log(weekly) * sw[:, None], rcond=None)[0]” (code block 11 L865) and “selected = min(P['scale_candidates'], key=lambda s:tuning[str(s)]['mean_normalized_wis'])” (code block 11 L1006) document the local fit and the retrospective selection of the uncertainty multiplier. “Four-week recency, weights 1–4, latest-week blend 0.75, trend retention 0.30 and damping 0.80 stabilize a thin series.” (explanation L113). “All base uncertainty settings are explicit judgments” (explanation L113) and “The minimum 0.75 is a judgmental uncertainty floor” (explanation L115).",
+        "uncertainty_methods": "“counts = rng.poisson(rng.gamma(shape, rate/shape))” (code block 11 L903), “return np.quantile(paths, PROBS, axis=0, method=P['quantile_method']).astype(np.int64)” (code block 11 L919), and “All base uncertainty settings are explicit judgments” (explanation L113). “The minimum 0.75 is a judgmental uncertainty floor” (explanation L115).",
+        "computation": "“counts = rng.poisson(rng.gamma(shape, rate/shape))” (code block 11 L903), “new[:, h] += counts” (code block 11 L909), “return np.quantile(paths, PROBS, axis=0, method=P['quantile_method']).astype(np.int64)” (code block 11 L919), and “Every number is computed from the generator” (explanation L172).",
+        "spatial_information": "“Spread entry 59 records continuing reported activity in Kalunguta in the 31 October daily table” (explanation L54), “this supports ongoing national reporting, without importing local case counts into the fit.” (explanation L54). The stated fit inputs are national totals (explanation L46)."
+      },
+      "confidence": "high",
+      "notes": "The observation-based regression coefficients govern the statistical path with judgmental level blending, slope retention and damping. Judgment sets the base noise parameters and scale grid/floor. A reproducible retrospective score on newly generated historical fits picks the global uncertainty scale. The earlier mounted forecast has no complete target to score (explanation L147–L149). The reporting flag covers the interval floor: “the smooth processed series should not eliminate plausible future reporting variation” (explanation L115) and “The current missing death report and heterogeneous response favor retaining the declared uncertainty floor.” (explanation L141).",
+      "metric": "cases"
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "central_method": "statistical_model",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "judgemental"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_context"
+        ],
+        "literature": [
+          {
+            "citation": "Hyndman and Athanasopoulos, *Forecasting: Principles and Practice*, third edition (2021)",
+            "location": "explanation L57",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "“For each metric, weighted least squares fits `log(W_j) = a + b*x_j` to the four weekly increments” (explanation L87). “level = (1-w)*coef[0] + w*np.log(weekly[-1])” (code block 11 L867), “growth = P['slope_retention']*coef[1]” (code block 11 L868), and “lograte = (level - np.log(7) + growth*H” (code block 11 L897). The published median is an empirical quantile of the simulated weekly total (code block 11 L909, L919, L1008–L1016). “Deaths have their own level and trend.” (explanation L85).",
+        "parameter_selection": "“coef = np.linalg.lstsq(x * sw[:, None], np.log(weekly) * sw[:, None], rcond=None)[0]” (code block 11 L865) and “selected = min(P['scale_candidates'], key=lambda s:tuning[str(s)]['mean_normalized_wis'])” (code block 11 L1006) document the local fit and the retrospective selection of the uncertainty multiplier. “Four-week recency, weights 1–4, latest-week blend 0.75, trend retention 0.30 and damping 0.80 stabilize a thin series.” (explanation L113). “All base uncertainty settings are explicit judgments” (explanation L113) and “The minimum 0.75 is a judgmental uncertainty floor” (explanation L115).",
+        "uncertainty_methods": "“counts = rng.poisson(rng.gamma(shape, rate/shape))” (code block 11 L903), “return np.quantile(paths, PROBS, axis=0, method=P['quantile_method']).astype(np.int64)” (code block 11 L919), and “All base uncertainty settings are explicit judgments” (explanation L113). “The minimum 0.75 is a judgmental uncertainty floor” (explanation L115).",
+        "computation": "“counts = rng.poisson(rng.gamma(shape, rate/shape))” (code block 11 L903), “new[:, h] += counts” (code block 11 L909), “return np.quantile(paths, PROBS, axis=0, method=P['quantile_method']).astype(np.int64)” (code block 11 L919), and “Every number is computed from the generator” (explanation L172).",
+        "spatial_information": "“Spread entry 59 records continuing reported activity in Kalunguta in the 31 October daily table” (explanation L54), “this supports ongoing national reporting, without importing local case counts into the fit.” (explanation L54). The stated fit inputs are national totals (explanation L46)."
+      },
+      "confidence": "high",
+      "notes": "The observation-based regression coefficients govern the statistical path with judgmental level blending, slope retention and damping. Judgment sets the base noise parameters and scale grid/floor. A reproducible retrospective score on newly generated historical fits picks the global uncertainty scale. The earlier mounted forecast has no complete target to score (explanation L147–L149). The reporting flag covers the interval floor: “the smooth processed series should not eliminate plausible future reporting variation” (explanation L115) and “The current missing death report and heterogeneous response favor retaining the declared uncertainty floor.” (explanation L141). The cumulative death cap applied to “**0 path-days**” (explanation L109), so the fitted death path and its own draws supply the death forecast.",
+      "metric": "deaths"
+    }
+  ]
+}

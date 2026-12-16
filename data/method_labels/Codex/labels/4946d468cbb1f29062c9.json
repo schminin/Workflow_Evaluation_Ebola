@@ -1,0 +1,139 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "4946d468cbb1f29062c9",
+  "input_file": "results/forecast_methods/inputs/2026-11-17/Claude_counts-report-summaries_online_numbers_4946d468cbb1f29062c9.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental",
+        "literature_value"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "scenario",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_model",
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "Verheyden, Mudogo & Jacquet, \"How Predictable Was the 2026 Bundibugyo Virus Disease Outbreak? A Rolling-Origin Evaluation…\", medRxiv 2026.07.28.26359159",
+            "location": "explanation L141",
+            "use": "numbers_forecast"
+          },
+          {
+            "citation": "CDC, \"Modeled Scenario Projections for the Ebola Disease Outbreak Caused by Bundibugyo Virus, 2026\", MMWR 75(22), 11 June 2026",
+            "location": "explanation L142",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Funk et al., \"Assessing the performance of real-time epidemic forecasts: Ebola in Western Area, Sierra Leone, 2014–15\", PLOS Comput Biol 2019",
+            "location": "explanation L143",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "\"Recalibrating probabilistic forecasts of epidemics\", PLOS Comput Biol 2022",
+            "location": "explanation L144",
+            "use": "implemented"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"L0 = (1 - LEVEL_BLEND_EWMA) * L_ANCHOR_C + LEVEL_BLEND_EWMA * EW\" (code block 46 L3767); \"G_CEN = (W_BASE * 0.0 + W_TOP * G_TOP + W_BU * G_BU + W_LAB * G_LAB\" (code block 46 L3747); \"return math.exp(G_CEN * (PHI ** (d / 7.0) - 1.0) / math.log(PHI))\" (code block 46 L3789); \"LAM = [0.0] + [A0 * dayfac(d) * trend(d) for d in range(1, 30)]\" (code block 46 L3793)",
+        "parameter_selection": "\"b, se, _ = ols(list(range(W)), [math.log(week(e, 0)) for e in sub])\" (code block 46 L3685); \"G_TOP = num / den\" (code block 46 L3695); \"**The weights are the central judgement call of this run.** `W_BASE = 0.45` on a zero-growth\" (explanation L622); \"horizon, with optimal ensemble weight 0.8–0.9, *and* on the fact that the one read with the most\" (explanation L625); \"not go to 0.85 because the structural reads carry information a baseline discards, and because\" (explanation L627); \"**0.7257**, and only `CAL_APPLY = 0.30` of that is applied, clamped to [0.85, 1.35]:\" (explanation L757); \"| `SD_OFFSET` | 0.045 | persistent per-path error in the weekly rate — the part that compounds |\" (explanation L831)",
+        "uncertainty_methods": "\"One joint predictive distribution: **120 000 Monte-Carlo paths**, each of which draws a full\" (explanation L806); \"greg = G_CONTROL if r < P_CONTROL else (G_EXPANSION if r < P_CONTROL + P_EXPANSION else 0.0)\" (code block 46 L3973); \"lc = mc * gam(NB_SIZE_CASES, 1.0 / NB_SIZE_CASES)\" (code block 46 L4020); \"NC[p][w] = max(0.0, lc + gauss(0.0, math.sqrt(lc)))\" (code block 46 L4022); \"cov = sum(1 for r in rowspct if r[4][lo] <= r[3] <= r[4][hi])\" (code block 46 L3938); \"fac = ND_.inv_cdf(0.5 + band / 200.0) / ND_.inv_cdf(0.5 + emp_c / 2.0)\" (code block 46 L3941); \"CAL = max(CAL_LO, min(CAL_HI, 1.0 + CAL_APPLY * (RAW_CAL - 1.0)))\" (code block 46 L3946); \"out.append(med + CAL * (v - med))\" (code block 46 L4053); \"→ `P_CONTROL = 0.30` at `G_CONTROL = −0.095`/week from +2, against `P_EXPANSION = 0.27` at\" (explanation L601)",
+        "computation": "\"Every value in the CSV is produced by that script; no forecast number is typed in by hand.\" (explanation L59); \"LAM = [0.0] + [A0 * dayfac(d) * trend(d) for d in range(1, 30)]\" (code block 46 L3793); \"l = LAM[d] * ud * vd * lev[w]\" (code block 46 L3995); \"cs[w] += l\" (code block 46 L3997); \"RES[(metric, \\\"new\\\", w)] = qrow([NEW[p][w] for p in range(N_PATHS)])\" (code block 46 L4070)",
+        "spatial_information": "\"proj += PW[es[-1]][k] * math.exp(b); cur += PW[es[-1]][k]\" (code block 46 L3708); \"G_BU = math.log(proj / cur)\" (code block 46 L3712); \"G_CEN = (W_BASE * 0.0 + W_TOP * G_TOP + W_BU * G_BU + W_LAB * G_LAB\" (code block 46 L3747); \"**The regime tilt is pulled back toward neutral** (`P_CONTROL` 0.33 → 0.30, `P_EXPANSION`\" (explanation L789); \"0.25 → 0.27) because the geographic contraction that justified the tilt has reversed: the\" (explanation L790); \"21-day active-health-zone share went 67.2 % → 76.1 %, a 68th zone was affected, and Kambala\" (explanation L791)"
+      },
+      "confidence": "high",
+      "notes": "All four horizons project a recent observed-count level using a damped growth rule; fitted OLS/GLM slopes estimate its growth parameter, rather than supplying a fitted intercept/path. Provincial projections also multiply observed provincial counts by fitted growth factors before summing, so neither the national nor provincial growth estimation adds a statistical central family. Backlog events adjust this own-count forecast and materially move published medians. Data-derived sources include fitted growth, testing/positivity and provincial ratios, weekday factors and prior-run coverage; blend/damping weights, scenario probabilities, shock dispersions and partial calibration strength are judgemental. The numerical 0.8–0.9 optimal baseline weight from Verheyden is explicitly considered when selecting 0.45 and rejecting 0.85 (explanation L622–629), so literature_value records that numerical input modified by judgement, not adoption of an external forecast. Recalibration pools the run's own cases/deaths forecast errors and is implemented in shown code, attributed to the 2022 PLOS publication in explanation L144; hence implemented for both metrics. Verheyden otherwise informs weights/width restraint; Funk and CDC support qualitative reasoning without an attributed implemented method or adopted numeric parameter. Spatial projections and observed health-zone re-expansion affect the central growth/uncertainty mix; no separate predicted future geographic spread is documented. The final parsed auxiliary tables supersede the earlier hand-entered tables (code blocks 40–41, final block 46), consistently with the saved explanation. Flag support: \"the **case backlog mixture**: with probability `P_BACKLOG_PER_WEEK × span/7` a window gains\" (explanation L689); \"**Publication-calendar risk is real but small.** `SD_REPORT = 0.055` carries it.\" (explanation L302); \"→ `P_CONTROL = 0.30` at `G_CONTROL = −0.095`/week from +2, against `P_EXPANSION = 0.27` at\" (explanation L601); \"`P_HARMONISATION` cut 0.30 → 0.12) worked. **This run therefore does not re-cut the level; it\" (explanation L717); \"the empirical-coverage recalibration used in §11.2 (`CAL`)\" (explanation L144); \"used **only** to place the isolation-coverage lever qualitatively, not to set any number\" (explanation L142)."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "statistical_model",
+      "central_method_other": [
+        "count_extrapolation"
+      ],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental",
+        "literature_value"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "scenario",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference",
+        "cfr_based_deaths"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_model",
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "Verheyden, Mudogo & Jacquet, \"How Predictable Was the 2026 Bundibugyo Virus Disease Outbreak? A Rolling-Origin Evaluation…\", medRxiv 2026.07.28.26359159",
+            "location": "explanation L141",
+            "use": "numbers_forecast"
+          },
+          {
+            "citation": "CDC, \"Modeled Scenario Projections for the Ebola Disease Outbreak Caused by Bundibugyo Virus, 2026\", MMWR 75(22), 11 June 2026",
+            "location": "explanation L142",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Funk et al., \"Assessing the performance of real-time epidemic forecasts: Ebola in Western Area, Sierra Leone, 2014–15\", PLOS Comput Biol 2019",
+            "location": "explanation L143",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "\"Recalibrating probabilistic forecasts of epidemics\", PLOS Comput Biol 2022",
+            "location": "explanation L144",
+            "use": "implemented"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"ds[w] += psi * (PSI_LAG_W * l + (1 - PSI_LAG_W) * lg)\" (code block 46 L4004); \"lg = lam[d - 7] if d - 7 >= 1 else REAL_PREV[d]\" (code block 46 L3998); \"Day by day, μ(d) = ψ′(d) × [0.7572 λ(d) + 0.2428 λ(d−7)], with λ(d−7) taken from the **realised**\" (explanation L665); \"L0 = (1 - LEVEL_BLEND_EWMA) * L_ANCHOR_C + LEVEL_BLEND_EWMA * EW\" (code block 46 L3767); \"G_CEN = (W_BASE * 0.0 + W_TOP * G_TOP + W_BU * G_BU + W_LAB * G_LAB\" (code block 46 L3747); \"return math.exp(G_CEN * (PHI ** (d / 7.0) - 1.0) / math.log(PHI))\" (code block 46 L3789); \"LAM = [0.0] + [A0 * dayfac(d) * trend(d) for d in range(1, 30)]\" (code block 46 L3793)",
+        "parameter_selection": "\"b, se, _ = ols(list(range(W)), [math.log(week(e, 0)) for e in sub])\" (code block 46 L3685); \"G_TOP = num / den\" (code block 46 L3695); \"**The weights are the central judgement call of this run.** `W_BASE = 0.45` on a zero-growth\" (explanation L622); \"horizon, with optimal ensemble weight 0.8–0.9, *and* on the fact that the one read with the most\" (explanation L625); \"not go to 0.85 because the structural reads carry information a baseline discards, and because\" (explanation L627); \"**0.7257**, and only `CAL_APPLY = 0.30` of that is applied, clamped to [0.85, 1.35]:\" (explanation L757); \"| `SD_OFFSET` | 0.045 | persistent per-path error in the weekly rate — the part that compounds |\" (explanation L831); \"S_COMM = tc / float(tc + tt)\" (code block 46 L3605); \"PSI_LAG_W = S_COMM + (1.0 - S_COMM) * CTE_SAME_WINDOW\" (code block 46 L3606); \"PSI0 = (1 - PSI_LEVEL_BLEND_TREND) * PSI_EW + PSI_LEVEL_BLEND_TREND * PSI_LT\" (code block 46 L3830); \"dr_m = bm * PSI_MIX_DAMP\" (code block 46 L3843); \"`CTE_SAME_WINDOW = 0.35` of the remainder is taken to fall in the same 7-day window, giving\" (explanation L449)",
+        "uncertainty_methods": "\"One joint predictive distribution: **120 000 Monte-Carlo paths**, each of which draws a full\" (explanation L806); \"greg = G_CONTROL if r < P_CONTROL else (G_EXPANSION if r < P_CONTROL + P_EXPANSION else 0.0)\" (code block 46 L3973); \"lc = mc * gam(NB_SIZE_CASES, 1.0 / NB_SIZE_CASES)\" (code block 46 L4020); \"NC[p][w] = max(0.0, lc + gauss(0.0, math.sqrt(lc)))\" (code block 46 L4022); \"cov = sum(1 for r in rowspct if r[4][lo] <= r[3] <= r[4][hi])\" (code block 46 L3938); \"fac = ND_.inv_cdf(0.5 + band / 200.0) / ND_.inv_cdf(0.5 + emp_c / 2.0)\" (code block 46 L3941); \"CAL = max(CAL_LO, min(CAL_HI, 1.0 + CAL_APPLY * (RAW_CAL - 1.0)))\" (code block 46 L3946); \"out.append(med + CAL * (v - med))\" (code block 46 L4053); \"→ `P_CONTROL = 0.30` at `G_CONTROL = −0.095`/week from +2, against `P_EXPANSION = 0.27` at\" (explanation L601); \"harm_v = HARM_DEATHS_MEDIAN * math.exp(gauss(0.0, HARM_LOGSD))\" (code block 46 L4010); \"ld = md * gam(NB_SIZE_DEATHS, 1.0 / NB_SIZE_DEATHS)\" (code block 46 L4021)",
+        "computation": "\"Every value in the CSV is produced by that script; no forecast number is typed in by hand.\" (explanation L59); \"LAM = [0.0] + [A0 * dayfac(d) * trend(d) for d in range(1, 30)]\" (code block 46 L3793); \"l = LAM[d] * ud * vd * lev[w]\" (code block 46 L3995); \"cs[w] += l\" (code block 46 L3997); \"RES[(metric, \\\"new\\\", w)] = qrow([NEW[p][w] for p in range(N_PATHS)])\" (code block 46 L4070); \"ds[w] += psi * (PSI_LAG_W * l + (1 - PSI_LAG_W) * lg)\" (code block 46 L4004)",
+        "spatial_information": "\"proj += PW[es[-1]][k] * math.exp(b); cur += PW[es[-1]][k]\" (code block 46 L3708); \"G_BU = math.log(proj / cur)\" (code block 46 L3712); \"G_CEN = (W_BASE * 0.0 + W_TOP * G_TOP + W_BU * G_BU + W_LAB * G_LAB\" (code block 46 L3747); \"**The regime tilt is pulled back toward neutral** (`P_CONTROL` 0.33 → 0.30, `P_EXPANSION`\" (explanation L789); \"0.25 → 0.27) because the geographic contraction that justified the tilt has reversed: the\" (explanation L790); \"21-day active-health-zone share went 67.2 % → 76.1 %, a 68th zone was affected, and Kambala\" (explanation L791); \"MIX[e] = sum(PW[e][k] * PCFR[k] for k in PKEYS) / week(e, 0)\" (code block 46 L3589); \"dr_m = bm * PSI_MIX_DAMP\" (code block 46 L3843)"
+      },
+      "confidence": "high",
+      "notes": "All four horizons project a recent observed-count level using a damped growth rule; fitted OLS/GLM slopes estimate its growth parameter, rather than supplying a fitted intercept/path. Provincial projections also multiply observed provincial counts by fitted growth factors before summing, so neither the national nor provincial growth estimation adds a statistical central family. Backlog events adjust this own-count forecast and materially move published medians. Data-derived sources include fitted growth, testing/positivity and provincial ratios, weekday factors and prior-run coverage; blend/damping weights, scenario probabilities, shock dispersions and partial calibration strength are judgemental. The numerical 0.8–0.9 optimal baseline weight from Verheyden is explicitly considered when selecting 0.45 and rejecting 0.85 (explanation L622–629), so literature_value records that numerical input modified by judgement, not adoption of an external forecast. Recalibration pools the run's own cases/deaths forecast errors and is implemented in shown code, attributed to the 2022 PLOS publication in explanation L144; hence implemented for both metrics. Verheyden otherwise informs weights/width restraint; Funk and CDC support qualitative reasoning without an attributed implemented method or adopted numeric parameter. Spatial projections and observed health-zone re-expansion affect the central growth/uncertainty mix; no separate predicted future geographic spread is documented. The final parsed auxiliary tables supersede the earlier hand-entered tables (code blocks 40–41, final block 46), consistently with the saved explanation. Flag support: \"the **case backlog mixture**: with probability `P_BACKLOG_PER_WEEK × span/7` a window gains\" (explanation L689); \"**Publication-calendar risk is real but small.** `SD_REPORT = 0.055` carries it.\" (explanation L302); \"→ `P_CONTROL = 0.30` at `G_CONTROL = −0.095`/week from +2, against `P_EXPANSION = 0.27` at\" (explanation L601); \"`P_HARMONISATION` cut 0.30 → 0.12) worked. **This run therefore does not re-cut the level; it\" (explanation L717); \"the empirical-coverage recalibration used in §11.2 (`CAL`)\" (explanation L144); \"used **only** to place the isolation-coverage lever qualitatively, not to set any number\" (explanation L142). Deaths use a two-lag kernel at 0 and 7 days, making their central family statistical_model under the distributed-lag rule, rather than a single-lag CFR ratio extrapolation. They inherit the upstream count forecast and all its sources, then add a data-derived community-share lag weight modified by the assumed 0.35 same-window treatment-centre share, fitted/averaged fatality ratios and a damped provincial-CFR mix drift. The fatality route materially constructs deaths and requires cfr_based_deaths. Harmonisation is an additive reporting adjustment to this forecast. HARM_DEATHS_MEDIAN=314 derives from observed count reconciliation; its probability/dispersion are chosen assumptions (explanation L544–550)."
+    }
+  ]
+}

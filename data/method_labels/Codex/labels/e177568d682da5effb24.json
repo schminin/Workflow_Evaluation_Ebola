@@ -1,0 +1,86 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "e177568d682da5effb24",
+  "input_file": "results/forecast_methods/inputs/2026-11-17/Claude_Numbers-Base_offline_numbers_e177568d682da5effb24.md",
+  "labelled_by": "Codex",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "hand_in_text",
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": []
+      },
+      "confidence": "high",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "evidence": {
+        "central_method": "\"daily rate +1 = 65.0 × 0.995 = **64.675**\" (explanation L303); \"daily rate +4 = 63.06783 × 0.980 = **61.80647**\" (explanation L306)",
+        "parameter_selection": "\"Six structurally distinct estimates:\" (explanation L279); \"Three judgement calls, each named:\" (explanation L281); \"I publish **cases base σ = 0.165 / 0.180 / 0.197 / 0.218**\" (explanation L469); \"**I assume a correlation of ρ ≈ 0.85 between the log-increments of any two horizons.**\" (explanation L450)",
+        "uncertainty_methods": "\"Each `new` increment is distributed about its median as median × exp(±φ(|z|) · σ · |z|)\" (explanation L460); \"**Case base σ trimmed ~4%**\" (explanation L142); \"fifteen rounds have produced **zero** 90%-band breaches\" (explanation L469)",
+        "computation": "\"lo90 = 525 × e^(−1.6449 × 0.152778)\" (explanation L493); \"daily rate +2 = 64.675 × 0.990 = **64.02825**\" (explanation L304); \"All arithmetic above was done by hand; no script was written or executed.\" (explanation L549)",
+        "spatial_information": "ABSENT: no sub-national counts, affected-area information or geographic spread used in the DRC forecast explanation L37–L549; Uganda mentioned only as an excluded target (L56, L79)."
+      },
+      "notes": "Cases use their own observed level with cumulatively applied horizon growth ratios. Numerical trend estimates, Sunday ratios and regression/innovation statistics are data-derived; the level nudge, growth synthesis, Sunday weighting, dispersion inflation, shoulder factors and horizon correlation involve explicit judgement. Interval error calibration follows the run’s own scored forecasts. Reporting adjustment is supported by \"the case base σ is trimmed\" for agreement between reporting feeds (explanation L297), \"Priced into the right tail only, not the median\" for the investigation/backlog pool (explanation L295), and the reporting-cadence correction (L215–L217). Scenario brackets in L313–L324 are comparisons, not the interval-generating method. Cumulative totals are secondary arithmetic."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "central_method_other": [
+        "count_extrapolation",
+        "ratio_extrapolation"
+      ],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "hand_in_text",
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": []
+      },
+      "confidence": "high",
+      "metric": "deaths",
+      "central_method": "mixed",
+      "flags": [
+        "reporting_adjustment",
+        "cfr_based_deaths",
+        "previous_forecast_scoring"
+      ],
+      "evidence": {
+        "central_method": "\"*(A) Same-window ratio, drifting 0.520 → 0.529, applied to the case medians.*\" (explanation L408); \"*(B) Direct death-series extrapolation*\" (explanation L409); \"*(C) Lagged ratio 0.510 on the case path shifted back one window.*\" (explanation L410); \"Blend with weights **1 / 1 / 0.5**\" (explanation L412)",
+        "parameter_selection": "\"the simple average of the four aggregates is (0.5373 + 0.5116 + 0.5149 + 0.5242)/4\" (explanation L400); \"I set the drifting ratio at **0.520 / 0.523 / 0.526 / 0.529**\" (explanation L400); \"Use **0.510** and down-weight it\" (explanation L402); \"**Base σ for deaths = 1.14 × cases: 0.188 / 0.205 / 0.225 / 0.249.**\" (explanation L471)",
+        "uncertainty_methods": "\"Each `new` increment is distributed about its median as median × exp(±φ(|z|) · σ · |z|)\" (explanation L460); \"the realised death level errors now run +0.219, −0.002, −0.174, **+0.078**\" (explanation L473); \"**Death σ scaling 1.12 × cases → 1.14 ×**\" (explanation L143)",
+        "computation": "\"+1 = (273.00 + 272.11 + 0.5 × 269.48)/2.5\" (explanation L414); \"lo90 = 272 × e^(−0.286335)\" (explanation L495); \"All arithmetic above was done by hand; no script was written or executed.\" (explanation L549)",
+        "spatial_information": "ABSENT: no sub-national counts, affected-area information or geographic spread used in the DRC death forecast or its upstream case path (explanation L37–L549)."
+      },
+      "notes": "At every horizon deaths blend own-count extrapolation with contemporaneous and one-window-lagged CFR conversions of the case count extrapolation. Data-derived sources include observed death/case ratios, growth summaries, weekday ratios and forecast-error statistics; judgement enters growth, level corrections, chosen CFR paths, blend weights, Sunday corrections and interval parameters, including upstream case dispersion. Forecast scoring explicitly changes the death level (\"a direct response to the +0.078 under-call\", explanation L137) and width (L471–L476). Reporting corrections enter through Sunday cadence (L233), case/backlog uncertainty and common width calibration (L469, L478). No simulation is established: the joint-draw description is followed by analytic marginal quantiles and an explicit all-hand calculation statement. Cumulative totals are secondary arithmetic."
+    }
+  ]
+}

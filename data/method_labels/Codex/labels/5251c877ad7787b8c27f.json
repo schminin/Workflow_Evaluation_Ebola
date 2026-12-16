@@ -1,0 +1,75 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "5251c877ad7787b8c27f",
+  "input_file": "results/forecast_methods/inputs/2026-10-27/Codex_counts-report-summaries_offline_numbers_5251c877ad7787b8c27f.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "judgemental",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "mixed",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"(2 x 509 + 477) / 3 = (1,018 + 477) / 3 = 1,495 / 3 = **498.33**, rounded to **500 per week**.\" (explanation L116); \"Later marginal medians are 500 and 260 for seven-day intervals.\" (explanation L118)",
+        "parameter_selection": "\"Give the latest complete week twice the weight of its predecessor. This is a recency/smoothing judgment\" (explanation L114); \"The precise tail probabilities and intermediate grid spacings are elicited judgments\" (explanation L139)",
+        "uncertainty_methods": "\"The precise tail probabilities and intermediate grid spacings are elicited judgments\" (explanation L139); \"Choose one scenario r from 1 through 20, each with probability **1/20 = 5%**, jointly for all horizons and both metrics.\" (explanation L143); \"Lower scenarios allow response benefits and lower reporting; upper scenarios allow persistence, growth, and catch-up.\" (explanation L122)",
+        "computation": "\"All forecast arithmetic, scenario sums, quantile ranking, and checks were done by hand.\" (explanation L43); \"These are the +1 marginal medians.\" (explanation L118); \"N columns below are the complete elicited numerical inputs\" (explanation L147); \"For every new row, sort the relevant N column and take its first nineteen entries.\" (explanation L204)",
+        "spatial_information": "\"uneven follow-up, access constraints, and geographic activity preclude a guaranteed national reduction.\" (explanation L122); \"Lower scenarios allow response benefits and lower reporting; upper scenarios allow persistence, growth, and catch-up.\" (explanation L122)"
+      },
+      "confidence": "high",
+      "notes": "New-count medians are calculated by hand from a recency-weighted anchor. The other new-count quantile values are directly elicited as the scenario grid, then ranked by hand. Reporting and response evidence shape the scenario tails. The case rate is updated by fresh arithmetic at L110–L118."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "judgemental",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "mixed",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"(2 x 280 + 225) / 3 = (560 + 225) / 3 = 785 / 3 = **261.67**, rounded to **260 per week**.\" (explanation L117); \"Later marginal medians are 500 and 260 for seven-day intervals.\" (explanation L118)",
+        "parameter_selection": "\"Give the latest complete week twice the weight of its predecessor. This is a recency/smoothing judgment\" (explanation L114); \"The precise tail probabilities and intermediate grid spacings are elicited judgments\" (explanation L139)",
+        "uncertainty_methods": "\"The precise tail probabilities and intermediate grid spacings are elicited judgments\" (explanation L139); \"Choose one scenario r from 1 through 20, each with probability **1/20 = 5%**, jointly for all horizons and both metrics.\" (explanation L143); \"Lower scenarios allow response benefits and lower reporting; upper scenarios allow persistence, growth, and catch-up.\" (explanation L122)",
+        "computation": "\"All forecast arithmetic, scenario sums, quantile ranking, and checks were done by hand.\" (explanation L43); \"These are the +1 marginal medians.\" (explanation L118); \"N columns below are the complete elicited numerical inputs\" (explanation L147); \"For every new row, sort the relevant N column and take its first nineteen entries.\" (explanation L204)",
+        "spatial_information": "\"uneven follow-up, access constraints, and geographic activity preclude a guaranteed national reduction.\" (explanation L122); \"Lower scenarios allow response benefits and lower reporting; upper scenarios allow persistence, growth, and catch-up.\" (explanation L122)"
+      },
+      "confidence": "high",
+      "notes": "New-count medians are calculated by hand from a recency-weighted anchor. The other new-count quantile values are directly elicited as the scenario grid, then ranked by hand. Reporting and response evidence shape the scenario tails. The partial prior comparison explicitly motivates the upward death rate revision at L108."
+    }
+  ]
+}

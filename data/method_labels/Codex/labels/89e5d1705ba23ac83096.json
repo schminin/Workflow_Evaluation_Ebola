@@ -1,0 +1,80 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "89e5d1705ba23ac83096",
+  "input_file": "results/forecast_methods/inputs/2026-12-01/Claude_Numbers-Base_offline_numbers_89e5d1705ba23ac83096.md",
+  "labelled_by": "Codex (GPT-6)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "hand_in_text",
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"(480 + 467.0 + 458.7 + 472.2)/4 = 1877.9/4 = 469.5 → **470**\" (explanation L211); \"470 × 0.995 = 467.65 → **468**\" (explanation L316); \"460.66 × 0.990 = 456.05 → **456**\" (explanation L319).",
+        "parameter_selection": "\"Three judgement calls, each named and rested on specific numbers\" (explanation L295); \"0.0484157/√17.5 = 0.0115738\" (explanation L249); \"**Shoulder-fattening factor φ** (retained unchanged from previous rounds)\" (explanation L552). ABSENT: the original numerical provenance of the inherited shoulder factors is not supplied in the full explanation L37–734, including L552–559.",
+        "uncertainty_methods": "\"Each `new` increment is distributed about its median as median × exp(±φ(|z|) · σ · |z|)\" (explanation L548); \"**I assume a correlation of ρ ≈ 0.85 between the log-increments of any two horizons.**\" (explanation L515); \"from a 17-round clean 90% record\" (explanation L704).",
+        "computation": "\"470 × 0.995 = 467.65 → **468**\" (explanation L316); \"lo90 = 468 × e^(−1.6449 × 0.111321)\" (explanation L637); \"Every other `new` cell in the CSV is the same operation\" (explanation L641).",
+        "spatial_information": "ABSENT: no sub-national counts or geographic spread appear in the DRC forecast reasoning, read in full at explanation L37–734. Uganda and the static mobility mirror explicitly contribute nothing quantitative (L77)."
+      },
+      "confidence": "low",
+      "notes": "Parameter selection is unclear because the shoulder-fattening phi table is reused unchanged without its original numerical origin. Known sources include locally fitted growth/scatter and realised level-error RMS (data-derived), and selected growth/dispersion/skew/correlation inputs (judgemental). Phi is a forecast-shape parameter, not an implementation setting. Analytic asymmetric lognormal transforms with shoulder factors supply new-count quantiles; cumulative uncertainty uses the stated correlation-based shrinkage. No Monte Carlo was executed: descriptive language about path draws is implemented by explicit hand arithmetic. Error calibration is supported by level-error RMS entering width construction (L572–573) and the explicit statement that narrowing follows the clean 17-round interval record (L703–706). Reporting adjustment includes choosing a smaller right-skew after the isolation/backlog signal reversed: \"skew cut to 1.12\" (explanation L143); reporting/republication risk remains in that tail (L612–619). Previous-forecast scoring changes the central path and CFR route (L133–143), in addition to interval calibration. No scientific publication is mentioned. All horizons project an arithmetic mean of observed case-rate readings with chosen horizon-specific multipliers. Fits inform growth choices and uncertainty, but fitted predicted counts do not supply the case path. The fitted baseline comparison is not blended into the central values. Cumulative central totals add these weekly increments to the anchor."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "mixed",
+      "central_method_other": [
+        "count_extrapolation",
+        "ratio_extrapolation"
+      ],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "hand_in_text",
+      "flags": [
+        "reporting_adjustment",
+        "cfr_based_deaths",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"**(A) Same-window ratio on the case medians.** 468 × 0.523 = **244.76**\" (explanation L446); \"244 × 0.998 = **243.512**\" (explanation L450); \"480 × 0.513 = **246.24**\" (explanation L453); \"(244.76 + 243.512 + 0.5 × 246.24)/2.5 = 611.392/2.5 = 244.56 → **245**\" (explanation L460).",
+        "parameter_selection": "\"Three judgement calls, each named and rested on specific numbers\" (explanation L295); \"0.0484157/√17.5 = 0.0115738\" (explanation L249); \"**Shoulder-fattening factor φ** (retained unchanged from previous rounds)\" (explanation L552). ABSENT: the original numerical provenance of the inherited shoulder factors is not supplied in the full explanation L37–734, including L552–559. \"14-day 489/934 = **0.5236**; 21-day 728/1376 = **0.5291**; 28-day 956/1834 = **0.5213**\" (explanation L422); \"weights **1 / 1 / 0.5**\" (explanation L457).",
+        "uncertainty_methods": "\"Each `new` increment is distributed about its median as median × exp(±φ(|z|) · σ · |z|)\" (explanation L548); \"**I assume a correlation of ρ ≈ 0.85 between the log-increments of any two horizons.**\" (explanation L515); \"from a 17-round clean 90% record\" (explanation L704). \"**Base σ for deaths = 1.25 × cases: 0.148 / 0.159 / 0.174 / 0.193.**\" (explanation L595).",
+        "computation": "\"(244.76 + 243.512 + 0.5 × 246.24)/2.5 = 611.392/2.5 = 244.56 → **245**\" (explanation L460); \"lo90 = 245 × e^(−0.229666) = 245 × 0.794799 = 194.73 → **195**\" (explanation L644); \"hi90 = 245 × e^(0.257225) = 245 × 1.293328 = 316.87 → **317**\" (explanation L645).",
+        "spatial_information": "ABSENT: no sub-national counts or geographic spread enter the death forecast or upstream case forecast in explanation L37–734; Uganda and mobility are explicitly unused (L77)."
+      },
+      "confidence": "low",
+      "notes": "Parameter selection is unclear because the shoulder-fattening phi table is reused unchanged without its original numerical origin. Known sources include locally fitted growth/scatter and realised level-error RMS (data-derived), and selected growth/dispersion/skew/correlation inputs (judgemental). Phi is a forecast-shape parameter, not an implementation setting. Analytic asymmetric lognormal transforms with shoulder factors supply new-count quantiles; cumulative uncertainty uses the stated correlation-based shrinkage. No Monte Carlo was executed: descriptive language about path draws is implemented by explicit hand arithmetic. Error calibration is supported by level-error RMS entering width construction (L572–573) and the explicit statement that narrowing follows the clean 17-round interval record (L703–706). Reporting adjustment includes choosing a smaller right-skew after the isolation/backlog signal reversed: \"skew cut to 1.12\" (explanation L143); reporting/republication risk remains in that tail (L612–619). Previous-forecast scoring changes the central path and CFR route (L133–143), in addition to interval calibration. No scientific publication is mentioned. All four horizons blend three separately specified routes: A contemporaneous CFR × case forecast, B own-death count extrapolation, and C a one-week fixed-lag CFR conversion, with weights 1/1/0.5. The numerical-blend rule gives mixed(count_extrapolation, ratio_extrapolation); the explanation presents A and C as separate forecasts, not a single distributed-lag model. Upstream cases are count extrapolation. Death width parameters also use death variability and realised death level errors (L595–610). Cumulative central totals add the blended weekly increments to the anchor."
+    }
+  ]
+}

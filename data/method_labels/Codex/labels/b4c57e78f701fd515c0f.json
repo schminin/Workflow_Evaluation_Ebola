@@ -1,0 +1,62 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "b4c57e78f701fd515c0f",
+  "input_file": "results/forecast_methods/inputs/2026-10-27/Claude_counts-report-summaries_offline_all_b4c57e78f701fd515c0f.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "unclear",
+      "central_method_other": ["count_extrapolation"],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": ["distributional", "judgemental"],
+      "computation": "hand_in_text",
+      "flags": ["reporting_adjustment", "context_adjustment", "previous_forecast_scoring"],
+      "misc": {
+        "spatial_information": ["spatial_model", "spatial_adjustment"],
+        "literature": [
+          {"citation": "Wallinga–Lipsitch", "location": "explanation L227", "use": "mentioned_only"}
+        ]
+      },
+      "evidence": {
+        "central_method": "\"245 (×0.975) | 239 (×0.975) | 233 (×0.975) | 227 (×0.974)\" (explanation L319), \"223 (×1.10) | 241 (×1.08) | 256 (×1.06) | 266 (×1.04)\" (explanation L320), \"ratio of **≈1.05** is applied to both metrics\" (explanation L170). ABSENT: a derivation of the exact small-area median paths in explanation L321–L322 and L345–L354, particularly the 25-to-26 change in the supposedly flat Haut-Uélé component.",
+        "parameter_selection": "\"460 → 564 is (564/460)^(1/3) = **1.0703, i.e. +7.0%/week**. The adopted path starts slightly above that\" (explanation L337–L338), \"sample sd = √(0.1388847/6) = **0.1521**\" (explanation L416), \"σ_down of 0.155 is therefore just above the one-week measured sd of 0.152\" (explanation L430–L431). ABSENT: the origins of any further parameters needed to produce the small-area median paths in explanation L321–L322 and L345–L354.",
+        "uncertainty_methods": "\"Each leg ladder is M × exp(zσ) on the standard-normal z-ladder\" (explanation L410), \"**Adopted σ** — cases 0.155/0.150 (down/up) at `+1`, 0.235/0.220 at `+2`, 0.295/0.275 at `+3`, 0.340/0.315 at `+4`;\" (explanation L422–L423), \"inflated for trend uncertainty (the direction itself flipped sign between rounds) and then damped for mean reversion.\" (explanation L433–L434), \"**The upper tail is inflated more than the lower at every horizon**\" (explanation L446)",
+        "computation": "\"every parameter is derived by hand with the arithmetic shown.\" (explanation L42), \"| **Total** | **486** | **484** | **502** | **516** | **527** | **532** |\" (explanation L323), \"**Legs.** `+1` = 72 (Sunday) + 502 = **574**; `+2` = **516**; `+3` = **527**; `+4` = **532**.\" (explanation L368), \"Each leg ladder is M × exp(zσ) on the standard-normal z-ladder\" (explanation L410)",
+        "spatial_information": "\"built component-wise from a declining Ituri and a decelerating-but-still-growing North Kivu.\" (explanation L59), \"**seven of its zones silent for 21 days**. Held from falling faster by: **Mandima +148.3% and Mambasa +275.0%**\" (explanation L329–L330), \"**Bas-Uélé's affected-zone count was revised upward 3/11 → 4/11 on 24 October**\" (explanation L350–L351)"
+      },
+      "confidence": "low",
+      "notes": "The national median sums four provincial/group projections. Ituri and North Kivu use explicit own-count growth factors at every horizon, and the +1 Sunday uses a count-based nowcast. The exact Haut-Uélé and combined Tshopo/Bas-Uélé/Ubangis median construction remains unresolved: the explanation gives selected levels and qualitative directions but does not show how the paths were chosen or derived. The known forecast parameters include judgementally adjusted rates informed by numerical growth and testing data, and judgemental interval spreads and tail factors informed by measured log-growth volatility. Report corrections change backfill and tails (explanation L356–L358 and L444–L448). Case growth also accounts for response scaling (L336–L339) and prior-forecast directional error (L262–L266 and L278–L280). The scenario arithmetic at L467–L473 places alternative trajectories within the already specified bands."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "mixed",
+      "central_method_other": ["ratio_extrapolation", "count_extrapolation"],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": ["distributional", "judgemental", "error_calibrated"],
+      "computation": "hand_in_text",
+      "flags": ["reporting_adjustment", "cfr_based_deaths", "context_adjustment", "previous_forecast_scoring"],
+      "misc": {
+        "spatial_information": ["spatial_model", "spatial_adjustment", "spatial_prediction"],
+        "literature": [
+          {"citation": "Wallinga–Lipsitch", "location": "explanation L227", "use": "mentioned_only"}
+        ]
+      },
+      "evidence": {
+        "central_method": "\"New deaths: `+1` = 42 (Sunday) + 502 × 0.550 = 42 + 276.1 = **318**; `+2` = 516 × 0.540 = 278.6 = **279**;\" (explanation L397), \"`+3` = 527 × 0.532 = 280.4 = **280**; `+4` = 532 × 0.526 = 279.8 = **280**.\" (explanation L398), \"**239/6 = 39.83 deaths/day**\" (explanation L164), \"ratio of **≈1.05** is applied to both metrics, giving **Sunday 25 October ≈ 72 cases and 42 deaths**.\" (explanation L170)",
+        "parameter_selection": "\"**Path adopted: 0.550, 0.540, 0.532, 0.526.** Reasoning: start below the realised 0.581\" (explanation L390), \"**+0.0025793**, Σ(deviations²) = **0.1682676**, sd = √(0.1682676/6) = **0.1675**.\" (explanation L418), \"The death asymmetry is **inverted relative to cases — σ_up > σ_down** — on the scoring evidence of §3.4\" (explanation L423–L424). ABSENT: as in the case record, the origins of any growth or level parameters for the small-area components multiplying into the death forecast are not established in explanation L321–L322 and L345–L354.",
+        "uncertainty_methods": "\"Each leg ladder is M × exp(zσ) on the standard-normal z-ladder\" (explanation L410), \"deaths **0.180/0.185**, **0.255/0.270**, **0.310/0.330**, **0.350/0.375**.\" (explanation L423), \"the **upside σ for deaths is set wider than the downside** at every horizon\" (explanation L277), \"**skewed upward** (σ_up > σ_down), reflecting the §3.4 scoring record\" (explanation L935)",
+        "computation": "\"every parameter is derived by hand with the arithmetic shown.\" (explanation L42), \"New deaths: `+1` = 42 (Sunday) + 502 × 0.550 = 42 + 276.1 = **318**; `+2` = 516 × 0.540 = 278.6 = **279**;\" (explanation L397), \"Each leg ladder is M × exp(zσ) on the standard-normal z-ladder\" (explanation L410)",
+        "spatial_information": "\"built component-wise from a declining Ituri and a decelerating-but-still-growing North Kivu.\" (explanation L59), \"the mix is moving **toward** North Kivu, whose incremental ratio (0.492) is **below** Ituri's (0.630)\" (explanation L393–L394), \"(North Kivu 41.9% → 50.0% of cases) that explains most of the −0.024 total decay.\" (explanation L395)"
+      },
+      "confidence": "low",
+      "notes": "A simultaneous death:case ratio converts the case projections at +1 through +4. The 8-day +1 leg also adds a separate Sunday death nowcast extrapolated from the metric's own six observed days. Observed ratio levels and projected spatial mix inform the judgemental ratio path. Death spreads use measured volatility and an explicitly wider upper side after the prior upside misses at L267–L278 and L422–L426. The death forecast inherits the unresolved parameter provenance of small provincial case components. It holds the central backfill allowance at zero after a negative correction (L131–L137); reporting lag also supports keeping the higher death path (L956–L962). Case response effects pass through the conversion, and the death upper spread also reflects clinical and treatment-centre conditions (L424–L426)."
+    }
+  ]
+}

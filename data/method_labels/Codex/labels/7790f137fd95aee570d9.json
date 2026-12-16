@@ -1,0 +1,93 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "7790f137fd95aee570d9",
+  "input_file": "results/forecast_methods/inputs/2026-11-24/Claude_counts-report-summaries_offline_numbers_7790f137fd95aee570d9.md",
+  "labelled_by": "GPT-6",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "computation": "hand_in_text",
+      "misc": {
+        "spatial_information": [
+          "spatial_model",
+          "spatial_adjustment"
+        ],
+        "literature": []
+      },
+      "confidence": "high",
+      "metric": "cases",
+      "central_method": "mixed",
+      "central_method_other": [
+        "count_extrapolation",
+        "judgement",
+        "statistical_model"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental"
+      ],
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "evidence": {
+        "central_method": "\"A: 420×0.90 = 378.0; ×0.89 = 336.4; ×0.88 = 296.0; ×0.87 = 257.6.\" (explanation L252); \"**Tshopo** 7 → **6, 6, 5, 5**\" (explanation L260); \"I carry 5–6/week; that is a guess within a factor of two.\" (explanation L497); \"(398+395)/2 = 396.5 → **397**; (378+370)/2 = **374**; (357+342)/2 = 349.5 → **350**; (336+315)/2 = 325.5 → **326**.\" (explanation L264); \"its endpoint is a legitimate — if very noisy — estimate of where the daily rate now stands.\" (explanation L240)",
+        "parameter_selection": "\"So the honest range for the anchor-date level is **≈346 to ≈450**. I carry **L = 420/week (60.0/day)**\" (explanation L242); \"**0.9427/week**\" (explanation L228); \"splitting the difference toward the latter.\" (explanation L257); \"those weights are a judgement\" (explanation L491); \"**ξ, σ_L = 0.070**\" (explanation L343); \"**ε, σ_r = 0.092**\" (explanation L344); \"**η_k, σ_obs = 0.095**\" (explanation L345)",
+        "uncertainty_methods": "\"Quantiles are m·exp(∓z_p σ)\" (explanation L368); \"Every σ is then inflated by **1.10** for model misspecification\" (explanation L361); \"the strict lognormal 95th percentile is raised by **5.0% (+1), 5.5% (+2), 6.0% (+3), 6.5% (+4)**\" (explanation L373)",
+        "computation": "\"All arithmetic in §3–§7 was done by hand and is shown.\" (explanation L514); \"`new` at +1 = 397 × 9/7 = 3,573/7 = 510.43 → **510**.\" (explanation L268); \"lo90 = 510 × exp(−1.6449 × 0.164593) = 510 × exp(−0.270738) = 510 × 0.762817 = 389.0 → **389**\" (explanation L369)",
+        "spatial_information": "\"**Provincial build (bottom-up)**\" (explanation L256); \"Build totals: 190+176+21+6+2 = **395**; 179+163+20+6+2 = **370**; 166+150+19+5+2 = **342**; 153+137+18+5+2 = **315**.\" (explanation L262); \"48 of 68 zones reporting cases against 51 of 67; no new health zone\" (explanation L248); \"**Blend** (simple average of the two routes)\" (explanation L264)"
+      },
+      "notes": "At every horizon the central case path averages an own-count arithmetic scenario projection with a sum of provincial paths. Ituri and North Kivu use arithmetic extrapolations of their own counts from adjusted observed levels, whereas the smaller provinces have directly selected horizon paths (Tshopo 6/6/5/5, Haut-Uélé 21/20/19/18 and periphery 2/2/2/2, L259–261; explicitly called guesses at L496–497). Thus the national forecast combines count_extrapolation and judgement. statistical_model is an additional substantive upstream family because the fitted endpoint of a daily log-linear regression (346/week, L240) explicitly informs the final selected level 420 (L242), rather than supplying the final path. Parameter sources combine numerical observed block/ratio estimates and fitted endpoint candidates with explicitly chosen levels, growth factors, median-below-mean adjustments, scenario weights and interval dispersions/tail multipliers. Directly chosen small-province output values are excluded from parameter selection. Scenario paths set central candidates; case intervals instead use analytic lognormal propagation plus directly chosen tail inflation, so scenario is not assigned to case uncertainty. Reporting_adjustment follows the explicit North Kivu batch correction (L492) and reporting/suppression risks sized into observation dispersion and upper tails (L345, L373). Context_adjustment follows the non-pharmaceutical/care pipeline evidence explicitly moderating the decline (L486); this includes transmission and fatality effects, distinct from reporting frictions. Previous_forecast_scoring changes scenario hedges/level floor (L460), central rate/CFR and widths (L462–470). The widths are adjusted for disagreement with current estimators and reporting conditions, without an explicit link from past interval errors to chosen widths; error_calibrated is therefore not assigned."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "computation": "mixed",
+      "misc": {
+        "spatial_information": [
+          "spatial_model",
+          "spatial_adjustment"
+        ],
+        "literature": []
+      },
+      "confidence": "high",
+      "metric": "deaths",
+      "central_method": "judgement",
+      "central_method_other": [
+        "count_extrapolation",
+        "statistical_model"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "scenario",
+        "judgemental"
+      ],
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "cfr_based_deaths"
+      ],
+      "evidence": {
+        "central_method": "\"I judge that too strong a claim on four weeks of a rising ratio, so I shade the path down\" (explanation L319); \"**Median new deaths: 286 (9 days), 209, 196, 183.**\" (explanation L321); \"+1 = 238 × (9/7) × 0.971263 = 306.0 × 0.971263 = **297**\" (explanation L312); \"treatment-centre deaths lag by roughly 1–2 weeks and scale with living confirmations (65% of cases) one window earlier.\" (explanation L313)",
+        "parameter_selection": "\"So the honest range for the anchor-date level is **≈346 to ≈450**. I carry **L = 420/week (60.0/day)**\" (explanation L242); \"**0.9427/week**\" (explanation L228); \"splitting the difference toward the latter.\" (explanation L257); \"those weights are a judgement\" (explanation L491); \"**ξ, σ_L = 0.070**\" (explanation L343); \"**ε, σ_r = 0.092**\" (explanation L344); \"**η_k, σ_obs = 0.095**\" (explanation L345); \"The pooled marginals sit in a **2.9-point band, 51.5%–54.5%**, centred on **≈53.0%**\" (explanation L299); \"Blending 0.4 × level route + 0.6 × structural route\" (explanation L319); \"σ_CFR = **0.062 (+1), 0.072, 0.082, 0.092 (+4)**\" (explanation L410); \"I chose p = 0.05 over four weeks and a size of 280.\" (explanation L498)",
+        "uncertainty_methods": "\"Combined base σ for deaths `new` = √(σ_case,k² + σ_CFR,k²)\" (explanation L412); \"On top of the lognormal I mix in a discrete jump of **+280 confirmed deaths**\" (explanation L421); \"**I cut the total probability from 0.08 to 0.05 across the window**\" (explanation L421); \"x = 286 × exp(1.8719 × 0.195981) = 286 × exp(0.366874) = 286 × 1.443216 = 412.8 → hi90 = **413**.\" (explanation L424)",
+        "computation": "\"All arithmetic in §3–§7 was done by hand and is shown.\" (explanation L514); \"**Median new deaths: 286 (9 days), 209, 196, 183.**\" (explanation L321); \"lo90 = 286 × exp(−1.6449 × 0.178164) = 286 × exp(−0.293053) = 286 × 0.745983 = 213.3 → **213**\" (explanation L419)",
+        "spatial_information": "\"**Provincial build (bottom-up)**\" (explanation L256); \"Build totals: 190+176+21+6+2 = **395**; 179+163+20+6+2 = **370**; 166+150+19+5+2 = **342**; 153+137+18+5+2 = **315**.\" (explanation L262); \"48 of 68 zones reporting cases against 51 of 67; no new health zone\" (explanation L248); \"**Blend** (simple average of the two routes)\" (explanation L264); \"Post-mortem deaths are *simultaneously* new cases, so they scale **contemporaneously** with the case forecast at 35.0%\" (explanation L313)"
+      },
+      "notes": "The final death medians explicitly replace the blend of candidate routes: the forecaster judges the blend too high and shades the path down to directly supplied 286/209/196/183 (L319–321), constrained by an implied approximately 56% marginal CFR. No replacement arithmetic is stated, so the primary method is judgement, not an inferred cases×0.56 formula. Substantively used candidates include own-death-count arithmetic extrapolation (L311–312) and a statistical distributed-lag mapping combining simultaneous post-mortem cases with one-window-lagged living confirmations (L313–317); the latter fits the codebook several-lag rule for statistical_model. Upstream fitted case endpoints and the mixed national case path inform the selected deaths. Parameter sources combine observed growth/CFR/post-mortem ratios and case regression estimates with chosen candidate blend weights, case growth/level/scenario parameters, dispersions and harmonisation-event size/probabilities. Direct final medians are excluded from parameter selection. Computation combines directly stated replacement medians with analytic interval arithmetic, so computation is mixed; the directly stated medians do not become hand-calculated merely because candidate routes are worked by hand. Distributional lognormal error propagation and an explicit weighted with/without +280 harmonisation scenario set death intervals, with chosen dispersions and event probabilities. CFR-based deaths is supported by the final target marginal ratio (L319) and the scoring-driven CFR revision (L466). The provincial case model and its observed geographic adjustments propagate through the structural candidate; its spatial_model/spatial_adjustment classifications apply upstream. Reporting_adjustment is the discrete withheld-harmonisation risk (L421), context_adjustment the explicit moderate-decline choice based on the NPI/care evidence (L486), and previous_forecast_scoring the explicit CFR correction after prior underprediction (L466)."
+    }
+  ]
+}

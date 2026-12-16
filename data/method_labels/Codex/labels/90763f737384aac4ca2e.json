@@ -1,0 +1,88 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "90763f737384aac4ca2e",
+  "input_file": "results/forecast_methods/inputs/2026-10-27/Claude_counts_offline_all_90763f737384aac4ca2e.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [
+        "statistical_model"
+      ],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "hand_in_text",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"Blend 0.6 × 494 + 0.4 × 482.2 = 296.4 + 192.9 = 489.3 → **base 489**.\" (explanation L262); \"Trend-fitted values at w/e 10-25 (fit intercept + slope × last x)\" (explanation L259); \"Weekly ratios **1.000, 0.994, 0.987, 0.980**\" (explanation L263); \"**+1 `new` (8 days, 10-25 → 11-01) = 82 + 489 = 571.** +2 **486**; +3 **480**; +4 **470**.\" (explanation L276)",
+        "parameter_selection": "\"**Adopted factor 1.20 for both**, between the all-six and last-three means\" (explanation L207); \"Blend 0.6 × 494 + 0.4 × 482.2\" (explanation L262); \"the near steps follow the short read and the far steps the long\" (explanation L264); \"the central decline is eased only slightly, −1.57%/wk → **−0.98%/wk**, because the case\" (explanation L71); \"**Log-linear fits on the Sunday weekly series**\" (explanation L223); \"Empirical calibration: sd of the last nine weekly log ratios is **0.1441** (cases) and **0.1548**\" (explanation L322)",
+        "uncertainty_methods": "\"path: quantile = median × exp(σ·z) with **σ_up > σ_dn** (mild right skew)\" (explanation L316); \"and (iii) five of the last six rounds landed above the median.\" (explanation L318); \"trend uncertainty compounds; the realised rolling-7 case ratios over the last five weeks span\" (explanation L344); \"because the +1 window is an **8-day bridge containing one estimated day**\" (explanation L354)",
+        "computation": "\"Every current-outbreak figure is derived by hand from the\" (explanation L39); \"**489** | 489 × 1.000\" (explanation L271); \"lo90 = 571 × exp(−1.645 × 0.170)\" (explanation L332)",
+        "spatial_information": "ABSENT: the national Numbers inputs, central-path and interval sections (L184–366) contain no modelled or contextual geographic information. Mobility and geographic proximity are used in the spillover calculation (L512–600, L860–878), which takes the national path as input."
+      },
+      "confidence": "high",
+      "notes": "The case path projects a baseline formed from the estimated latest count and fitted levels at the end of the observation period. Fitted levels inform only the anchor and fitted trends inform the chosen multipliers. The central parameters combine numeric estimates with the Sunday factor, blend weights and multipliers chosen by judgement (L204–210, L223–226, L259–266). Intervals combine observed log-ratio variability with chosen horizon and asymmetric width adjustments, including a wider upper tail in response to prior misses (L315–355). Prior scoring also informs central growth (L70–72). Reporting-day redistribution, backlog risk and inferred effects of nonpharmaceutical response are reflected in the forecast (L174–180, L246–248, L810–827, L849–859)."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "unclear",
+      "central_method_other": [
+        "count_extrapolation",
+        "ratio_extrapolation",
+        "statistical_model"
+      ],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "mixed",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "cfr_based_deaths"
+      ],
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"*Route A (marginal CFR on the case path).*\" (explanation L283); \"Blend 0.6 × 287 + 0.4 × 258.5 =\" (explanation L289); \"*Adopted = 0.40 A + 0.60 B*\" (explanation L291); \"a smoothing\" (explanation L294); \"give the adopted weekly levels **270, 269, 265, 259**\" (explanation L295); ABSENT: an arithmetic or selection rule for the final post-blend smoothing in L294–296.",
+        "parameter_selection": "\"partial reversion from 0.581 toward the ~0.50 base\" (explanation L285); \"B weighted up because the death-trend signal is the new information\" (explanation L291); \"Empirical calibration: sd of the last nine weekly log ratios is **0.1441** (cases) and **0.1548**\" (explanation L322); \"**Adopted factor 1.20 for both**, between the all-six and last-three means\" (explanation L207); \"Blend 0.6 × 494 + 0.4 × 482.2\" (explanation L262); \"the near steps follow the short read and the far steps the long\" (explanation L264); \"the central decline is eased only slightly, −1.57%/wk → **−0.98%/wk**, because the case\" (explanation L71); \"**Log-linear fits on the Sunday weekly series**\" (explanation L223); \"Empirical calibration: sd of the last nine weekly log ratios is **0.1441** (cases) and **0.1548**\" (explanation L322); ABSENT: whether the smoothing step adds any fitted or selected parameters (L294–296).",
+        "uncertainty_methods": "\"path: quantile = median × exp(σ·z) with **σ_up > σ_dn** (mild right skew)\" (explanation L316); \"and (iii) five of the last six rounds landed above the median.\" (explanation L318); \"trend uncertainty compounds; the realised rolling-7 case ratios over the last five weeks span\" (explanation L344); \"because the +1 window is an **8-day bridge containing one estimated day**\" (explanation L354); \"Death σ is widened at every horizon\" (explanation L76); \"a 30% single-week move is outside the σ the last\" (explanation L77); \"a lumpier retrospective-confirmation arrival process\" (explanation L351)",
+        "computation": "\"1% calibration uplift at +1\" (explanation L294); \"Worked example (deaths +3 cumulative increment, median 852): lo90 = 852 × exp(−1.645 × 0.280)\" (explanation L338); \"give the adopted weekly levels **270, 269, 265, 259**\" (explanation L295); ABSENT: explicit arithmetic for the final smoothed values beyond the bridge at L294–299.",
+        "spatial_information": "ABSENT: the national Numbers inputs, central-path and interval sections (L184–366) contain no modelled or contextual geographic information. Mobility and geographic proximity are used in the spillover calculation (L512–600, L860–878), which takes the national path as input."
+      },
+      "confidence": "low",
+      "notes": "The known procedure starts from a blend of a count projection and a CFR conversion of the case path at all four horizons. Fitted endpoint levels inform both baselines, with case fits entering upstream through the CFR route. Horizon 1 includes an explicit uplift and Sunday estimate. The explanation states final levels after a smoothing step without giving its rule or identifying whether it added parameters beyond the blend, especially the changes in weeks 2 and 4. The central method and all parameter origins therefore cannot be established. The adjusted later medians are stated directly while the raw blend, bridge and interval endpoints have hand calculations. Judgement sets the ratio path and blend weights using observed ratios and earlier point errors. Fitted and observed variability inputs also inform uncertainty, with widths raised after the prior death miss (L55–78, L282–312, L315–355). Reporting-day redistribution, backfill, and inferred nonpharmaceutical effects enter both the case-based and direct inputs or their intervals (L174–180, L350–355, L849–859)."
+    }
+  ]
+}

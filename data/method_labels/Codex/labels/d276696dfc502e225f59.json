@@ -1,0 +1,139 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "d276696dfc502e225f59",
+  "input_file": "results/forecast_methods/inputs/2026-12-01/Claude_all-data_online_numbers_d276696dfc502e225f59.md",
+  "labelled_by": "Codex (GPT-6)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "central_method": "statistical_model",
+      "central_method_other": [],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "scenario",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "confidence": "low",
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment",
+          "spatial_prediction"
+        ],
+        "literature": [
+          {
+            "citation": "**US CDC Center for Forecasting and Outbreak Analytics**, *Scenario assessment: 2026\n  Ebola disease outbreak caused by Bundibugyo virus in the DRC*,",
+            "location": "explanation L100",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "the June\n  2026 CDC MMWR scenario projections",
+            "location": "explanation L123",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Chowell, Tariq & Hyman, *BMC Medicine* 2019;17:164",
+            "location": "explanation L128",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Roosa et al., *J R Soc Interface* 2020;17:20200447",
+            "location": "explanation L129",
+            "use": "implemented"
+          },
+          {
+            "citation": "Worden et al., *PLoS NTD* 2019;13(8):e0007512",
+            "location": "explanation L130",
+            "use": "implemented"
+          }
+        ]
+      },
+      "metric": "cases",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "evidence": {
+        "central_method": "\"LEVEL = math.exp(acc / tot)\" (code block 49 L3469); \"return lam * (math.exp(r * dweeks) - 1.0) / r\" (code block 49 L3500); \"_r   *= PHI ** dw\" (code block 49 L3514); \"v = np.maximum.accumulate(np.percentile(sample, QP))\" (code block 49 L3733).",
+        "parameter_selection": "\"LEVEL_LAMBDA = 0.50\" (code block 49 L3203); \"# SUNDAY-ending series.  Pooled over h = 1..4 across 46 scored predictions, an EWMA of\" (code block 49 L3193); \"**A8 raised, 0.25 → 0.30.**\" (explanation L681). ABSENT: original numerical origins for PHI=0.90, its 0.06 sampling sd and inherited artefact continuation probabilities/shrink factors (code block 49 L3224, L3310–3312, L3324–3326, L3565); neither their meanings nor a general judgement-call heading establish those origins.",
+        "uncertainty_methods": "\"All sixteen rows come from **one** simulation of 400,000 joint paths\" (explanation L911); \"target_h = sqrt( 0.50 × recent_h²  +  0.50 × all_h² ) ,  with a minimum step of 0.025\" (explanation L929); \"**A8 raised, 0.25 → 0.30.**\" (explanation L681); \"a9_on = rng.random(n) < g(\"A9_P\", A9_P)\" (code block 49 L3648); \"lvl = g(\"LEVEL\", LEVEL) * np.exp(rng.normal(0.0, g(\"SIGMA_LEVEL\", SIGMA_LEVEL), n))\" (code block 49 L3564).",
+        "computation": "\"No forecast value is typed into any script. Every published number is produced by\" (explanation L173); \"`..._model.py` from named constants\" (explanation L174); \"blk = lam * (np.exp(safe * dw) - 1.0) / safe * g(\"DOW_MULT\", DOW_MULT)[h]\" (code block 49 L3586); \"v = np.maximum.accumulate(np.percentile(sample, QP))\" (code block 49 L3733).",
+        "spatial_information": "\"are used **only** to target the province-specific artefacts A6 (Ituri, 38.5 % of the block)\" (explanation L500); \"A9 carries *further* re-opening\" (explanation L692); \"new_cases[:, h] += a9_sz * (BLOCK_DAYS[h] / 7.0)\" (code block 49 L3651)."
+      },
+      "notes": "All horizons use a national statistical intensity forecast: a geometric EWMA of log counts, estimated/shrunk log growth, block integration, geometric growth damping and joint predictive simulation. Published medians are simulation quantiles after observation/artefact adjustments, rather than directly chosen outputs. Reporting components A2/A5/A9 shift medians above the deterministic path (explanation L754–761); other components are recentered. This is one sampled statistical procedure with observation mechanisms, not a blend of independent central-family forecasts. Known data-derived sources include fitted rates, EWMA weight chosen by backtest, level standard error and scales calibrated to prior forecast errors. Chosen shrink and adjusted event probabilities/sizes have judgemental support. However, the original numerical origins of PHI=0.90, its sampled sd0.06, inherited continuation probabilities/shrink factors and some retained truncation/event limits are undocumented, so parameter_selection remains unclear and confidence low. Named conditional futures (suppression, catch-up, control degradation and further frontier reopening) form a sampled uncertainty mixture; parametric draws and Monte Carlo percentiles establish distributional/simulation labels. Earlier forecasts are explicitly scored and their errors set width targets (explanation L248–259, L928–960), establishing error_calibrated/previous_forecast_scoring. Provincial shares target reporting corrections, without separate province projections (explanation L498–502): spatial_adjustment. A9 explicitly models further geographic reopening (explanation L689–696): spatial_prediction. Reporting adjustments are A1–A7 and A9; A8 models degraded control increasing future transmission (explanation L616–622), establishing context_adjustment. External epiforecasts estimates are a comparison and support A9 (explanation L562–571, L689–696), not an adopted projection. The model docstring specifically attributes damped growth to Roosa (code block49 L3147–3148) and Monte Carlo percentile intervals to Worden (L3149–3150); shown used code applies those procedures (L3514, L3555–3720, L3733). Implemented therefore refers to the attributed damping/interval procedures, not complete reimplementation of either published model. Chowell is cited for a broad sub-epidemic framework but no corresponding wave framework is implemented. Both CDC scenario reports are mentioned as context/search results. Repository-copy provenance is corroborated by the explanation stating this script generated every final value (L173–175, L1131–1132), and the shown formula matches its final described procedure. Earlier stale numeric comments and documented patches do not change the classified method. Cumulative values sum each simulated path before taking marginal quantiles."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "central_method": "statistical_model",
+      "central_method_other": [],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "scenario",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "confidence": "low",
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment",
+          "spatial_prediction"
+        ],
+        "literature": [
+          {
+            "citation": "**US CDC Center for Forecasting and Outbreak Analytics**, *Scenario assessment: 2026\n  Ebola disease outbreak caused by Bundibugyo virus in the DRC*,",
+            "location": "explanation L100",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "the June\n  2026 CDC MMWR scenario projections",
+            "location": "explanation L123",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Chowell, Tariq & Hyman, *BMC Medicine* 2019;17:164",
+            "location": "explanation L128",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Roosa et al., *J R Soc Interface* 2020;17:20200447",
+            "location": "explanation L129",
+            "use": "implemented"
+          },
+          {
+            "citation": "Worden et al., *PLoS NTD* 2019;13(8):e0007512",
+            "location": "explanation L130",
+            "use": "implemented"
+          }
+        ]
+      },
+      "metric": "deaths",
+      "flags": [
+        "reporting_adjustment",
+        "cfr_based_deaths",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "evidence": {
+        "central_method": "\"lagged = lw_cur * weekly_equiv[:, h] + (1.0 - lw_cur) * prev_week\" (code block 49 L3671); \"new_deaths[:, h] = kap * lagged * (BLOCK_DAYS[h] / 7.0)\" (code block 49 L3672); \"prev_week = weekly_equiv[:, h]\" (code block 49 L3673).",
+        "parameter_selection": "\"The **selection rule is unchanged** (lowest rms log error) and picks `mean2`:\" (explanation L802); \"KAPPA_RW_SD = 0.08568 / √2 = 0.06058\" (explanation L866); \"**A8 raised, 0.25 → 0.30.**\" (explanation L681). ABSENT: original origin of the reused SAME_BLOCK_CENTRE_FRACTION=0.40 (explanation L840–842; code block 49 L3391–3393) and upstream PHI/0.06 damping dispersion and continuation constants (L3224, L3310–3312, L3324–3326, L3565).",
+        "uncertainty_methods": "\"All sixteen rows come from **one** simulation of 400,000 joint paths\" (explanation L911); \"target_h = sqrt( 0.50 × recent_h²  +  0.50 × all_h² ) ,  with a minimum step of 0.025\" (explanation L929); \"kap = g(\"KAPPA_BASE\", KAPPA_BASE) * np.exp(rng.normal(0.0, KAPPA_COMMON_SD, n))\" (code block 49 L3661); \"**A8 raised, 0.25 → 0.30.**\" (explanation L681); \"a9_on = rng.random(n) < g(\"A9_P\", A9_P)\" (code block 49 L3648).",
+        "computation": "\"No forecast value is typed into any script. Every published number is produced by\" (explanation L173); \"`..._model.py` from named constants\" (explanation L174); \"new_deaths[:, h] = kap * lagged * (BLOCK_DAYS[h] / 7.0)\" (code block 49 L3672); \"v = np.maximum.accumulate(np.percentile(sample, QP))\" (code block 49 L3733).",
+        "spatial_information": "\"are used **only** to target the province-specific artefacts A6 (Ituri, 38.5 % of the block)\" (explanation L500); \"A9 carries *further* re-opening\" (explanation L692); \"weekly_equiv = new_cases / np.array(BLOCK_DAYS) * 7.0\" (code block 49 L3662); \"lagged = lw_cur * weekly_equiv[:, h] + (1.0 - lw_cur) * prev_week\" (code block 49 L3671)."
+      },
+      "notes": "The death-producing step combines current and previous case intensities using derived lag weights before applying sampled CFR, so central_method is statistical_model under the multi-lag rule, not fixed-lag ratio_extrapolation. All horizons inherit the same national statistical case process and observation scenarios. Known data-derived parameters include the backtest-selected two-week CFR mean, observed community-death share, CFR dispersion/random-walk scale and upstream case fits/error calibration; judgementally adjusted reporting/control probabilities also feed deaths. Required reused same-block treatment-centre fraction0.40 has no documented original numerical origin (explanation L840–842), as do several upstream damping/continuation constants, forcing parameter_selection unclear and low confidence. Final quantiles are computed by the shown joint simulation code and explicitly linked to final use by the explanation (L173–175, L911–917, L1131–1132). Reporting/suppression/catch-up/calendar/reopening scenarios, parametric draws, chosen event inputs and error-calibrated widths are inherited from cases; CFR draws add dispersion. Prior errors determine the common calibrated width target (explanation L928–975); death-specific scored error also supports the chosen CFR churn split (L873–875). CFR materially produces deaths, establishing cfr_based_deaths. Upstream A8 models control degradation (L616–622), and reporting mechanisms alter both paths (code block49 L3674–3689). Provincial information is used to adjust the upstream national forecast, with future frontier reopening A9 feeding death conversion; no province-specific forecast is constructed (explanation L498–502). External model estimates are a comparison/support for A9 (L562–571, L689–696). The specifically attributed Roosa damping and Worden Monte Carlo percentile procedures are implemented in the upstream/final generating code (code block49 L3147–3150, L3514, L3555–3720, L3733); this does not assert complete reimplementation of their published models. Chowell remains broad framework background; CDC scenario reports are context/search mentions. Cumulative death values sum simulated weekly values before marginal quantiles."
+    }
+  ]
+}

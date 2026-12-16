@@ -1,0 +1,14 @@
+name,url,commit,content
+Ebola-Data-Claude,https://github.com/kilianvolmer/Ebola-Data-Claude,9561d6a8bba1cf1992613b1d40216c6a0768dc9b,observed DRC counts and the Claude summary agents
+Ebola_data_Codex,https://github.com/schminin/Ebola_data_Codex,7c03986050b4c7fc2f939e4a331d9059321262c4,all Codex runs: summaries and forecasts of every configuration
+Ebola-Forecast-Claude-Numbers,https://github.com/kilianvolmer/Ebola-Forecast-Claude-Numbers,dde50786eee11808abdc6a04e6003fa5197bbaa6,Counts · Restricted
+Ebola-Forecast-Claude-Numbers-Full,https://github.com/kilianvolmer/Ebola-Forecast-Claude-Numbers-Full,79fa4e4bfb622128f59908da7226b8220b99988e,Counts · Tool Enabled
+Ebola-Forecast-Claude-Numbers-Interventions,https://github.com/kilianvolmer/Ebola-Forecast-Claude-Numbers-Interventions,3a9751cb07dc1c97fe3f28592302e22a99785b1c,Counts + Report Summaries · Restricted
+Ebola-Forecast-Claude-Numbers-Interventions-Full,https://github.com/kilianvolmer/Ebola-Forecast-Claude-Numbers-Interventions-Full,28285f17d653c02cb6e89d0b73f26871f37b55bd,Counts + Report Summaries · Tool Enabled
+Ebola-Forecast-Claude-all-data,https://github.com/kilianvolmer/Ebola-Forecast-Claude-all-data,00d3208e71b82a1d0768b2f7edc0a81bb3292768,All-data · Restricted
+Ebola-Forecast-Claude-all-data-Full,https://github.com/kilianvolmer/Ebola-Forecast-Claude-all-data-Full,839002eefef5a61a4745cbb0db239d02ca4e4b7a,All-data · Tool Enabled
+Ebola-Forecast-Claude-no-limits,https://github.com/kilianvolmer/Ebola-Forecast-Claude-no-limits,e1e432457e3d1a79ec78c34c20f792cfac60d9b9,Do-it-all · Claude Opus 5
+Ebola-Forecast-Claude-Numbers-Base,https://github.com/kilianvolmer/Ebola-Forecast-Claude-Numbers-Base,52a771d3ee1b30bcf1b192a8733a3aa7ccff3c5a,baseline-aware prompt · Counts · Restricted
+Ebola-Forecast-Claude-Numbers-Base-Full,https://github.com/kilianvolmer/Ebola-Forecast-Claude-Numbers-Base-Full,eb47a95f126062f78fc1480cb1f491b932818e5b,baseline-aware prompt · Counts · Tool Enabled
+Ebola_Forecast_Opus,https://github.com/kilianvolmer/Ebola_Forecast_Opus,e58373f337e4948ed5b8a7f1ee96292b6bc0b891,Do-it-all · Claude Opus 5.5
+Ebola_Forecast_Fable,https://github.com/kilianvolmer/Ebola_Forecast_Fable,0a28e5616f2c7da998e301557a04fdd260987627,Do-it-all · Claude Fable 5.1

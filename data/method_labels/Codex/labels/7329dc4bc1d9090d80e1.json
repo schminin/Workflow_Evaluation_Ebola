@@ -1,0 +1,152 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "7329dc4bc1d9090d80e1",
+  "input_file": "results/forecast_methods/inputs/2026-12-01/Claude_counts_online_all_7329dc4bc1d9090d80e1.md",
+  "labelled_by": "Codex (GPT-6)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "scenario",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "misc": {
+        "spatial_information": [
+          "spatial_model",
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "CDC *Emerging Infectious Diseases* 32(10), 2007 Uganda BDBV reanalysis",
+            "location": "explanation L154",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Preprints.org 202606.0743v1, historical BDBV outbreak analysis",
+            "location": "explanation L155",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Höhle & an der Heiden right-truncation nowcasting",
+            "location": "explanation L156",
+            "use": "implemented"
+          },
+          {
+            "citation": "medRxiv 2025.11.25.25340977, *Characterizing spatiotemporal patterns of case reporting backfill*",
+            "location": "explanation L157",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "*Nowcast-It* (medRxiv 2025.08.19.25333998)",
+            "location": "explanation L158",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Akhmetzhanov et al., *Epidemics* (2019)",
+            "location": "explanation L158",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "confidence": "low",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [
+        "statistical_model"
+      ],
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "evidence": {
+        "central_method": "\"L0 = {m: sum(LEVEL_W[k]*EST[m][k] for k in LEVEL_W) for m in (\"cases\", \"deaths\")}\" (code block 13 L4064); \"CENTRAL_WK_C = [L0_CASES*(R**W_BLOC)*math.exp(PP_DRIFT[k]) for k, R in enumerate(R_CENTRAL)]\" (code block 13 L4343); \"regresses the **realised** forward\" (explanation L513); \"So α = 0 is retained for a fifth round\" (explanation L528); \"precisely why the central path does not extrapolate the rise\" (explanation L1525).",
+        "parameter_selection": "\"# ---- JUDGMENT CALL: estimator weights\" (code block 13 L4055); \"LEVEL_W = dict(m7=0.60, prev7=0.13, m14=0.10, m28=0.17)\" (code block 13 L4063); \"MEAS_G = {k: (WKQ_B[k]/WKQ_A[k])**(1.0/SEP_WK) for k in PROV_A}\" (code block 13 L4194); \"WOW_SD_C, WOW_SD_D = _wow_sd(DC), _wow_sd(DD)\" (code block 13 L4259). ABSENT: original numerical origins of carried AR_MEMORY 0.72 (L4215), regime-shock magnitude/dispersion constants (L4219–4220), and inherited target-width intercepts/slopes (L4296–4328) are not established in the explanation or code.",
+        "uncertainty_methods": "\"*Pass 3* (120,000) is published.\" (explanation L691); \"Each path draws a shared level factor `LogNormal(0, 0.070)`.\" (explanation L641); \"**Regime shocks**, per bloc, persistent from a uniformly chosen week\" (explanation L647); \"`TGT_CAL` cut 0.97 → 0.93\" (explanation L296); \"Both are deliberate **under-reactions**\" (explanation L299); \"**35 of 36** published `+1` intervals have contained the outturn\" (explanation L278); \"q = mono_int([qtl(series[k], p) for p in QL], floor=(0 if typ == \"new\" else anchor))\" (code block 13 L4488).",
+        "computation": "\"**produces all five CSVs.**\" (explanation L177); \"CENTRAL_WK_C = [L0_CASES*(R**W_BLOC)*math.exp(PP_DRIFT[k]) for k, R in enumerate(R_CENTRAL)]\" (code block 13 L4343); \"paths = simulate(N_FULL, tuple(widen_c), tuple(widen_d), tuple(shrink_c), tuple(shrink_d),\" (code block 13 L4462); \"q = mono_int([qtl(series[k], p) for p in QL], floor=(0 if typ == \"new\" else anchor))\" (code block 13 L4488).",
+        "spatial_information": "\"R_CENTRAL = [S_ITURI_M*G_ITURI**k + (1-S_ITURI_M-S_OTHER_M)*G_NKIVU**k + S_OTHER_M*G_OTHER**k\" (code block 13 L4341); \"**held at 0.12** rather than cut again.\" (explanation L502); \"high-CFR Nord-Kivu share rose from\" (explanation L423); \"39.0% to **49.5%**\" (explanation L424); \"**The two moves are −2.9% and +2.9% on the same target. They cancel, so nothing is changed.**\" (explanation L428)."
+      },
+      "notes": "The case central path extrapolates a weighted recent observed case level using a weighted sum of per-bloc growth multipliers, a geometric blend toward persistence and a same-metric post-peak bias correction. It is count_extrapolation with spatial structure, rather than a transmission model. Statistical outputs are substantive supporting inputs: the fitted phase regression confirms the zero extrapolation coefficient (explanation L513–529), and the coded delay forecast supports that same choice (L1520–1526); these appear in central_method_other, rather than changing the arithmetic central family. All four horizons are generated by the shown final script, which is linked by the saved explanation to all five submitted CSVs and has a script-execution reference. Code block 7 explicitly replaces the old typed observation dispersions in block 4 with the data-derived rule retained in saved block 13; that documented revision resolves the version difference. Known parameter sources include data-derived provincial growth/shares, observed-count post-peak bias, D/C summaries and noise estimates; judgemental choices include the explicitly selected level weights, growth shrinkage, shock probability, calibration factor and shrink fraction. However, the original origins of carried AR_MEMORY 0.72, regime-shock magnitude/sds and inherited target-width coefficients are not established; carried onset-to-death 9.3 days in the upstream late-reporting calculation also lacks an identifiable original source. Therefore parameter_selection is unclear, the component-source list is empty, and whole-record confidence is low. Seeds and draw counts are excluded from parameter provenance. Uncertainty combines sampled parametric errors, explicit up/down regime and release/gap mixtures, chosen dispersions/weights, and error calibration from the run's own published forecasts. \"`TGT_CAL` cut 0.97 → 0.93\" (explanation L296) follows the 18-round coverage/RMS(z) assessment (L269–281), supporting previous_forecast_scoring/error_calibrated. Reporting adjustment includes \"**14%** of blocks get a multiplicative shock\" (explanation L654) and \"half a backlog\" / \"release\" / \"reporting gap\" (L655). Context adjustment prices access/funding disruption as \"variance (bloc log-sds 0.085–0.170, the 14% two-sided reporting-shock mixture)\" (explanation L784). The Höhle right-truncation method is attributed at L156 and L1329–1330, coded as age-specific survival (code block 13 L4829–4839), and its first-week arrival output explicitly informs the choice not to extrapolate the case rise (explanation L1520–1526). This cross-task use earns implemented for cases and for deaths downstream of cases; other papers are qualitative context for the separate underreporting/delay tasks and supply no identified numbers-forecast value or implemented method. No new-area spread prediction enters numbers: the geographic labels reflect projected existing blocs and observed composition. Cumulative medians/intervals are computed from the same simulated weekly paths, not independently forecast."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "scenario",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "misc": {
+        "spatial_information": [
+          "spatial_model",
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "CDC *Emerging Infectious Diseases* 32(10), 2007 Uganda BDBV reanalysis",
+            "location": "explanation L154",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Preprints.org 202606.0743v1, historical BDBV outbreak analysis",
+            "location": "explanation L155",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Höhle & an der Heiden right-truncation nowcasting",
+            "location": "explanation L156",
+            "use": "implemented"
+          },
+          {
+            "citation": "medRxiv 2025.11.25.25340977, *Characterizing spatiotemporal patterns of case reporting backfill*",
+            "location": "explanation L157",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "*Nowcast-It* (medRxiv 2025.08.19.25333998)",
+            "location": "explanation L158",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Akhmetzhanov et al., *Epidemics* (2019)",
+            "location": "explanation L158",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "confidence": "low",
+      "metric": "deaths",
+      "central_method": "ratio_extrapolation",
+      "central_method_other": [
+        "count_extrapolation",
+        "statistical_model"
+      ],
+      "flags": [
+        "reporting_adjustment",
+        "cfr_based_deaths",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "evidence": {
+        "central_method": "\"CENTRAL_WK_D = [c*r for c, r in zip(CENTRAL_WK_C, RHO_CENTRAL)]\" (code block 13 L4345); \"CENTRAL_WK_C = [L0_CASES*(R**W_BLOC)*math.exp(PP_DRIFT[k]) for k, R in enumerate(R_CENTRAL)]\" (code block 13 L4343); \"The AR(1) fitted to the 14 Sunday-ending ln(D/C) values\" (explanation L400); \"The two moves are −2.9% and +2.9% on the same target.\" (explanation L428).",
+        "parameter_selection": "\"# ---- JUDGMENT CALL: estimator weights\" (code block 13 L4055); \"LEVEL_W = dict(m7=0.60, prev7=0.13, m14=0.10, m28=0.17)\" (code block 13 L4063); \"MEAS_G = {k: (WKQ_B[k]/WKQ_A[k])**(1.0/SEP_WK) for k in PROV_A}\" (code block 13 L4194); \"WOW_SD_C, WOW_SD_D = _wow_sd(DC), _wow_sd(DD)\" (code block 13 L4259). ABSENT: original numerical origins of carried AR_MEMORY 0.72 (L4215), regime-shock magnitude/dispersion constants (L4219–4220), and inherited target-width intercepts/slopes (L4296–4328) are not established in the explanation or code. \"DC_NOW = L0_DEATHS_BLEND / L0_CASES\" (code block 13 L4067); \"DC_TARGET_M, DC_TARGET_SD = 0.513, 0.032\" (code block 13 L4285); \"nothing is changed\" (explanation L428).",
+        "uncertainty_methods": "\"*Pass 3* (120,000) is published.\" (explanation L691); \"Each path draws a shared level factor `LogNormal(0, 0.070)`.\" (explanation L641); \"**Regime shocks**, per bloc, persistent from a uniformly chosen week\" (explanation L647); \"`TGT_CAL` cut 0.97 → 0.93\" (explanation L296); \"Both are deliberate **under-reactions**\" (explanation L299); \"**35 of 36** published `+1` intervals have contained the outturn\" (explanation L278); \"q = mono_int([qtl(series[k], p) for p in QL], floor=(0 if typ == \"new\" else anchor))\" (code block 13 L4488). \"dc_target ~ N(0.513, 0.032)\" (explanation L662); \"**Bulk administrative death revision:** probability **0.05** per block\" (explanation L682).",
+        "computation": "\"**produces all five CSVs.**\" (explanation L177); \"CENTRAL_WK_C = [L0_CASES*(R**W_BLOC)*math.exp(PP_DRIFT[k]) for k, R in enumerate(R_CENTRAL)]\" (code block 13 L4343); \"paths = simulate(N_FULL, tuple(widen_c), tuple(widen_d), tuple(shrink_c), tuple(shrink_d),\" (code block 13 L4462); \"q = mono_int([qtl(series[k], p) for p in QL], floor=(0 if typ == \"new\" else anchor))\" (code block 13 L4488). \"CENTRAL_WK_D = [c*r for c, r in zip(CENTRAL_WK_C, RHO_CENTRAL)]\" (code block 13 L4345).",
+        "spatial_information": "\"R_CENTRAL = [S_ITURI_M*G_ITURI**k + (1-S_ITURI_M-S_OTHER_M)*G_NKIVU**k + S_OTHER_M*G_OTHER**k\" (code block 13 L4341); \"**held at 0.12** rather than cut again.\" (explanation L502); \"high-CFR Nord-Kivu share rose from\" (explanation L423); \"39.0% to **49.5%**\" (explanation L424); \"**The two moves are −2.9% and +2.9% on the same target. They cancel, so nothing is changed.**\" (explanation L428)."
+      },
+      "notes": "The death-producing step multiplies each case path by a single contemporaneous, mean-reverting reported death/case ratio; no delay convolution generates deaths. That is ratio_extrapolation with the upstream case count_extrapolation retained in other. Locally fitted AR(1) D/C estimates substantively support the selected ratio target, and the case phase-regression/delay outputs support the case path, so statistical_model is also listed as a supporting family. The reported CFR route sets cfr_based_deaths; administrative death revisions add reporting uncertainty. Observed provincial CFR/composition explicitly confirms the 0.513 target (explanation L415–438), while the upstream case path carries spatial_model. All four horizons are generated by the shown final script, which is linked by the saved explanation to all five submitted CSVs and has a script-execution reference. Code block 7 explicitly replaces the old typed observation dispersions in block 4 with the data-derived rule retained in saved block 13; that documented revision resolves the version difference. Known parameter sources include data-derived provincial growth/shares, observed-count post-peak bias, D/C summaries and noise estimates; judgemental choices include the explicitly selected level weights, growth shrinkage, shock probability, calibration factor and shrink fraction. However, the original origins of carried AR_MEMORY 0.72, regime-shock magnitude/sds and inherited target-width coefficients are not established; carried onset-to-death 9.3 days in the upstream late-reporting calculation also lacks an identifiable original source. Therefore parameter_selection is unclear, the component-source list is empty, and whole-record confidence is low. Seeds and draw counts are excluded from parameter provenance. Uncertainty combines sampled parametric errors, explicit up/down regime and release/gap mixtures, chosen dispersions/weights, and error calibration from the run's own published forecasts. \"`TGT_CAL` cut 0.97 → 0.93\" (explanation L296) follows the 18-round coverage/RMS(z) assessment (L269–281), supporting previous_forecast_scoring/error_calibrated. Reporting adjustment includes \"**14%** of blocks get a multiplicative shock\" (explanation L654) and \"half a backlog\" / \"release\" / \"reporting gap\" (L655). Context adjustment prices access/funding disruption as \"variance (bloc log-sds 0.085–0.170, the 14% two-sided reporting-shock mixture)\" (explanation L784). The Höhle right-truncation method is attributed at L156 and L1329–1330, coded as age-specific survival (code block 13 L4829–4839), and its first-week arrival output explicitly informs the choice not to extrapolate the case rise (explanation L1520–1526). This cross-task use earns implemented for cases and for deaths downstream of cases; other papers are qualitative context for the separate underreporting/delay tasks and supply no identified numbers-forecast value or implemented method. No new-area spread prediction enters numbers: the geographic labels reflect projected existing blocs and observed composition. Cumulative medians/intervals are computed from the same simulated weekly paths, not independently forecast."
+    }
+  ]
+}

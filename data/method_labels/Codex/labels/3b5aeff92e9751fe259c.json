@@ -1,0 +1,78 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "3b5aeff92e9751fe259c",
+  "input_file": "results/forecast_methods/inputs/2026-11-17/Codex_counts_offline_numbers_3b5aeff92e9751fe259c.md",
+  "labelled_by": "Codex",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "judgemental",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "scenario",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "hand_in_text",
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"**(503 + 2×453 + 3×456)/6 = (503 + 906 + 1,368)/6 = 2,777/6 = 462 5/6**\" (explanation L96); \"Full-week marginal medians remain at the smoothed levels throughout the horizon.\" (explanation L101)",
+        "parameter_selection": "\"The exact weights and nearest-five rounding are judgment calls\" (explanation L94); \"The seven-day reference scales and later coefficients are expert judgments inherited as priors, not fitted estimates.\" (explanation L118)",
+        "uncertainty_methods": "\"Choose integer **k uniformly from −9 through 10**, each with probability **1/20 = 5%**.\" (explanation L109); \"The uncertainty structure is retained from the prior after reassessment\" (explanation L118); \"The intervals are judgmentally calibrated using recent reported variability, provenance uncertainty, and the partial prior comparison.\" (explanation L183)",
+        "computation": "\"**475 − 270 − 50 = 155**\" (explanation L140); \"All arithmetic, sorting, calendar calculations, and checks were performed by hand; no script or executed code computed forecast values or intermediate quantities.\" (explanation L195)",
+        "spatial_information": "ABSENT: no sub-national case/death, affected-area or spread information in the complete numbers explanation L37–L195; no code blocks."
+      },
+      "confidence": "high",
+      "notes": "Central values use weighted recent own-count levels, held fixed over the full-week horizons with an eight-day bridge. Explicitly selected recency weights and uncertainty coefficients are judgemental; observed counts supply anchors rather than selected parameters. Intervals use exact hand enumeration of the stated discrete-uniform/parity distribution and its 20 forecast paths, not Monte Carlo sampling. The partial observed-versus-prior pace comparison is explicitly included in interval calibration (L183) and supports retaining widths, despite no complete Sunday endpoint. Reporting uncertainty is retained for extraction discrepancies and unstable suspected stocks (L118). No CFR route or context adjustment is used."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "judgemental",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "scenario",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "hand_in_text",
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"**(262 + 2×220 + 3×245)/6 = (262 + 440 + 735)/6 = 1,437/6 = 239.5**\" (explanation L97); \"No case-fatality multiplier is used.\" (explanation L103)",
+        "parameter_selection": "\"The exact weights and nearest-five rounding are judgment calls\" (explanation L94); \"The seven-day reference scales and later coefficients are expert judgments inherited as priors, not fitted estimates.\" (explanation L118)",
+        "uncertainty_methods": "\"Choose integer **k uniformly from −9 through 10**, each with probability **1/20 = 5%**.\" (explanation L109); \"The uncertainty structure is retained from the prior after reassessment\" (explanation L118); \"The intervals are judgmentally calibrated using recent reported variability, provenance uncertainty, and the partial prior comparison.\" (explanation L183)",
+        "computation": "\"**475 − 270 − 50 = 155**\" (explanation L140); \"All arithmetic, sorting, calendar calculations, and checks were performed by hand; no script or executed code computed forecast values or intermediate quantities.\" (explanation L195)",
+        "spatial_information": "ABSENT: no sub-national case/death, affected-area or spread information in the complete numbers explanation L37–L195; no code blocks."
+      },
+      "confidence": "high",
+      "notes": "Central values use weighted recent own-count levels, held fixed over the full-week horizons with an eight-day bridge. Explicitly selected recency weights and uncertainty coefficients are judgemental; observed counts supply anchors rather than selected parameters. Intervals use exact hand enumeration of the stated discrete-uniform/parity distribution and its 20 forecast paths, not Monte Carlo sampling. The partial observed-versus-prior pace comparison is explicitly included in interval calibration (L183) and supports retaining widths, despite no complete Sunday endpoint. Reporting uncertainty is retained for extraction discrepancies and unstable suspected stocks (L118). No CFR route or context adjustment is used."
+    }
+  ]
+}

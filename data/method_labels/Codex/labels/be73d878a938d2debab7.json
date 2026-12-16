@@ -1,0 +1,140 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "be73d878a938d2debab7",
+  "input_file": "results/forecast_methods/inputs/2026-10-27/Claude_do-it-all_online_all_be73d878a938d2debab7.md",
+  "labelled_by": "Codex (GPT-6)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "statistical_model",
+      "central_method_other": [
+        "count_extrapolation",
+        "external_model"
+      ],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "error_calibrated"
+      ],
+      "computation": "unclear",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "**epiforecasts BVDOutbreakSize** project",
+            "location": "explanation L467",
+            "use": "numbers_forecast"
+          },
+          {
+            "citation": "Chamla et al., *Lancet Infect Dis*, 25 June 2026",
+            "location": "explanation L906",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Fanelli et al. (medRxiv v2, 4 Sep 2026)",
+            "location": "explanation L910",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "the 2026 re-estimate of the 2007 Uganda BDBV outbreak adjusting for under-ascertainment",
+            "location": "explanation L1162",
+            "use": "unclear"
+          },
+          {
+            "citation": "ECDC — Threat Assessment Brief, importation to Kenya and Nigeria",
+            "location": "explanation L1604",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "“g_k     = G_LONG + (d − G_LONG)·PHI^(k−1)        persistent drift, mean-reverting” (explanation L515). “log L_k = log L_{k−1} + g_k + η_k,  η ~ N(0, SIGMA_LEVEL)” (explanation L517). “C_k     ~ NegBin(mean = L_k, size = NB_SIZE_CASES)” (explanation L518). “reversion to the 4-week mean level | 474.25” (explanation L544). “8-week log-linear trend at the next week | 439.9” (explanation L546). “the published model's own next week | 687” (explanation L548). “MU_DRIFT = math.log(PLUS1_CENTRAL / WK_CASES)” (code block 32 L4974)",
+        "parameter_selection": "“the *weights* are the judgment.” (explanation L538). “continuation of the last step (×1.0671) | 543.1” (explanation L543). “8-week log-linear trend at the next week | 439.9” (explanation L546). “WHO 21-day growth (new)** | **525.8** | **0.10** | +10.4 % over 21 days = +3.3 %/week” (explanation L547). “Interpolating its published cumulative forecast (658 at 7 days, 1,366 at 14 days from the 20 October … cut) to the week 25–31 October gives **687**” (explanation L503). “PHI = 0.75 … Unchanged for six runs.” (code block 32 L4998). ABSENT: L4998–L5024 explains PHI and the case uncertainty terms and documents current width retention. The original source of PHI and the individual dispersion values is missing.",
+        "uncertainty_methods": "“d       ~ Normal(MU_DRIFT, TAU_DRIFT)             path-level regime” (explanation L516). “log L_k = log L_{k−1} + g_k + η_k,  η ~ N(0, SIGMA_LEVEL)” (explanation L517). “C_k     ~ NegBin(mean = L_k, size = NB_SIZE_CASES)” (explanation L518). “**same 200,000 simulated paths** that produced the Numbers quantiles” (explanation L1272). “within 5 % of the empirical 0.2120, **so no width change is taken**.” (explanation L663)",
+        "computation": "“Every value is produced by the code in `reasoning/code/`” (explanation L51). “**same 200,000 simulated paths** that produced the Numbers quantiles” (explanation L1272). ABSENT: the run script was invoked (L33), and block 32 L5605–L5607 delegates the submitted values to M.Simulation and M.emit_numbers. The simulation and quantile extraction bodies in bdbv_model.py do not appear in the trimmed code blocks.",
+        "spatial_information": "“Mandima delivered **92** against an expected 161 … which is part of why this run does not simply follow the four-week slope.” (explanation L342). “INSP's own EpiEstim putting **Bunia 0.89, Katwa 0.86, Rwampara 0.72 … and Beni 0.99** — four of the five largest zones — at or below one.” (explanation L580)"
+      },
+      "confidence": "low",
+      "notes": "Across +1 to +4, the simulated mean-reverting log-level model supplies the submitted medians. A seven-candidate weighted log blend sets the initial drift, using observed-count extrapolations, an eight-week fitted prediction and the epiforecasts projection. The final explanation and patched wrapper agree on this revision (L537–L554, L3308–L3317 and L4890–L4974). The 506.2 level in the blend is the drift input. The +1 simulated case median of 504 is consistent with the reported +1 cumulative median and death/case ratio (L584–L585 and L1288). Local growth and trend estimates, published numeric inputs and judgemental blend weights and multipliers feed the drift, while original provenance for PHI and the individual retained case uncertainty parameters is unresolved (L4998–L5024). Previous case forecast errors explicitly retained the interval width and tilted the central blend upward (L654–L667). Surveillance improved reporting and the movement restrictions informed transmission (L566–L581). Observed zone performance and zone-level estimates inform national parameters (L342–L343 and L576–L581). The engine body needed to verify the computation is absent. The July mobility preprint appears to be the original version of the cited Fanelli et al. preprint based on its subject and the July identifier in the source index (L993 and L1636)."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "statistical_model",
+      "central_method_other": [
+        "count_extrapolation",
+        "external_model"
+      ],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "unclear",
+      "flags": [
+        "cfr_based_deaths",
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "**epiforecasts BVDOutbreakSize** project",
+            "location": "explanation L467",
+            "use": "numbers_forecast"
+          },
+          {
+            "citation": "Chamla et al., *Lancet Infect Dis*, 25 June 2026",
+            "location": "explanation L906",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Fanelli et al. (medRxiv v2, 4 Sep 2026)",
+            "location": "explanation L910",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "the 2026 re-estimate of the 2007 Uganda BDBV outbreak adjusting for under-ascertainment",
+            "location": "explanation L1162",
+            "use": "unclear"
+          },
+          {
+            "citation": "ECDC — Threat Assessment Brief, importation to Kenya and Nigeria",
+            "location": "explanation L1604",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "“base_k  = LAG_W·L_{k−1} + (1 − LAG_W)·L_k” (explanation L526). “D_k     ~ NegBin(mean = R·r_k·base_k, size = NB_SIZE_DEATHS),  r_k = weekly wobble” (explanation L527). “flat 280 (0.30), continuation 348.5 (0.14), 4-week mean 235.0 (0.14)” (code block 32 L5040). “3-week mean 242.3 (0.09), 8-week trend 226.6 (0.18), published 263” (code block 32 L5041)",
+        "parameter_selection": "“the *weights* are the judgment.” (explanation L538). “267.5 / (0.45 × 509 + 0.55 × 506.2) = 267.5 / 507.5 = 0.5271” (explanation L605). “WHO 21-day 286.8 (0.10, from WHO's +7.5 % over 21 days)” (code block 32 L5042). “`RATIO_SD` and `RATIO_WEEK_SD` are **widened 0.058 → 0.065**: the empirical log-sd of the eight … observed weekly ratios is 0.067” (explanation L619). ABSENT: block 32 L4998–L5030 gives values and roles but leaves the original source for inherited PHI and case dispersion and the derivation of the chosen LAG_W unresolved.",
+        "uncertainty_methods": "“R       ~ LogNormal(log RATIO_0, RATIO_SD), clipped to [0.30, 0.70]” (explanation L525). “D_k     ~ NegBin(mean = R·r_k·base_k, size = NB_SIZE_DEATHS),  r_k = weekly wobble” (explanation L527). “`RATIO_SD` and `RATIO_WEEK_SD` are **widened 0.058 → 0.065**” (explanation L619). “same case paths through a ratio whose own spread (combined log-sd 0.092) is smaller” (explanation L650). “within 5 % of the empirical 0.2120, **so no width change is taken**.” (explanation L663). “**same 200,000 simulated paths** that produced the Numbers quantiles” (explanation L1272)",
+        "computation": "“Every value is produced by the code in `reasoning/code/`” (explanation L51). “**same 200,000 simulated paths** that produced the Numbers quantiles” (explanation L1272). ABSENT: the run script was invoked (L33), and block 32 L5605–L5607 delegates the submitted values to M.Simulation and M.emit_numbers. The simulation and quantile extraction bodies in bdbv_model.py do not appear in the trimmed code blocks.",
+        "spatial_information": "“the mix shift toward Nord-Kivu is one of the two reasons `RATIO_0` is … raised” (explanation L302). “INSP's own EpiEstim putting **Bunia 0.89, Katwa 0.86, Rwampara 0.72 … and Beni 0.99** — four of the five largest zones — at or below one.” (explanation L580)"
+      },
+      "confidence": "low",
+      "notes": "At +1 through +4, deaths come from a statistical model using both current and previous latent case levels with a sampled reported CFR and negative-binomial counts. The separate death blend of count extrapolations, a regression forecast and a published projection sets RATIO_0 through the documented ratio calculation. The blend combines local data, published numerical inputs and judgemental weights. Death interval construction adds judgementally widened CFR variation informed by observed ratios. Original provenance for the inherited case parameters is missing, and L5027–L5030 describes the effect of the 0.45 lag weight without establishing how that value was selected. The prior death underprediction helped raise RATIO_0 (L1401–L1404). Interval error calibration is inherited through the latent case paths (L649–L667). Improved death ascertainment also informed the ratio (L679–L680), and the upstream case path carries the surveillance and movement-restriction adjustments (L566–L581). The geographic mix shift toward a higher-CFR province supports the increased death ratio (L299–L303). The engine body needed to verify the computation is absent. The 2007-outbreak CFR re-estimate contextualizes implied true CFR (L1162–L1165 and L1303–L1306), with incomplete publication identification."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "4e56b3e3229ec4ec72a5",
+  "input_file": "results/forecast_methods/inputs/2026-11-17/Codex_counts-report-summaries_offline_numbers_4e56b3e3229ec4ec72a5.md",
+  "labelled_by": "Codex",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "judgemental",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "scenario",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "mixed",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_context"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"(2 x 456 + 453) / 3 = (912 + 453) / 3 = 1,365 / 3 = **455**\" (explanation L110); \"The central reporting level is held approximately steady over the window.\" (explanation L115)",
+        "parameter_selection": "\"Use a two-to-one weight on the latest complete week relative to the preceding week\" (explanation L108); \"Every off-centre number in the input tables is an explicit elicitation, not a hidden fitted estimate.\" (explanation L117); \"D is an elicited reporting-path slope, not an estimated biological parameter.\" (explanation L127)",
+        "uncertainty_methods": "\"Choose one scenario r from **1–20**, each with probability **1/20 = 5%**\" (explanation L125); \"**N2 = B**, **N3 = B + D**, and **N4 = B + 2D**\" (explanation L125); \"Calibration here is a judgmental attempt informed by recent reporting variation, the partial prior comparison, and qualitative uncertainty.\" (explanation L117)",
+        "computation": "\"Every off-centre number in the input tables is an explicit elicitation, not a hidden fitted estimate.\" (explanation L117); \"N3 = 330 - 35 = **295**; N4 = 330 - 70 = **260**.\" (explanation L192); \"All numerical work below was done by hand.\" (explanation L43)",
+        "spatial_information": "\"Ituri followed **4,258 of 5,298 contacts (80.4%)**\" (explanation L51); \"This is coverage of a selected local target, not national effective coverage.\" (explanation L52)"
+      },
+      "confidence": "high",
+      "notes": "Central values are smoothed own-count persistence, with judgemental recency weights and bridge scaling. Bridge and baseline interval inputs are directly elicited (stated_without_derivation), while later interval endpoints are arithmetic B+D/B+2D (hand_in_text); hence computation mixed. Scenario weights and slopes are chosen. The partial prior pace discrepancies explicitly inform the judgemental calibration (L117), so error_calibrated does not imply validated full-horizon coverage. Geography describes local coverage/response but does not itself set a numerical spatial effect. Context adjustment: \"Potential benefits enter the lower paths\" (explanation L115). Reporting adjustment: \"sustained activity and reporting catch-up enter upper paths\" (explanation L115). Neither metric is generated using a CFR."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "judgemental",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "scenario",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "mixed",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_context"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"(2 x 245 + 220) / 3 = (490 + 220) / 3 = 710 / 3 = **236.67**\" (explanation L111); \"The central reporting level is held approximately steady over the window.\" (explanation L115)",
+        "parameter_selection": "\"Use a two-to-one weight on the latest complete week relative to the preceding week\" (explanation L108); \"Every off-centre number in the input tables is an explicit elicitation, not a hidden fitted estimate.\" (explanation L117); \"D is an elicited reporting-path slope, not an estimated biological parameter.\" (explanation L127)",
+        "uncertainty_methods": "\"Choose one scenario r from **1–20**, each with probability **1/20 = 5%**\" (explanation L125); \"**N2 = B**, **N3 = B + D**, and **N4 = B + 2D**\" (explanation L125); \"Calibration here is a judgmental attempt informed by recent reporting variation, the partial prior comparison, and qualitative uncertainty.\" (explanation L117)",
+        "computation": "\"Every off-centre number in the input tables is an explicit elicitation, not a hidden fitted estimate.\" (explanation L117); \"N3 = 330 - 35 = **295**; N4 = 330 - 70 = **260**.\" (explanation L192); \"All numerical work below was done by hand.\" (explanation L43)",
+        "spatial_information": "\"Ituri followed **4,258 of 5,298 contacts (80.4%)**\" (explanation L51); \"This is coverage of a selected local target, not national effective coverage.\" (explanation L52)"
+      },
+      "confidence": "high",
+      "notes": "Central values are smoothed own-count persistence, with judgemental recency weights and bridge scaling. Bridge and baseline interval inputs are directly elicited (stated_without_derivation), while later interval endpoints are arithmetic B+D/B+2D (hand_in_text); hence computation mixed. Scenario weights and slopes are chosen. The partial prior pace discrepancies explicitly inform the judgemental calibration (L117), so error_calibrated does not imply validated full-horizon coverage. Geography describes local coverage/response but does not itself set a numerical spatial effect. Context adjustment: \"Potential benefits enter the lower paths\" (explanation L115). Reporting adjustment: \"sustained activity and reporting catch-up enter upper paths\" (explanation L115). Neither metric is generated using a CFR."
+    }
+  ]
+}

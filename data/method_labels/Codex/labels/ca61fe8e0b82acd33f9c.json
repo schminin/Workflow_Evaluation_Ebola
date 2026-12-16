@@ -1,0 +1,199 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "ca61fe8e0b82acd33f9c",
+  "input_file": "results/forecast_methods/inputs/2026-11-24/Claude_all-data_online_all_ca61fe8e0b82acd33f9c.md",
+  "labelled_by": "GPT-6",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "central_method": "ratio_extrapolation",
+      "central_method_other": [
+        "statistical_model"
+      ],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental",
+        "literature_value"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "code",
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment",
+          "spatial_prediction"
+        ],
+        "literature": [
+          {
+            "citation": "epiforecasts **BVDOutbreakSize** posterior, data as of **2026-11-18**",
+            "location": "explanation L121",
+            "use": "numbers_forecast"
+          },
+          {
+            "citation": "New Microbes and New Infections, 2026-06-12",
+            "location": "explanation L122",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "INRB/INSP zone-invasion model, 2026-07-13",
+            "location": "explanation L122",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Virological.org, INRB Kinshasa-led consortium, posted 2026-10-25 (838 genomes to 2026-10-05)",
+            "location": "explanation L123",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "EClinicalMedicine, 2026-09-03",
+            "location": "explanation L124",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "BMC Infectious Diseases, 2026-07-09",
+            "location": "explanation L125",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "US CDC MMWR, 2026-06-11 (25–50%)",
+            "location": "explanation L125",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "medRxiv decentralised-PCR placement model",
+            "location": "explanation L126",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "US CDC scenario assessment: **Scenario C most likely, moderate confidence**",
+            "location": "explanation L129",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Lancet Infect Dis, 2026-06-25",
+            "location": "explanation L131",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "confidence": "high",
+      "metric": "cases",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "evidence": {
+        "central_method": "\"wc_adj = wc * rep_mult\" (code block 32 L2654); \"mu = math.exp(a + b * t) * E\" (code block 16 L1821); \"log_lam_c = (np.log(L)[:, None] + g_day[:, None] * t + rw\" (code block 32 L2587); \"return [int(round(v)) for v in np.percentile(x, QP)]\" (code block 32 L2679)",
+        "parameter_selection": "\"a negative-binomial log-linear model on the **interval** increments\" (explanation L443); \"**+0.35 %/wk** (+0.0005/day, centre of its 60% CrI −0.010…+0.011/day)\" (explanation L476); \"NAMED JUDGMENT CALLS\" (code block 32 L2429); \"W_BMA            = 0.65,\" (code block 32 L2437); \"GROWTH_SE_INFLATE= 1.30,\" (code block 32 L2443); \"DISRUPT_LOSS_MEAN = 0.060, DISRUPT_LOSS_SD = 0.035,\" (code block 32 L2469)",
+        "uncertainty_methods": "\"b[m1] = rng.normal(b_bma, sd_bma, m1.sum())\" (code block 32 L2566); \"return rng.poisson(lam * g)\" (code block 32 L2608); \"return [int(round(v)) for v in np.percentile(x, QP)]\" (code block 32 L2679); \"b += np.where(rng.random(N) < P[\"P_CONTROL\"], P[\"CONTROL_EFFECT_WK\"], 0.0)\" (code block 32 L2571); \"NAMED JUDGMENT CALLS\" (code block 32 L2429); \"GROWTH_SE_INFLATE= 1.30,\" (code block 32 L2443)",
+        "computation": "\"Produced by `_model.py`, 400 000 paths\" (explanation L438); \"wc_adj = wc * rep_mult\" (code block 32 L2654); \"wd_adj = wd * rep_mult\" (code block 32 L2654); \"return [int(round(v)) for v in np.percentile(x, QP)]\" (code block 32 L2679); \"every CSV value is produced by one of the scripts in §1.4\" (explanation L1469)",
+        "spatial_information": "\"20 of 68 zones out of epidemic status (19 Nov)\" (explanation L486); \"Watsa and Nord-Ubangi new\" (explanation L487); \"What is still ahead is the zone-level closure the response describes\" (explanation L594); \"`CONTROL_EFFECT` prices at 0.50 × 1.4 %/wk.\" (explanation L596)"
+      },
+      "notes": "The forecast-producing script first generates statistical paths from fitted NB log-linear BMA intercepts/slopes, chosen level weights, growth mixtures and random-walk/regime dynamics. It then applies a new downstream reporting multiplier to those existing window forecasts; the codebook therefore makes the final operation ratio_extrapolation, with statistical_model upstream. The external epiforecasts growth estimate is borrowed as a parameter rather than adopting its full forecast, so external_model is not a contributing central family. Parameter sources combine local fitted slopes/dispersion and observed ratios with the identified epiforecasts growth estimate and the explicitly named judgement calls (mixture/level weights, growth shrinkage/inflation, noise scales and reporting-event probabilities/sizes). Weighted control, resurgence, disruption and backlog branches enter the final uncertainty mixture (scenario), alongside parametric sampling and empirical path quantiles. The final catch-up revision is explicitly documented in L251–256 and patched in code block 33 (L2886–2915); its final saved implementation is code block 53 (L4644–4656). Reporting_adjustment follows notification suppression, catch-up and backlog multipliers (L549–574). Context_adjustment follows the transmission control/resurgence effects (L590–598). Previous_forecast_scoring follows the scored error regressions explicitly retaining zero growth shift and motivating the BMA-plus-mixture (L235–242). External_model_reference follows the numerical epiforecasts growth anchor (L476) and independent benchmarks (L680–694). Spatial_adjustment follows observed geographic containment/new foci directly setting CONTROL_EFFECT/RESURGENCE_EFFECT (L486–487); spatial_prediction follows explicitly anticipated zone closures priced into the growth adjustment (L594–596). Province aggregation in the spillover task does not make the national numbers model spatial_model. The epiforecasts estimate report is used numerically for both metrics; other publications are historical benchmarks, qualitative support, diagnostics or inputs only to the separate underreporting/spillover tasks. No publication method is explicitly implemented for the numbers forecast. Prior interval errors do not explicitly set interval widths, so error_calibrated is not assigned."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "central_method": "ratio_extrapolation",
+      "central_method_other": [
+        "statistical_model"
+      ],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental",
+        "literature_value"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "code",
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment",
+          "spatial_prediction"
+        ],
+        "literature": [
+          {
+            "citation": "epiforecasts **BVDOutbreakSize** posterior, data as of **2026-11-18**",
+            "location": "explanation L121",
+            "use": "numbers_forecast"
+          },
+          {
+            "citation": "New Microbes and New Infections, 2026-06-12",
+            "location": "explanation L122",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "INRB/INSP zone-invasion model, 2026-07-13",
+            "location": "explanation L122",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Virological.org, INRB Kinshasa-led consortium, posted 2026-10-25 (838 genomes to 2026-10-05)",
+            "location": "explanation L123",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "EClinicalMedicine, 2026-09-03",
+            "location": "explanation L124",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "BMC Infectious Diseases, 2026-07-09",
+            "location": "explanation L125",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "US CDC MMWR, 2026-06-11 (25–50%)",
+            "location": "explanation L125",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "medRxiv decentralised-PCR placement model",
+            "location": "explanation L126",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "US CDC scenario assessment: **Scenario C most likely, moderate confidence**",
+            "location": "explanation L129",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Lancet Infect Dis, 2026-06-25",
+            "location": "explanation L131",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "confidence": "high",
+      "metric": "deaths",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference",
+        "cfr_based_deaths"
+      ],
+      "evidence": {
+        "central_method": "\"lam_d = lam_c / dowc[None, :] * np.exp(log_rho) * dowd[None, :]\" (code block 32 L2600); \"wd_adj = wd * rep_mult\" (code block 32 L2655); \"wd_adj = wd_adj + harm_add\" (code block 32 L2664); \"mu = math.exp(a + b * t) * E\" (code block 16 L1821)",
+        "parameter_selection": "\"a negative-binomial log-linear model on the **interval** increments\" (explanation L443); \"**+0.35 %/wk** (+0.0005/day, centre of its 60% CrI −0.010…+0.011/day)\" (explanation L476); \"NAMED JUDGMENT CALLS\" (code block 32 L2429); \"W_BMA            = 0.65,\" (code block 32 L2437); \"GROWTH_SE_INFLATE= 1.30,\" (code block 32 L2443); \"DISRUPT_LOSS_MEAN = 0.060, DISRUPT_LOSS_SD = 0.035,\" (code block 32 L2469); \"rho_bar = math.exp(sum(w * math.log(r) for w, r in zip(wts, ratios)) / sum(wts))\" (code block 32 L2533); \"RHO_PHI_LO = 0.35, RHO_PHI_HI = 1.60,\" (code block 32 L2464)",
+        "uncertainty_methods": "\"b[m1] = rng.normal(b_bma, sd_bma, m1.sum())\" (code block 32 L2566); \"return rng.poisson(lam * g)\" (code block 32 L2608); \"return [int(round(v)) for v in np.percentile(x, QP)]\" (code block 32 L2679); \"b += np.where(rng.random(N) < P[\"P_CONTROL\"], P[\"CONTROL_EFFECT_WK\"], 0.0)\" (code block 32 L2571); \"NAMED JUDGMENT CALLS\" (code block 32 L2429); \"GROWTH_SE_INFLATE= 1.30,\" (code block 32 L2443); \"harm_sz = P[\"HARMON_SIZE\"] * np.exp(rng.normal(0.0, P[\"HARMON_LOG_SD\"], N)) * harm_on\" (code block 32 L2659)",
+        "computation": "\"Produced by `_model.py`, 400 000 paths\" (explanation L438); \"wc_adj = wc * rep_mult\" (code block 32 L2654); \"wd_adj = wd * rep_mult\" (code block 32 L2654); \"return [int(round(v)) for v in np.percentile(x, QP)]\" (code block 32 L2679); \"every CSV value is produced by one of the scripts in §1.4\" (explanation L1469)",
+        "spatial_information": "\"20 of 68 zones out of epidemic status (19 Nov)\" (explanation L486); \"Watsa and Nord-Ubangi new\" (explanation L487); \"What is still ahead is the zone-level closure the response describes\" (explanation L594); \"`CONTROL_EFFECT` prices at 0.50 × 1.4 %/wk.\" (explanation L596)"
+      },
+      "notes": "The forecast-producing script first generates statistical paths from fitted NB log-linear BMA intercepts/slopes, chosen level weights, growth mixtures and random-walk/regime dynamics. It then applies a new downstream reporting multiplier to those existing window forecasts; the codebook therefore makes the final operation ratio_extrapolation, with statistical_model upstream. The external epiforecasts growth estimate is borrowed as a parameter rather than adopting its full forecast, so external_model is not a contributing central family. Parameter sources combine local fitted slopes/dispersion and observed ratios with the identified epiforecasts growth estimate and the explicitly named judgement calls (mixture/level weights, growth shrinkage/inflation, noise scales and reporting-event probabilities/sizes). Weighted control, resurgence, disruption and backlog branches enter the final uncertainty mixture (scenario), alongside parametric sampling and empirical path quantiles. The final catch-up revision is explicitly documented in L251–256 and patched in code block 33 (L2886–2915); its final saved implementation is code block 53 (L4644–4656). Reporting_adjustment follows notification suppression, catch-up and backlog multipliers (L549–574). Context_adjustment follows the transmission control/resurgence effects (L590–598). Previous_forecast_scoring follows the scored error regressions explicitly retaining zero growth shift and motivating the BMA-plus-mixture (L235–242). External_model_reference follows the numerical epiforecasts growth anchor (L476) and independent benchmarks (L680–694). Spatial_adjustment follows observed geographic containment/new foci directly setting CONTROL_EFFECT/RESURGENCE_EFFECT (L486–487); spatial_prediction follows explicitly anticipated zone closures priced into the growth adjustment (L594–596). Province aggregation in the spillover task does not make the national numbers model spatial_model. The epiforecasts estimate report is used numerically for both metrics; other publications are historical benchmarks, qualitative support, diagnostics or inputs only to the separate underreporting/spillover tasks. No publication method is explicitly implemented for the numbers forecast. Prior interval errors do not explicitly set interval widths, so error_calibrated is not assigned. Death intensity is the upstream case intensity multiplied by a contemporaneous mean-reverting death/case ratio (code block 32 L2593–2600), then independently sampled with death-specific NB noise and downstream reporting corrections plus the random +314 harmonisation offset. This supports cfr_based_deaths and propagates the case method, parameter provenance, context and spatial effects. Ratio targets are data-derived EWMA/observed ratios, with chosen half-life, reversion/drift distributions and weights; harmonisation magnitude is an observed correction with chosen arrival probability and lognormal spread."
+    }
+  ]
+}

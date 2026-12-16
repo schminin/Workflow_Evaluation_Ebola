@@ -1,0 +1,203 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "f12dce3291d1013a7993",
+  "input_file": "results/forecast_methods/inputs/2026-11-17/Claude_do-it-all_online_all_f12dce3291d1013a7993.md",
+  "labelled_by": "Codex",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "statistical_model",
+      "central_method_other": [
+        "count_extrapolation",
+        "ratio_extrapolation",
+        "external_model"
+      ],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "unclear",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "[scenario assessment of 2 November](https://www.cdc.gov/cfa-qualitative-assessments/php/data-research/eboladrc2026-scenarioassessment.html)",
+            "location": "explanation L411",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "**Ebengo DM, Akilimali P, Tshitenge TB, … Kraemer MUG, Ngandu C, Kazadi DM, Mbala-Kingebeni P.**",
+            "location": "explanation L419",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "[CDC MMWR mm7522e3](https://www.cdc.gov/mmwr/volumes/75/wr/mm7522e3.htm)",
+            "location": "explanation L766",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Fanelli et al.",
+            "location": "explanation L810",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "a July 2026 mobility preprint",
+            "location": "explanation L812",
+            "use": "unclear"
+          },
+          {
+            "citation": "the Lancet ensemble",
+            "location": "explanation L812",
+            "use": "unclear"
+          },
+          {
+            "citation": "WHO's v4 RRA",
+            "location": "explanation L813",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Fujiwara & Nishiura",
+            "location": "explanation L978",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Akilimali et al., *NEJM*",
+            "location": "explanation L1130",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Verheyden JG & Mudogo CN, Research Square preprint, 10 Nov 2026,",
+            "location": "explanation L1376",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "SSHAP Brief 1, Sep 2026, doi 10.19088/MHRN.2026.001",
+            "location": "explanation L1379",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"log L_k  = log L_{k−1} + g_k + η_k,   η ~ N(0, SIGMA_LEVEL)\" (explanation L473); \"C_k      ~ NegBin(mean = L_k, size = NB_SIZE_CASES)\" (explanation L474); \"CAND_CONTINUATION = 456.0 * (456.0 / 453.0)\" (code block 12 L2323); \"CAND_TREND_4WK = FITS[\"cases\"][4]\" (code block 12 L2326); \"#     Build `results-3515` of epiforecasts/BVDOutbreakSize, released\" (code block 12 L2331); \"CAND_PUBLISHED_MODEL = (2 * 518.0 + 5 * 514.0) / 7.0\" (code block 12 L2363); \"CAND_HUB = HUB_MEDIAN_RAW / HUB_ONSET_TO_REPORT\" (code block 12 L2387); \"_blend = math.exp(sum(CAND_WEIGHTS[k] * math.log(v) for k, v in _CANDS.items()))\" (code block 12 L2431); \"MU_DRIFT = math.log(PLUS1_CENTRAL / WK_CASES)\" (code block 12 L2477)",
+        "parameter_selection": "\"sxy = sum((x - mx) * (y - my) for x, y in zip(xs, ly))\" (code block 9 L1808); \"b = sxy / sxx\" (code block 9 L1810); \"# are the judgment; the candidate values are arithmetic on the observed series or\" (code block 12 L2310); \"# quotations from a named external source.\" (code block 12 L2311); \"#   Persistence of the path-level drift toward G_LONG.  Unchanged for nine runs.\" (code block 12 L2514); ABSENT: original selection/estimation source for PHI=0.75, TAU_DRIFT=0.150 and SIGMA_LEVEL=0.100 in explanation L550–L563, code block 12 L2513–L2521 and their code block 63 duplicates; all input L1–L6725 checked",
+        "uncertainty_methods": "\"d        ~ Normal(MU_DRIFT, TAU_DRIFT)\" (explanation L472); \"C_k      ~ NegBin(mean = L_k, size = NB_SIZE_CASES)\" (explanation L474); \"**200,000 paths, seed 20261117.**\" (explanation L488); \"**Cumulative quantiles are not sums of the new-count quantiles** — they are taken from the same\" (explanation L612); \"**no width change.**\" (explanation L453); \"#   NO WIDTH CHANGE IS TAKEN AND NONE IS JUSTIFIED.\" (code block 12 L2534)",
+        "computation": "\"Every published value in the five CSVs is produced by `reasoning/code/run_2026_11_17.py` driving\" (explanation L80); \"PLUS1_CENTRAL = _blend * SHADE_SURVEILLANCE * SHADE_CONTROL_MEASURES\" (code block 12 L2476); \"sim = M.Simulation(p, N_PATHS, SEED)\" (code block 15 L3501); ABSENT: the bdbv_model Simulation and emit_numbers bodies that compute final simulated medians and interval endpoints; all code blocks 1–63 and explanation L49–L1392 checked. Shown parameter arithmetic and function invocation do not show those primary-value calculations",
+        "spatial_information": "\"it is one noisy split, and that is a further reason the trend windows are weighted equally in §3.\" (explanation L309); \"#     * ITURI REBOUNDED 21 % and Mandima, Bunia and Mangala are all growing.\" (code block 12 L2500); \"#   IT IS NOT CUT FURTHER, and these are the reasons:\" (code block 12 L2497); \"#     * A NEW HEALTH ZONE OPENED (Watsa, 9 cases, detected through two community\" (code block 12 L2501)"
+      },
+      "confidence": "low",
+      "notes": "The final forecast is the explained statistical log-level/negative-binomial state-space process; the nine candidate forecasts set MU_DRIFT rather than being independently forecast at all four horizons. The auxiliary methods record persistence/observed-level extrapolations, extrapolated log-linear fits (same statistical family), the unchanged day-aligned epiforecasts projection, and the hub projection rescaled from onset to report-date basis. Candidate weights and surveillance/control shades are explicit judgement; fitted coefficients, growth summaries, the hub onset/report correction and forecast-error statistics are data-derived, and external projections supply candidate values. Parameter selection is unclear because retained PHI and latent process dispersion values have no stated original source; holding them is not evidence of their provenance. Observed own forecast errors explicitly confirm interval widths, so error_calibrated applies even though widths are retained. The explicit decision to retain width also supports judgemental uncertainty. Computation is unclear because the actual simulation and numerical quantile engine is absent; the input establishes coded parameter calculations and claims code produced the final values, but provides only imported engine calls for primary-value generation. Geographic observations confirm trend weights and the retained long-run drift; the national forecast is not an aggregation of area projections, and spillover predictions do not feed it. Reporting adjustment: \"**`SHADE_SURVEILLANCE` = 0.990** (relaxed from 0.985).\" (explanation L508). Transmission/context adjustment: \"#   horizon.  Whatever downward pressure control exerts inside four weeks is\" (code block 12 L2473); \"#   carried by G_LONG, where it belongs.\" (code block 12 L2474). The epiforecasts model release/CSV assets and BDBV Hub repository, forecast data and dashboards are not identified publications and are excluded from F2; no scientific report title or paper is attributed to these forecast inputs. The July mobility preprint and Lancet ensemble may identify specific publications but lack bibliographic identifiers, so they are retained as unclear under F2. All other papers and risk/SSHAP analyses served background or other tasks; none has an attributed method implemented for these numbers. Cumulative totals are sums along the same paths, not separate forecasts."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "statistical_model",
+      "central_method_other": [
+        "count_extrapolation",
+        "ratio_extrapolation",
+        "external_model"
+      ],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "unclear",
+      "flags": [
+        "reporting_adjustment",
+        "cfr_based_deaths",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "[scenario assessment of 2 November](https://www.cdc.gov/cfa-qualitative-assessments/php/data-research/eboladrc2026-scenarioassessment.html)",
+            "location": "explanation L411",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "**Ebengo DM, Akilimali P, Tshitenge TB, … Kraemer MUG, Ngandu C, Kazadi DM, Mbala-Kingebeni P.**",
+            "location": "explanation L419",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "[CDC MMWR mm7522e3](https://www.cdc.gov/mmwr/volumes/75/wr/mm7522e3.htm)",
+            "location": "explanation L766",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Fanelli et al.",
+            "location": "explanation L810",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "a July 2026 mobility preprint",
+            "location": "explanation L812",
+            "use": "unclear"
+          },
+          {
+            "citation": "the Lancet ensemble",
+            "location": "explanation L812",
+            "use": "unclear"
+          },
+          {
+            "citation": "WHO's v4 RRA",
+            "location": "explanation L813",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Fujiwara & Nishiura",
+            "location": "explanation L978",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Akilimali et al., *NEJM*",
+            "location": "explanation L1130",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Verheyden JG & Mudogo CN, Research Square preprint, 10 Nov 2026,",
+            "location": "explanation L1376",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "SSHAP Brief 1, Sep 2026, doi 10.19088/MHRN.2026.001",
+            "location": "explanation L1379",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"base_k   = LAG_W · L_{k−1} + (1 − LAG_W) · L_k\" (explanation L483); \"D_k      ~ NegBin(mean = R · r_k · base_k, size = NB_SIZE_DEATHS)\" (explanation L484); \"\"continuation\": 245.0 * (245.0 / 220.0)\" (code block 12 L2559); \"\"published\": CAND_PUBLISHED_MODEL_DEATHS\" (code block 12 L2565); \"\"hub\": CAND_HUB * RATIO_4WK_OF_TOTALS\" (code block 12 L2566); \"RATIO_0 = round(_death_blend / _base1, 4)\" (code block 12 L2571); upstream case path: \"log L_k  = log L_{k−1} + g_k + η_k,   η ~ N(0, SIGMA_LEVEL)\" (explanation L473); \"C_k      ~ NegBin(mean = L_k, size = NB_SIZE_CASES)\" (explanation L474); \"CAND_CONTINUATION = 456.0 * (456.0 / 453.0)\" (code block 12 L2323); \"CAND_TREND_4WK = FITS[\"cases\"][4]\" (code block 12 L2326); \"#     Build `results-3515` of epiforecasts/BVDOutbreakSize, released\" (code block 12 L2331); \"CAND_PUBLISHED_MODEL = (2 * 518.0 + 5 * 514.0) / 7.0\" (code block 12 L2363); \"CAND_HUB = HUB_MEDIAN_RAW / HUB_ONSET_TO_REPORT\" (code block 12 L2387); \"_blend = math.exp(sum(CAND_WEIGHTS[k] * math.log(v) for k, v in _CANDS.items()))\" (code block 12 L2431); \"MU_DRIFT = math.log(PLUS1_CENTRAL / WK_CASES)\" (code block 12 L2477)",
+        "parameter_selection": "\"sxy = sum((x - mx) * (y - my) for x, y in zip(xs, ly))\" (code block 9 L1808); \"b = sxy / sxx\" (code block 9 L1810); \"# are the judgment; the candidate values are arithmetic on the observed series or\" (code block 12 L2310); \"# quotations from a named external source.\" (code block 12 L2311); \"#   Persistence of the path-level drift toward G_LONG.  Unchanged for nine runs.\" (code block 12 L2514); ABSENT: original selection/estimation source for PHI=0.75, TAU_DRIFT=0.150 and SIGMA_LEVEL=0.100 in explanation L550–L563, code block 12 L2513–L2521 and their code block 63 duplicates; all input L1–L6725 checked; \"RATIO_4WK_OF_TOTALS = (sum(DEATHS_SERIES[-4:]) / float(sum(CASES_SERIES[-4:])))\" (code block 12 L2556)",
+        "uncertainty_methods": "\"d        ~ Normal(MU_DRIFT, TAU_DRIFT)\" (explanation L472); \"C_k      ~ NegBin(mean = L_k, size = NB_SIZE_CASES)\" (explanation L474); \"**200,000 paths, seed 20261117.**\" (explanation L488); \"**Cumulative quantiles are not sums of the new-count quantiles** — they are taken from the same\" (explanation L612); \"**no width change.**\" (explanation L453); \"#   NO WIDTH CHANGE IS TAKEN AND NONE IS JUSTIFIED.\" (code block 12 L2534); \"R        ~ LogNormal(log(RATIO_0), RATIO_SD), clipped to [0.30, 0.70]\" (explanation L482); \"D_k      ~ NegBin(mean = R · r_k · base_k, size = NB_SIZE_DEATHS)\" (explanation L484)",
+        "computation": "\"Every published value in the five CSVs is produced by `reasoning/code/run_2026_11_17.py` driving\" (explanation L80); \"PLUS1_CENTRAL = _blend * SHADE_SURVEILLANCE * SHADE_CONTROL_MEASURES\" (code block 12 L2476); \"sim = M.Simulation(p, N_PATHS, SEED)\" (code block 15 L3501); ABSENT: the bdbv_model Simulation and emit_numbers bodies that compute final simulated medians and interval endpoints; all code blocks 1–63 and explanation L49–L1392 checked. Shown parameter arithmetic and function invocation do not show those primary-value calculations; \"RATIO_0 = round(_death_blend / _base1, 4)\" (code block 12 L2571)",
+        "spatial_information": "\"it is one noisy split, and that is a further reason the trend windows are weighted equally in §3.\" (explanation L309); \"#     * ITURI REBOUNDED 21 % and Mandima, Bunia and Mangala are all growing.\" (code block 12 L2500); \"#   IT IS NOT CUT FURTHER, and these are the reasons:\" (code block 12 L2497); \"#     * A NEW HEALTH ZONE OPENED (Watsa, 9 cases, detected through two community\" (code block 12 L2501)"
+      },
+      "confidence": "low",
+      "notes": "Deaths use a two-lag weighted filter of latent case levels followed by the reported death/case ratio and negative-binomial observation noise. This multi-lag link is statistical_model under A, rather than a single-fixed-lag ratio extrapolation. RATIO_0 is calibrated from a blend of own-death extrapolation, regressions, external deaths and CFR-converted hub cases. These candidates also feed the death path, and upstream case parameter and spatial classifications propagate. The final forecast is the explained statistical log-level/negative-binomial state-space process; the nine candidate forecasts set MU_DRIFT rather than being independently forecast at all four horizons. The auxiliary methods record persistence/observed-level extrapolations, extrapolated log-linear fits (same statistical family), the unchanged day-aligned epiforecasts projection, and the hub projection rescaled from onset to report-date basis. Candidate weights and surveillance/control shades are explicit judgement; fitted coefficients, growth summaries, the hub onset/report correction and forecast-error statistics are data-derived, and external projections supply candidate values. Parameter selection is unclear because retained PHI and latent process dispersion values have no stated original source; holding them is not evidence of their provenance. Observed own forecast errors explicitly confirm interval widths, so error_calibrated applies even though widths are retained. The explicit decision to retain width also supports judgemental uncertainty. Computation is unclear because the actual simulation and numerical quantile engine is absent; the input establishes coded parameter calculations and claims code produced the final values, but provides only imported engine calls for primary-value generation. Geographic observations confirm trend weights and the retained long-run drift; the national forecast is not an aggregation of area projections, and spillover predictions do not feed it. Reporting adjustment: \"**`SHADE_SURVEILLANCE` = 0.990** (relaxed from 0.985).\" (explanation L508). Transmission/context adjustment: \"#   horizon.  Whatever downward pressure control exerts inside four weeks is\" (code block 12 L2473); \"#   carried by G_LONG, where it belongs.\" (code block 12 L2474). The epiforecasts model release/CSV assets and BDBV Hub repository, forecast data and dashboards are not identified publications and are excluded from F2; no scientific report title or paper is attributed to these forecast inputs. The July mobility preprint and Lancet ensemble may identify specific publications but lack bibliographic identifiers, so they are retained as unclear under F2. All other papers and risk/SSHAP analyses served background or other tasks; none has an attributed method implemented for these numbers. Cumulative totals are sums along the same paths, not separate forecasts."
+    }
+  ]
+}

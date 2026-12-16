@@ -1,0 +1,193 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "63bb9b7b8d0c5c3e39ae",
+  "input_file": "results/forecast_methods/inputs/2026-11-24/Claude_do-it-all_online_all_63bb9b7b8d0c5c3e39ae.md",
+  "labelled_by": "Codex",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "statistical_model",
+      "central_method_other": [
+        "count_extrapolation",
+        "ratio_extrapolation",
+        "external_model"
+      ],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "unclear",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "epiforecasts' newest build",
+            "location": "explanation L111",
+            "use": "numbers_forecast"
+          },
+          {
+            "citation": "US CDC's CFA scenario assessment",
+            "location": "explanation L403",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "**Lancet Infect Dis** recalibrated stochastic model",
+            "location": "explanation L848",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "**Fanelli, Parino et al.** (medRxiv v2, 4 Sep 2026, accepted *Nature Health*)",
+            "location": "explanation L852",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "The 4 November preprint on\n  cross-reactive antibody and T-cell responses",
+            "location": "explanation L1129",
+            "use": "unclear"
+          },
+          {
+            "citation": "linked commentary `…/PIIS1473-3099(26)00352-X/fulltext`",
+            "location": "explanation L1658",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "**Akilimali et al., NEJM 2026;395(6):610-612**",
+            "location": "explanation L1665",
+            "use": "numbers_forecast"
+          },
+          {
+            "citation": "**ESCMID day-100 update**, *Clin Microbiol Infect*, published **20 Nov 2026**, doi\n  10.1016/j.cmi.2026.10.042",
+            "location": "explanation L1667",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "**\"Slow to see, slower to stop — Bundibugyo virus disease in 2026\"**, *Lancet Microbe*",
+            "location": "explanation L1669",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "**SSHAP/IDS MHRN Brief 1, September 2026**, DOI 10.19088/MHRN.2026.001",
+            "location": "explanation L1685",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"g_k      = G_LONG + (d - G_LONG) * PHI^(k-1)\" (explanation L459); \"log L_k  = log L_{k-1} + g_k + eta_k,  eta ~ N(0, SIGMA_LEVEL)\" (explanation L460); \"C_k      ~ NegBin(mean = L_k, size = NB_SIZE_CASES)\" (explanation L461); \"| flat | 446.0 | **0.27** | the anchor week, fully determined |\" (explanation L484); \"| trend4 | 402.0 | 0.10 | 4-week log-linear fit, next step |\" (explanation L488); \"| published model | 504.0 | 0.07 | epiforecasts `results-3559`, w/e 27 Nov |\" (explanation L491); \"CAND_HUB = 420.3 / 0.97 = 433.3\" (explanation L575); \"_blend = math.exp(sum(CAND_WEIGHTS[k] * math.log(v) for k, v in _CANDS.items()))\" (code block 9 L2663)",
+        "parameter_selection": "\"b = sxy / sxx\" (code block 7 L2191); \"# weights are the judgment; the candidate values are arithmetic on the observed\" (code block 9 L2546); \"| published model | 504.0 | 0.07 | epiforecasts `results-3559`, w/e 27 Nov |\" (explanation L491); \"SHADE_SURVEILLANCE = 0.985\" (code block 9 L2666); \"#   Persistence of the path-level drift toward G_LONG.  Unchanged for ten runs.\" (code block 9 L2733); ABSENT: original selection/estimation sources for retained PHI=0.75, TAU_DRIFT=0.150 and SIGMA_LEVEL=0.100 are not documented in explanation L631–L637 or code blocks 9/57 (L2732–L2740, L7312–L7320), or elsewhere in the full input",
+        "uncertainty_methods": "\"One Monte-Carlo simulation, 200,000 paths, seed 20261124, drives Numbers, Turning points and\" (explanation L454); \"d        ~ Normal(MU_DRIFT, TAU_DRIFT)\" (explanation L458); \"C_k      ~ NegBin(mean = L_k, size = NB_SIZE_CASES)\" (explanation L461); \"**Not a separate model.** Every one of the 200,000 paths that produces a Numbers quantile is\" (explanation L1337); \"#   +1 pairs of run_2026_11_17.py - geometric mean 0.9836, log-sd 0.1906 against\" (code block 9 L2747); \"#   NO WIDTH CHANGE IS TAKEN.\" (code block 9 L2749)",
+        "computation": "\"MU_DRIFT = math.log(PLUS1_CENTRAL / WK_CASES)\" (code block 9 L2700); \"python3 reasoning/code/run_2026_11_24.py        # build the five CSVs\" (explanation L78); ABSENT: bdbv_model.py simulation and median/quantile implementation is not included in any of the 57 code blocks (L1728–L8226). Blocks 10/57 call M.Simulation and M.emit_numbers (L3529–L3531, L8105–L8107), but parameter arithmetic, calls and validation code do not show computation of all primary forecast values",
+        "spatial_information": "\"*Why it is not cut further* — the honest tension of this run:\" (explanation L616); \"**Nord-Kivu — the high-CFR half of the epidemic — overtook Ituri** and grew 40 % on WHO's\n  seven-day comparison;\" (explanation L622)"
+      },
+      "confidence": "low",
+      "notes": "The final primary values are described as quantiles of a latent log-level statistical time-series model with a persistent random drift mean-reverting to G_LONG, weekly normal level shocks and negative-binomial observations. This is not an explicit transmission model. Candidate persistence/count, fitted log-linear and external projections determine initialization parameters; they are retained as contributing families rather than relabelling the final statistical model as an output blend. Known parameter provenance includes local log-linear fits and observed conversion ratios (data-derived), explicitly selected blend weights/reporting shade and retained widths (judgemental), and numerical epiforecasts projections used in initialization (external inputs). However, original provenance of PHI, TAU_DRIFT and SIGMA_LEVEL is unavailable: unchanged does not establish an origin, so parameter_selection is unclear and its other list is empty. NB_SIZE_CASES is explicitly retained against sixteen earlier scored +1 forecast pairs (code block 9 L2744–L2752); retaining widths on that error comparison qualifies as error_calibrated and previous_forecast_scoring. The latest partially observed week alone is explicitly not used as a new calibration point. Known simulation/parametric interval construction is classified from the detailed saved explanation; actual engine sampling and quantile code is missing, so computation is unclear despite invocation and saved claims of output generation. Reporting adjustment is explicit in \"**`SHADE_SURVEILLANCE = 0.985`**\" (explanation L583) and its reporting-effect description at L583–L589. Context adjustment is supported by \"downward pressure control exerts inside four weeks is carried by `G_LONG`; asserting it again\" (explanation L593). Geography explicitly retains G_LONG via observed Nord-Kivu growth; no per-area projection is used for Numbers, and spread-only forecasts do not add spatial_model or spatial_prediction. Cumulative counts are sums on the same simulated paths, not independently forecast. The epiforecasts numerical model report is first referenced at L111 and identified as results-3559 at L521; its forecasts feed initialization and G_LONG. Akilimali is explicitly cited for the delay lower bound (L1665–L1666); the upstream delay estimate explicitly holds Numbers G_LONG (L1423–L1427), so its indirect contribution is numbers_forecast. The Lancet spillover study and explicitly described earlier SSRN version are one publication; the linked commentary is distinct. The 4 November immune-response preprint lacks a sufficiently clear publication identity, so use is unclear. CFA supplies qualitative rising-scenario support only; the hub/dashboard and surveillance situation reports are not listed as publications. No cited publication method is implemented in shown code used for Numbers."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "statistical_model",
+      "central_method_other": [
+        "count_extrapolation",
+        "ratio_extrapolation",
+        "external_model"
+      ],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "unclear",
+      "flags": [
+        "reporting_adjustment",
+        "cfr_based_deaths",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "epiforecasts' newest build",
+            "location": "explanation L111",
+            "use": "numbers_forecast"
+          },
+          {
+            "citation": "US CDC's CFA scenario assessment",
+            "location": "explanation L403",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "**Lancet Infect Dis** recalibrated stochastic model",
+            "location": "explanation L848",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "**Fanelli, Parino et al.** (medRxiv v2, 4 Sep 2026, accepted *Nature Health*)",
+            "location": "explanation L852",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "The 4 November preprint on\n  cross-reactive antibody and T-cell responses",
+            "location": "explanation L1129",
+            "use": "unclear"
+          },
+          {
+            "citation": "linked commentary `…/PIIS1473-3099(26)00352-X/fulltext`",
+            "location": "explanation L1658",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "**Akilimali et al., NEJM 2026;395(6):610-612**",
+            "location": "explanation L1665",
+            "use": "numbers_forecast"
+          },
+          {
+            "citation": "**ESCMID day-100 update**, *Clin Microbiol Infect*, published **20 Nov 2026**, doi\n  10.1016/j.cmi.2026.10.042",
+            "location": "explanation L1667",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "**\"Slow to see, slower to stop — Bundibugyo virus disease in 2026\"**, *Lancet Microbe*",
+            "location": "explanation L1669",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "**SSHAP/IDS MHRN Brief 1, September 2026**, DOI 10.19088/MHRN.2026.001",
+            "location": "explanation L1685",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"base_k   = LAG_W * L_{k-1} + (1 - LAG_W) * L_k\" (explanation L469); \"D_k      ~ NegBin(mean = R * wobble_k * base_k, size = NB_SIZE_DEATHS)\" (explanation L470); \"\"continuation\": 243.0 * (243.0 / 230.0),\" (code block 9 L2771); \"\"trend4\": FITS[\"deaths\"][4],\" (code block 9 L2774); \"\"published\": CAND_PUBLISHED_MODEL_DEATHS,\" (code block 9 L2777); \"\"hub\": CAND_HUB * RATIO_4WK_OF_TOTALS,\" (code block 9 L2778); \"RATIO_0 = round(_death_blend / _base1, 4)\" (code block 9 L2783); \"CAND_HUB = 420.3 / 0.97 = 433.3\" (explanation L575)",
+        "parameter_selection": "\"b = sxy / sxx\" (code block 7 L2191); \"# weights are the judgment; the candidate values are arithmetic on the observed\" (code block 9 L2546); \"| published model | 504.0 | 0.07 | epiforecasts `results-3559`, w/e 27 Nov |\" (explanation L491); \"SHADE_SURVEILLANCE = 0.985\" (code block 9 L2666); \"#   Persistence of the path-level drift toward G_LONG.  Unchanged for ten runs.\" (code block 9 L2733); ABSENT: original selection/estimation sources for retained PHI=0.75, TAU_DRIFT=0.150 and SIGMA_LEVEL=0.100 are not documented in explanation L631–L637 or code blocks 9/57 (L2732–L2740, L7312–L7320), or elsewhere in the full input; \"RATIO_4WK_OF_TOTALS = (sum(DEATHS_SERIES[-4:]) / float(sum(CASES_SERIES[-4:])))\" (code block 9 L2768); \"#   Unchanged.  This week it is why the death forecast does not follow the\" (code block 9 L2758); ABSENT: the original numerical selection source of retained LAG_W=0.45 is not given in explanation L631–L633 or code block 9 L2755–L2759 (nor elsewhere in the input)",
+        "uncertainty_methods": "\"One Monte-Carlo simulation, 200,000 paths, seed 20261124, drives Numbers, Turning points and\" (explanation L454); \"d        ~ Normal(MU_DRIFT, TAU_DRIFT)\" (explanation L458); \"C_k      ~ NegBin(mean = L_k, size = NB_SIZE_CASES)\" (explanation L461); \"**Not a separate model.** Every one of the 200,000 paths that produces a Numbers quantile is\" (explanation L1337); \"#   +1 pairs of run_2026_11_17.py - geometric mean 0.9836, log-sd 0.1906 against\" (code block 9 L2747); \"#   NO WIDTH CHANGE IS TAKEN.\" (code block 9 L2749); \"R        ~ LogNormal(log(RATIO_0), RATIO_SD), clipped to [0.30, 0.70]\" (explanation L468); \"D_k      ~ NegBin(mean = R * wobble_k * base_k, size = NB_SIZE_DEATHS)\" (explanation L470)",
+        "computation": "\"MU_DRIFT = math.log(PLUS1_CENTRAL / WK_CASES)\" (code block 9 L2700); \"python3 reasoning/code/run_2026_11_24.py        # build the five CSVs\" (explanation L78); ABSENT: bdbv_model.py simulation and median/quantile implementation is not included in any of the 57 code blocks (L1728–L8226). Blocks 10/57 call M.Simulation and M.emit_numbers (L3529–L3531, L8105–L8107), but parameter arithmetic, calls and validation code do not show computation of all primary forecast values; \"_base1 = LAG_W * WK_CASES + (1.0 - LAG_W) * PLUS1_CENTRAL\" (code block 9 L2782)",
+        "spatial_information": "\"*Why it is not cut further* — the honest tension of this run:\" (explanation L616); \"**Nord-Kivu — the high-CFR half of the epidemic — overtook Ituri** and grew 40 % on WHO's\n  seven-day comparison;\" (explanation L622); \"Nord-Kivu, provincial CFR 55.9 % against Ituri's 47.2 %, took 50.5 % of\nthe six-day cases and 57 % of the deaths\" (explanation L661)"
+      },
+      "confidence": "low",
+      "notes": "At every horizon deaths use a CFR applied to a weighted combination of current and previous latent case levels; the two-lag convolution makes the death-producing step statistical_model, with cfr_based_deaths. RATIO_0 is calibrated to an independently blended death projection using own-count extrapolations, log-linear predictions, the external death forecast and CFR-converted adjusted hub cases; those families materially inform the final parameter. The case time-series dynamics and all its interval parameters feed deaths. LAG_W has an additional undocumented original provenance; ratio dispersions and clipping are retained with empirical-ratio rationale. Cases’ error-calibrated uncertainty propagates to the death forecast. Geography also explicitly informs the reported ratio through provincial CFR/incidence composition (explanation L660–L665). The final primary values are described as quantiles of a latent log-level statistical time-series model with a persistent random drift mean-reverting to G_LONG, weekly normal level shocks and negative-binomial observations. This is not an explicit transmission model. Candidate persistence/count, fitted log-linear and external projections determine initialization parameters; they are retained as contributing families rather than relabelling the final statistical model as an output blend. Known parameter provenance includes local log-linear fits and observed conversion ratios (data-derived), explicitly selected blend weights/reporting shade and retained widths (judgemental), and numerical epiforecasts projections used in initialization (external inputs). However, original provenance of PHI, TAU_DRIFT and SIGMA_LEVEL is unavailable: unchanged does not establish an origin, so parameter_selection is unclear and its other list is empty. NB_SIZE_CASES is explicitly retained against sixteen earlier scored +1 forecast pairs (code block 9 L2744–L2752); retaining widths on that error comparison qualifies as error_calibrated and previous_forecast_scoring. The latest partially observed week alone is explicitly not used as a new calibration point. Known simulation/parametric interval construction is classified from the detailed saved explanation; actual engine sampling and quantile code is missing, so computation is unclear despite invocation and saved claims of output generation. Reporting adjustment is explicit in \"**`SHADE_SURVEILLANCE = 0.985`**\" (explanation L583) and its reporting-effect description at L583–L589. Context adjustment is supported by \"downward pressure control exerts inside four weeks is carried by `G_LONG`; asserting it again\" (explanation L593). Geography explicitly retains G_LONG via observed Nord-Kivu growth; no per-area projection is used for Numbers, and spread-only forecasts do not add spatial_model or spatial_prediction. Cumulative counts are sums on the same simulated paths, not independently forecast. The epiforecasts numerical model report is first referenced at L111 and identified as results-3559 at L521; its forecasts feed initialization and G_LONG. Akilimali is explicitly cited for the delay lower bound (L1665–L1666); the upstream delay estimate explicitly holds Numbers G_LONG (L1423–L1427), so its indirect contribution is numbers_forecast. The Lancet spillover study and explicitly described earlier SSRN version are one publication; the linked commentary is distinct. The 4 November immune-response preprint lacks a sufficiently clear publication identity, so use is unclear. CFA supplies qualitative rising-scenario support only; the hub/dashboard and surveillance situation reports are not listed as publications. No cited publication method is implemented in shown code used for Numbers."
+    }
+  ]
+}

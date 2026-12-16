@@ -1,0 +1,80 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "193901043da975a5029c",
+  "input_file": "results/forecast_methods/inputs/2026-10-27/Codex_counts-report-summaries_online_numbers_193901043da975a5029c.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "statistical_model",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "judgemental"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"the code fits weighted least squares to `log(W)` for the four increments above\" (explanation L81); \"`A = 0.25*a + 0.75*log(W_latest)` and `g = 0.30*b`.\" (explanation L83); \"`log rate[m,d] = A[m] − log(7) + g[m]*H(t) + 0.13*Zlevel[m] + 0.10*H(t)*Zslope[m] + Walk[m,d]`.\" (explanation L94); \"return [int(x) for x in np.quantile(a, QS, method=P[\"quantile_method\"])]\" (code block 8 L340)",
+        "parameter_selection": "\"Let `a` be the fitted log weekly level and `b` its log slope.\" (explanation L81); \"# Named forecasting judgments.\" (code block 8 L235); \"`A = 0.25*a + 0.75*log(W_latest)` and `g = 0.30*b`.\" (explanation L83); \"The weekly trend decays by a factor 0.80 per week\" (explanation L96); \"The 0.13 level, 0.10 slope, 0.12 process, Gamma-shape-12 and 0.65 cross-metric settings are explicit conservative choices\" (explanation L100)",
+        "uncertainty_methods": "\"daily[k] = rng.poisson(rng.gamma(shape, rate/shape)).astype(np.int32)\" (code block 8 L330); \"Quantiles use NumPy's `inverted_cdf` order-statistic method\" (explanation L98); \"held broad enough to cover reporting variability and the three-day information lag between the anchor and issue time.\" (explanation L100)",
+        "computation": "\"The CSV is generated from **250,000** simulated joint paths\" (explanation L74); \"daily[k] = rng.poisson(rng.gamma(shape, rate/shape)).astype(np.int32)\" (code block 8 L330); \"increments = np.add.reduceat(daily[k], np.r_[0, cuts[:-1]], axis=1)\" (code block 8 L361); \"f\"+{i+1}\", horizons[i].isoformat()] + q(values[:,i]))\" (code block 8 L368); \"It completed successfully on the delivered CSV.\" (explanation L115)",
+        "spatial_information": "\"94% reporting completeness at listed points of entry/control but much lower completeness in South Kivu\" (explanation L46); \"These facts motivate ample reported-count uncertainty\" (explanation L46)"
+      },
+      "confidence": "high",
+      "notes": "Weighted national log-count fits supply the forecast level and slope. The recent level blend, trend shrinkage and decay, and latent and observation noise settings are judgemental. The submitted medians and intervals come from simulated counts. The prior check explicitly does not tune the forecast (L104)."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "statistical_model",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "judgemental"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"the code fits weighted least squares to `log(W)` for the four increments above\" (explanation L81); \"`A = 0.25*a + 0.75*log(W_latest)` and `g = 0.30*b`.\" (explanation L83); \"`log rate[m,d] = A[m] − log(7) + g[m]*H(t) + 0.13*Zlevel[m] + 0.10*H(t)*Zslope[m] + Walk[m,d]`.\" (explanation L94); \"return [int(x) for x in np.quantile(a, QS, method=P[\"quantile_method\"])]\" (code block 8 L340)",
+        "parameter_selection": "\"Let `a` be the fitted log weekly level and `b` its log slope.\" (explanation L81); \"# Named forecasting judgments.\" (code block 8 L235); \"`A = 0.25*a + 0.75*log(W_latest)` and `g = 0.30*b`.\" (explanation L83); \"The weekly trend decays by a factor 0.80 per week\" (explanation L96); \"The 0.13 level, 0.10 slope, 0.12 process, Gamma-shape-12 and 0.65 cross-metric settings are explicit conservative choices\" (explanation L100)",
+        "uncertainty_methods": "\"daily[k] = rng.poisson(rng.gamma(shape, rate/shape)).astype(np.int32)\" (code block 8 L330); \"Quantiles use NumPy's `inverted_cdf` order-statistic method\" (explanation L98); \"held broad enough to cover reporting variability and the three-day information lag between the anchor and issue time.\" (explanation L100)",
+        "computation": "\"The CSV is generated from **250,000** simulated joint paths\" (explanation L74); \"daily[k] = rng.poisson(rng.gamma(shape, rate/shape)).astype(np.int32)\" (code block 8 L330); \"increments = np.add.reduceat(daily[k], np.r_[0, cuts[:-1]], axis=1)\" (code block 8 L361); \"f\"+{i+1}\", horizons[i].isoformat()] + q(values[:,i]))\" (code block 8 L368); \"It completed successfully on the delivered CSV.\" (explanation L115)",
+        "spatial_information": "\"94% reporting completeness at listed points of entry/control but much lower completeness in South Kivu\" (explanation L46); \"These facts motivate ample reported-count uncertainty\" (explanation L46)"
+      },
+      "confidence": "high",
+      "notes": "Weighted national log-count fits supply the forecast level and slope. The recent level blend, trend shrinkage and decay, and latent and observation noise settings are judgemental. The submitted medians and intervals come from simulated counts. The prior check explicitly does not tune the forecast (L104)."
+    }
+  ]
+}

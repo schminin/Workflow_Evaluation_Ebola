@@ -1,0 +1,80 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "26c708f652012ad40e63",
+  "input_file": "results/forecast_methods/inputs/2026-12-01/Claude_counts_offline_numbers_26c708f652012ad40e63.md",
+  "labelled_by": "Codex (GPT-6)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "hand_in_text",
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"λ₀ = **67.4 cases/day** at 11-29.\" (explanation L267); \"Weekly ratios **0.995 / 0.997 / 0.999 / 1.000** applied to days 0–7, 7–14, 14–21, 21–28\" (explanation L267); \"Segment integral from boundary rate R over length L = 7: R × (e^(7a) − 1)/a\" (explanation L271).",
+        "parameter_selection": "\"Four judgement calls, each named:\" (explanation L256); \"variance-average with weights 2 : 1 : 1\" (explanation L252); \"**The shoulder-fattening factor φ** (retained unchanged)\" (explanation L400); ABSENT: the original numerical provenance of retained φ values and the unchanged skew multipliers is not supplied anywhere in the 495-line input.",
+        "uncertainty_methods": "\"Each `new` increment is distributed about its median as median × exp(±φ(|z|) · σ · |z|)\" (explanation L398); \"I publish **cases base σ = 0.131 / 0.138 / 0.150 / 0.165**\" (explanation L406); \"this is the trigger to cut case widths materially rather than cosmetically.\" (explanation L144).",
+        "computation": "\"All arithmetic above was done by hand; no script was written or executed.\" (explanation L492); \"470.6235 × e^(−1.644900 × 0.123795)\" (explanation L432); \"Every other `new` cell in the CSV is the same operation with that horizon's own median and sds.\" (explanation L432).",
+        "spatial_information": "ABSENT: no sub-national counts, affected-area information, or spread reasoning enters or is discussed for the DRC forecast in the full explanation (L37–492); the mention of a separate spillover forecast at L69 is not a numbers input."
+      },
+      "confidence": "low",
+      "notes": "All four case horizons integrate a simple piecewise exponential projection of a weighted mean of observed case rates. The fitted log-linear slopes inform selected growth factors and uncertainty, rather than furnishing separately blended predicted case paths. Known parameter sources include calculated slopes, innovations and residual variances (data-derived), and expressly chosen growth ratios, weights, dispersion cushions and dependence (judgemental). However, the original origins of the retained shoulder-fattening φ table (L400) and unchanged skew values (L417) are not documented, so parameter_selection is unclear and confidence low; no components are listed for that main label. Intervals are analytic asymmetric lognormal transforms with shoulder factors, not simulated draws: the discussion of shared draws at L388 describes a distribution, while final endpoints use the explicit arithmetic in L398–432. The prior 0/16 outside-90% diagnostic explicitly triggers narrower case widths (L144), supporting error_calibrated and previous_forecast_scoring; prior median misses also change growth (L158). Reporting adjustment includes removing the isolation-related right-tail cushion: \"I remove the extra right-tail cushion the surge earned last round\" (L310). Scenario paths in L288–304 are comparison brackets, not sampled mixtures or endpoint-generating scenarios. Cumulative medians add the weekly path to the observed anchor; cumulative intervals use the documented dependence shrinkage (L392–394). No intervention effect is attributed or added (L263), and no publication is mentioned."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "mixed",
+      "central_method_other": [
+        "count_extrapolation",
+        "ratio_extrapolation"
+      ],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "hand_in_text",
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring",
+        "cfr_based_deaths"
+      ],
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"**Central path — three methods, then a blend.**\" (explanation L356); \"*(B) Direct death-series extrapolation* from λ_D = 35.3/day\" (explanation L359); \"*(C) Lagged ratio 0.519 on the case path shifted back one window.*\" (explanation L360); \"+1 = (247.08 + 246.85 + 0.5 × 249.12)/2.5 = 618.49/2.5 = **247.40**\" (explanation L364); \"Weekly ratios **0.995 / 0.997 / 0.999 / 1.000**\" (explanation L267).",
+        "parameter_selection": "\"Four judgement calls, each named:\" (explanation L256); \"variance-average with weights 2 : 1 : 1\" (explanation L252); \"**The shoulder-fattening factor φ** (retained unchanged)\" (explanation L400); ABSENT: the original numerical provenance of retained φ values and the unchanged skew multipliers is not supplied anywhere in the 495-line input. \"Mean of seven = 3.6305/7 = **0.51864** → use **0.519**.\" (explanation L352); \"Blend with weights **1 / 1 / 0.5**\" (explanation L362).",
+        "uncertainty_methods": "\"Each `new` increment is distributed about its median as median × exp(±φ(|z|) · σ · |z|)\" (explanation L398); \"With the same 15% cushion: **0.161 / 0.170 / 0.185 / 0.204**.\" (explanation L413); \"Every one of those moves is forced by the scoring in §3\" (explanation L46); \"death widths are **essentially unchanged**\" (explanation L46).",
+        "computation": "\"All arithmetic above was done by hand; no script was written or executed.\" (explanation L492); \"+1 = (247.08 + 246.85 + 0.5 × 249.12)/2.5 = 618.49/2.5 = **247.40**\" (explanation L364); \"Every other `new` cell in the CSV is the same operation with that horizon's own median and sds.\" (explanation L432).",
+        "spatial_information": "ABSENT: no sub-national counts, affected-area information, or spread reasoning enters or is discussed for the DRC forecast in the full explanation (L37–492); the mention of a separate spillover forecast at L69 is not a numbers input."
+      },
+      "confidence": "low",
+      "notes": "All four horizons numerically blend three explicitly separate forecast routes: contemporaneous case × selected CFR, own observed-death-rate extrapolation, and case × observed CFR with one fixed weekly lag, weighted 1/1/0.5. Thus the blend is mixed count_extrapolation/ratio_extrapolation, with upstream case count extrapolation; the two separately described ratio forecasts are not retrospectively regrouped into a distributed-lag model. Known sources include observed CFR arithmetic, fitted slopes and variance estimates (data-derived) and chosen growth/CFR glides, blend weights, width cushions and dependence (judgemental). Retained φ and skew origins remain undocumented, requiring parameter_selection unclear and low confidence. All central values and bounds are hand arithmetic. Intervals are analytic distributional and judgemental, with the shared selected 15% cushion and explicit overall scoring-to-width link at L46 supporting error_calibrated and previous_forecast_scoring. CFR use is the explicit A/C routes (L358–360). Reporting adjustment includes slower death decline because \"the signature of outcome-reporting lag re-opening\" (L359), and asymmetric bands for reporting batches (L429). Cumulative medians add weekly deaths to the anchor; cumulative bounds use the documented correlation shrink (L392–394). No geographic input or publication is present."
+    }
+  ]
+}

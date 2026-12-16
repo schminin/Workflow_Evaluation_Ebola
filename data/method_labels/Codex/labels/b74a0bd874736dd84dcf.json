@@ -1,0 +1,74 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "b74a0bd874736dd84dcf",
+  "input_file": "results/forecast_methods/inputs/2026-11-10/Codex_counts_offline_all_b74a0bd874736dd84dcf.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "judgement",
+      "central_method_other": [],
+      "parameter_selection": "judgemental",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "stated_without_derivation",
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"Use paired case/death paths T=A,B,C,D,E with weights **.21,.20,.18,.20,.21**\" (explanation L108); \"A is rapid easing, B gradual easing, C near-stability with later modest easing\" (explanation L108); \"| C | 512,440,420,400 | 256,220,210,200 |\" (explanation L114).",
+        "parameter_selection": "\"These are judgmental scenario weights, retained to avoid spurious precision from one new week.\" (explanation L108).",
+        "uncertainty_methods": "\"These are judgmental scenario weights\" (explanation L108); \"select the first sorted value with cumulative weight at least the requested percentile\" (explanation L132); \"Divergent paths widen uncertainty with horizon\" (explanation L136).",
+        "computation": "\"All numerical derivation, arithmetic, quantile selection, and checks were performed by hand.\" (explanation L41); \"| A | 320,240,170,120 | 144,110,75,50 |\" (explanation L112); \"| C | 512,440,420,400 | 256,220,210,200 |\" (explanation L114).",
+        "spatial_information": "\"Geography determines only the elicited relative country risks\" (explanation L292); ABSENT: no spatial input in the Numbers paths, weights, quantile construction or national update (explanation L81–L138); geography is confined to spillover."
+      },
+      "confidence": "high",
+      "notes": "New-count paths are directly selected scenarios; no formula projects own observed counts into those chosen central path values. Exact weighted quantile lookup selects among supplied path values; displayed arithmetic for weights and cumulative addition does not turn the supplied primary counts into computed forecasts. Scenario weights are selected parameters. Previous-forecast scoring uses the observed partial pace (explanation L98: \"Reduce the new eight-day medians to 512 and 256, retaining broad catch-up/growth tails\"). Reporting adjustment is explicit in the catch-up paths (L108: \"substantial upper mass reflects unmeasured delay\"). L104 allows control-compatible alternatives without a separate intervention coefficient; no additional context-adjustment flag is assigned. Both metrics use their own elicited trajectories; the death/case ratios in later consistency checks do not produce deaths."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "judgement",
+      "central_method_other": [],
+      "parameter_selection": "judgemental",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "stated_without_derivation",
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"Use paired case/death paths T=A,B,C,D,E with weights **.21,.20,.18,.20,.21**\" (explanation L108); \"A is rapid easing, B gradual easing, C near-stability with later modest easing\" (explanation L108); \"| C | 512,440,420,400 | 256,220,210,200 |\" (explanation L114).",
+        "parameter_selection": "\"These are judgmental scenario weights, retained to avoid spurious precision from one new week.\" (explanation L108).",
+        "uncertainty_methods": "\"These are judgmental scenario weights\" (explanation L108); \"select the first sorted value with cumulative weight at least the requested percentile\" (explanation L132); \"Divergent paths widen uncertainty with horizon\" (explanation L136).",
+        "computation": "\"All numerical derivation, arithmetic, quantile selection, and checks were performed by hand.\" (explanation L41); \"| A | 320,240,170,120 | 144,110,75,50 |\" (explanation L112); \"| C | 512,440,420,400 | 256,220,210,200 |\" (explanation L114).",
+        "spatial_information": "\"Geography determines only the elicited relative country risks\" (explanation L292); ABSENT: no spatial input in the Numbers paths, weights, quantile construction or national update (explanation L81–L138); geography is confined to spillover."
+      },
+      "confidence": "high",
+      "notes": "New-count paths are directly selected scenarios; no formula projects own observed counts into those chosen central path values. Exact weighted quantile lookup selects among supplied path values; displayed arithmetic for weights and cumulative addition does not turn the supplied primary counts into computed forecasts. Scenario weights are selected parameters. Previous-forecast scoring uses the observed partial pace (explanation L98: \"Reduce the new eight-day medians to 512 and 256, retaining broad catch-up/growth tails\"). Reporting adjustment is explicit in the catch-up paths (L108: \"substantial upper mass reflects unmeasured delay\"). L104 allows control-compatible alternatives without a separate intervention coefficient; no additional context-adjustment flag is assigned. Both metrics use their own elicited trajectories; the death/case ratios in later consistency checks do not produce deaths."
+    }
+  ]
+}

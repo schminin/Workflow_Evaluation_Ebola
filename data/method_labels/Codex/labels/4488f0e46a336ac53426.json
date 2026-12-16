@@ -1,0 +1,92 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "4488f0e46a336ac53426",
+  "input_file": "results/forecast_methods/inputs/2026-11-24/Claude_counts_offline_all_4488f0e46a336ac53426.md",
+  "labelled_by": "GPT-6",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "central_method": "mixed",
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "hand_in_text",
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": []
+      },
+      "confidence": "high",
+      "metric": "cases",
+      "central_method_other": [
+        "count_extrapolation",
+        "statistical_model"
+      ],
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "evidence": {
+        "central_method": "\"**Cases.** Trend-fitted values one step beyond the fit\" (explanation L373); \"Base = 0.40 × 449 (current-week estimate) + 0.30 × 451.2 (fit-mean) + 0.30 × 446 (anchor rolling-7)\" (explanation L379); \"**Adopted base 447**, the midpoint of the\" (explanation L381); \"Weekly ratios **0.985, 0.986, 0.988, 0.990**\" (explanation L384); \"**+1 `new` (9 days, 11-21 → 11-29) = 117 + 440 = 557.**\" (explanation L401)",
+        "parameter_selection": "\"Cases 6-point (463, 486, 508, 472, 458, 442 at x = −2.5…2.5): Σxy = −0.241802 over\" (explanation L324); \"**Adopted: cases 1.80, deaths 1.76**\" (explanation L283); \"this is the key judgement call of the run\" (explanation L284); \"sample sd of the last eight weekly log ratios is **0.12975**\" (explanation L456); \"Case projection base | 447 | 0.40 × 449\" (explanation L1154)",
+        "uncertainty_methods": "\"quantile = median × exp(σ·z) with **σ_up > σ_dn**\" (explanation L449); \"**σ_dn held exactly at last run's values**\" (explanation L467); \"scores sat at the 39.8th/43.8th percentiles\" (explanation L468); \"**σ_up raised 0.005 at every cell**\" (explanation L469)",
+        "computation": "\"447 × 0.985 = 440.3\" (explanation L394); \"lo90 = 557 × exp(−1.645 × 0.1650)\" (explanation L474); \"arithmetic in this file was done by hand; no script was written or run to produce any forecast value or\" (explanation L1145)",
+        "spatial_information": "ABSENT: Numbers method L233–L522 uses national counts and reporting statistics, without sub-national counts or spread information; geographic corridor reasoning in L695–L789 serves spillover only."
+      },
+      "notes": "Across all horizons the case projection level numerically combines extrapolated/current own counts with actual fitted statistical predictions (L373–L382); those fitted predictions contribute to central values rather than merely estimating a growth coefficient. The blended level is propagated by chosen multipliers; therefore the central family is mixed count_extrapolation/statistical_model. At +1 a weekend-count extrapolation is added to the forecast week, preserving those same components. Fitted coefficients, observed completion ratios and empirical noise are data-derived, while blend weights, damping, selected multipliers and width adjustments are judgemental (L1148–L1156). Reporting_adjustment is the explicit weekend-overshoot correction and pending-suspect right tail (L283–L291, L467–L472). Previous forecast scoring changes the baseline and confirms the lower interval widths (L95–L106, L467–L469). Context_adjustment records the explicit allowance in the lower tail for possible intervention/chain depletion: \"the possibility that one materially bends the curve is carried in the **lower\" (explanation L228); \"tail** (§3.3), not the median.\" (explanation L229). Intervals are hand-evaluated split-lognormal quantiles, not Monte Carlo or independently simulated scenarios. Spatial corridor evidence and foreign counts are used only by other tasks; no publication is specifically identified anywhere in the input."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "central_method": "mixed",
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "hand_in_text",
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": []
+      },
+      "confidence": "high",
+      "metric": "deaths",
+      "central_method_other": [
+        "count_extrapolation",
+        "statistical_model",
+        "ratio_extrapolation"
+      ],
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "cfr_based_deaths",
+        "previous_forecast_scoring"
+      ],
+      "evidence": {
+        "central_method": "\"**Deaths — two routes, weighting unchanged (0.40 A / 0.60 B).**\" (explanation L408); \"*Route A (marginal CFR on the case path).*\" (explanation L409); \"0.532 × 440 = **234.1**\" (explanation L415); \"*Route B (direct death trend).* Fitted values at w/e 11-22:\" (explanation L416); \"Base = 0.40 × 246 (current-week estimate) + 0.30 × 241.3 (fit-mean) + 0.30 × 243 (anchor rolling-7)\" (explanation L418); \"*Adopted = 0.40 A + 0.60 B:*\" (explanation L422)",
+        "parameter_selection": "\"four-week robust (w/e 10-25…11-15) 991/1880 = **0.5271**\" (explanation L410); \"**0.5448**. Adopted CFR path **0.532, 0.526, 0.520, 0.515**\" (explanation L412); \"**Adopted base 243**\" (explanation L420); \"**0.14571** (deaths; mean +0.009223)\" (explanation L457); \"Death base and CFR glide | 243; 0.532 → 0.515 | 0.40 Route-A / 0.60 Route-B blend;\" (explanation L1155)",
+        "uncertainty_methods": "\"quantile = median × exp(σ·z) with **σ_up > σ_dn**\" (explanation L449); \"**σ_dn held exactly at last run's values**\" (explanation L467); \"scores sat at the 39.8th/43.8th percentiles\" (explanation L468); \"**σ_up raised 0.005 at every cell**\" (explanation L469); \"lo90 = 760 × exp(−1.645 × 0.2650)\" (explanation L480)",
+        "computation": "\"93.64 + 143.64 = 237.28 → **237**\" (explanation L423); \"**+1 `new` (9 days) = 61 + 237 = 298.**\" (explanation L426); \"lo90 = 760 × exp(−1.645 × 0.2650)\" (explanation L480); \"arithmetic in this file was done by hand; no script was written or run to produce any forecast value or\" (explanation L1145)",
+        "spatial_information": "ABSENT: death calculation L408–L444 and upstream case calculation L373–L406 use national counts/ratios only. Geographic information in L695–L789 is used only for spillover and does not feed either numbers path."
+      },
+      "notes": "All horizons blend a CFR-converted case projection (ratio_extrapolation) with a direct death projection; the latter’s baseline itself blends current/rolling own death counts with fitted statistical forecast predictions (L416–L421), so count_extrapolation and statistical_model also substantively enter. Upstream cases likewise blend those two families. The +1 bridge also adds the weekend completion. Numeric local fits, death/case ratios and residual statistics combine with selected ratios, blend weights, damping and width choices; no external parameter source is identified. Reporting_adjustment includes explicit completion-factor correction, conservative baseline shading (L420) and pending-confirmation upper-tail widening (L449–L472). Prior forecast evaluation explicitly confirms the lower widths (L467–L469) and changes the base/CFR path (L95–L106). The lower tail explicitly allows a possible intervention or chain depletion (L221–L229, L501–L506), supporting context_adjustment for uncertainty without attributing a new effect to the median. All primary arithmetic is by hand. No code, simulation, publication or spatial contribution to this metric is established. Cumulative medians are sums of the same central increments."
+    }
+  ]
+}

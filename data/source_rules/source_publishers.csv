@@ -1,0 +1,382 @@
+domain,publisher,publisher_type
+canada.ca,Government of Canada Public Health,national_public_health
+cdc.gov,US CDC,national_public_health
+cdc.gov.au,Australian CDC,national_public_health
+chinacdc.cn,China CDC,national_public_health
+gov.uk,UK Government Public Health,national_public_health
+health.go.ke,Kenya Ministry of Health,national_public_health
+health.go.ug,Uganda Ministry of Health,national_public_health
+health.mil,US Military Health System,national_public_health
+health.ny.gov,New York State Department of Health,national_public_health
+hhs.gov,US Department of Health and Human Services,national_public_health
+inrb-umie.github.io,INRB-UMIE,national_public_health
+inrb.cd,INRB,national_public_health
+inrb.net,INRB,national_public_health
+insp.cd,INSP,national_public_health
+insp.gouv.cd,INSP,national_public_health
+minisante.gov.bi,Burundi Ministry of Health,national_public_health
+moh.gov.rw,Rwanda Ministry of Health,national_public_health
+ncdc.gov.ng,Nigeria CDC,national_public_health
+nicd.ac.za,NICD,national_public_health
+publichealthontario.ca,Public Health Ontario,national_public_health
+rbc.gov.rw,Rwanda Biomedical Centre,national_public_health
+rivm.nl,RIVM,national_public_health
+rki.de,Robert Koch Institute,national_public_health
+rw.usembassy.gov,US Embassy Rwanda health notices,national_public_health
+sante.gouv.cd,DRC Ministry of Health,national_public_health
+santepubliquefrance.fr,Santé publique France,national_public_health
+ss.usembassy.gov,US Embassy South Sudan health notices,national_public_health
+travelhealthpro.org.uk,UK National Travel Health Network and Centre,national_public_health
+uvri.go.ug,Uganda Virus Research Institute,national_public_health
+africacdc.org,Africa CDC,international_public_health
+au.int,African Union,international_public_health
+ecdc.europa.eu,ECDC,international_public_health
+ema.europa.eu,European Medicines Agency,international_public_health
+health.ec.europa.eu,European Commission Health,international_public_health
+ippsecretariat.org,International Pandemic Preparedness Secretariat,international_public_health
+paho.org,PAHO,international_public_health
+who-collaboratory.github.io,WHO,international_public_health
+who.int,WHO,international_public_health
+academic.oup.com,Oxford Academic,academic_research
+afenet-journal.net,AFENET journal,academic_research
+anrs.fr,ANRS-MIE,academic_research
+arxiv.org,arXiv,academic_research
+biomedcentral.com,BMC,academic_research
+biorxiv.org,bioRxiv,academic_research
+bmj.com,BMJ,academic_research
+cambridge.org,Cambridge University Press,academic_research
+cell.com,Cell Press,academic_research
+cfr.org,Council on Foreign Relations,academic_research
+cidrap.umn.edu,CIDRAP,academic_research
+clinicaltrials.gov,ClinicalTrials.gov (registry),academic_research
+communities.springernature.com,Springer Nature Communities,academic_research
+data.mendeley.com,Mendeley Data,academic_research
+ebi.ac.uk,EMBL-EBI,academic_research
+elifesciences.org,eLife,academic_research
+elsevier.com,Elsevier,academic_research
+em-consulte.com,EM Consulte,academic_research
+epiforecasts.io,epiforecasts,academic_research
+epinowcast.org,epinowcast,academic_research
+epistorm.github.io,EPISTORM,academic_research
+epiverse-trace.github.io,Epiverse TRACE,academic_research
+escmid.org,ESCMID,academic_research
+europepmc.org,Europe PMC (repository),academic_research
+eurosurveillance.org,Eurosurveillance,academic_research
+evmodelers.org,Ebola Vaccine Modelers,academic_research
+f1000research.com,F1000Research,academic_research
+frontiersin.org,Frontiers,academic_research
+genomicepi.com,Genomic Epidemiology,academic_research
+imperial.ac.uk,Imperial College London,academic_research
+informs.org,INFORMS,academic_research
+isrctn.com,ISRCTN registry,academic_research
+itg.be,Institute of Tropical Medicine Antwerp,academic_research
+jamanetwork.com,JAMA Network,academic_research
+jhu.edu,Johns Hopkins University,academic_research
+jmir.org,JMIR Publications,academic_research
+journals.asm.org,ASM Journals,academic_research
+mdpi.com,MDPI,academic_research
+medrxiv.org,medRxiv,academic_research
+mrc-ide.github.io,MRC Centre for Global Infectious Disease Analysis,academic_research
+nature.com,Nature,academic_research
+ncbi.nlm.nih.gov,NCBI (repository),academic_research
+nejm.org,NEJM,academic_research
+nextstrain.org,Nextstrain,academic_research
+ouci.dntb.gov.ua,OUCI (repository),academic_research
+ovid.com,Ovid,academic_research
+ox.ac.uk,University of Oxford,academic_research
+par.nsf.gov,NSF Public Access Repository,academic_research
+pasteur.fr,Institut Pasteur,academic_research
+pathoplexus.org,Pathoplexus,academic_research
+plos.org,PLOS,academic_research
+pmc.ncbi.nlm.nih.gov,PMC (repository),academic_research
+pnas.org,PNAS,academic_research
+preprints.org,Preprints.org,academic_research
+pubmed.ncbi.nlm.nih.gov,PubMed (repository),academic_research
+repec.org,RePEc (repository),academic_research
+researchgate.net,ResearchGate (repository),academic_research
+researchsquare.com,Research Square,academic_research
+royalsocietypublishing.org,Royal Society,academic_research
+sagepub.com,SAGE,academic_research
+sbfnk.github.io,Sebastian Funk,academic_research
+scholar.google.com,Google Scholar (repository),academic_research
+scielo.br,SciELO Brazil,academic_research
+scielo.org,SciELO,academic_research
+science.org,Science,academic_research
+sciencedirect.com,ScienceDirect,academic_research
+semanticscholar.org,Semantic Scholar (repository),academic_research
+socialscienceinaction.org,Social Science in Humanitarian Action,academic_research
+springer.com,Springer,academic_research
+ssrn.com,SSRN,academic_research
+st-andrews.ac.uk,University of St Andrews,academic_research
+stopspillover.org,STOP Spillover,academic_research
+strath.ac.uk,University of Strathclyde,academic_research
+su.se,Stockholm University,academic_research
+tandfonline.com,Taylor & Francis,academic_research
+thelancet.com,The Lancet,academic_research
+uh.edu,University of Houston,academic_research
+uni-regensburg.de,University of Regensburg,academic_research
+unipmn.it,University of Eastern Piedmont,academic_research
+utoronto.ca,University of Toronto,academic_research
+virological.org,Virological,academic_research
+wiley.com,Wiley,academic_research
+covidtracking.com,The COVID Tracking Project,educational
+jhanley.biostat.mcgill.ca,James Hanley course notes,educational
+ming-zhao.github.io,Ming Zhao course notes,educational
+otexts.com,OTexts,educational
+reconlearn.org,RECON learn,educational
+acleddata.com,ACLED,humanitarian
+cepi.net,CEPI,humanitarian
+cerf.un.org,CERF,humanitarian
+civil-protection-humanitarian-aid.ec.europa.eu,EU Civil Protection and Humanitarian Aid,humanitarian
+doctorswithoutborders.org,MSF,humanitarian
+ebolaresponse.un.org,UN Ebola response,humanitarian
+fews.net,FEWS NET,humanitarian
+flowminder.org,Flowminder,humanitarian
+gavi.org,Gavi,humanitarian
+groundtruthsolutions.org,Ground Truth Solutions,humanitarian
+hpc.tools,OCHA Financial Tracking Service,humanitarian
+humdata.org,HDX (repository),humanitarian
+ifrc.org,IFRC,humanitarian
+insecurityinsight.org,Insecurity Insight,humanitarian
+internews.org,Internews,humanitarian
+iom.int,IOM,humanitarian
+ipisresearch.be,IPIS,humanitarian
+logcluster.org,Logistics Cluster,humanitarian
+medangel.org,Angels in Medicine,humanitarian
+msf.org,MSF,humanitarian
+refugeesinternational.org,Refugees International,humanitarian
+reliefweb.int,ReliefWeb (aggregator),humanitarian
+rsf.org,Reporters Without Borders,humanitarian
+santegidio.org,Community of Sant'Egidio,humanitarian
+undp.org,UNDP,humanitarian
+unhcr.org,UNHCR,humanitarian
+unicef.org,UNICEF,humanitarian
+unocha.org,OCHA,humanitarian
+ureport.ug,U-Report Uganda (UNICEF),humanitarian
+usaid.gov,USAID,humanitarian
+wfp.org,WFP,humanitarian
+20min.ch,20 minutes,news
+7sur7.cd,7sur7.cd,news
+aa.com.tr,Anadolu Agency,news
+abcnews.com,ABC News,news
+acp.cd,Agence Congolaise de Presse,news
+actualite.cd,Actualite.cd,news
+adf-magazine.com,ADF Magazine,news
+afp.com,AFP,news
+africanarguments.org,African Arguments,news
+africanews.com,Africanews,news
+africanewsrdc.net,Africa News RDC,news
+africanmediaagency.com,African Media Agency,news
+africaradio.com,Africa Radio,news
+aljazeera.com,Al Jazeera,news
+allafrica.com,AllAfrica,news
+aol.com,AOL,news
+apnews.com,AP,news
+arabnews.com,Arab News,news
+balobakicheck.com,Balobaki Check,news
+bangkokpost.com,Bangkok Post,news
+bbc.co.uk,BBC,news
+bbc.com,BBC,news
+belux.edmo.eu,EDMO BELUX,news
+beninipashe.cd,Beni Pashe,news
+beninwebtv.bj,Bénin Web TV,news
+beto.cd,Beto.cd,news
+bgov.com,Bloomberg Government,news
+bioxconomy.com,BioXconomy,news
+bloomberg.com,Bloomberg,news
+buniaactualite.cd,Bunia Actualité,news
+businessam.be,Business AM,news
+businesstimesug.com,Business Times Uganda,news
+canberratimes.com.au,The Canberra Times,news
+cbc.ca,CBC,news
+cen.acs.org,Chemical & Engineering News,news
+cgtn.com,CGTN,news
+chinadaily.com.cn,China Daily,news
+citizen.digital,Citizen Digital,news
+cnn.com,CNN,news
+congo-press.com,Congo Press,news
+congocheck.net,Congo Check,news
+congointer.info,Congo Inter,news
+congoquotidien.com,Congo Quotidien,news
+congotvnews.com,Congo TV News,news
+courthousenews.com,Courthouse News Service,news
+cp24.com,CP24,news
+ctvnews.ca,CTV News,news
+data-check.org,Data Check,news
+dw.com,DW,news
+eagle.co.ug,Eagle Online,news
+easternherald.com,Eastern Herald,news
+eastleighvoice.co.ke,Eastleigh Voice,news
+economiematin.fr,Economie Matin,news
+efe.com,EFE,news
+elezafact.cd,Eleza Fact,news
+elpais.com,El País,news
+eurekalert.org,EurekAlert!,news
+euronews.com,Euronews,news
+eyeradio.org,Eye Radio,news
+forbes.com,Forbes,news
+forumdesas.cd,Forum des As,news
+foxnews.com,Fox News,news
+france24.com,France 24,news
+franceinfo.fr,franceinfo,news
+galaxyfm.co.ug,Galaxy FM,news
+globalbiodefense.com,Global Biodefense,news
+globalcrisismgmtrpt.com,Global Crisis Management Report,news
+globalsecurity.org,GlobalSecurity.org,news
+gna.org.gh,Ghana News Agency,news
+gulfnews.com,Gulf News,news
+healio.com,Healio,news
+healthcaremea.com,Healthcare Middle East & Africa,news
+healthpolicy-watch.news,Health Policy Watch,news
+hippocraticpost.com,The Hippocratic Post,news
+humanglemedia.com,HumAngle,news
+independent.co.ug,The Independent Uganda,news
+infectioncontroltoday.com,Infection Control Today,news
+irishtimes.com,The Irish Times,news
+jacarandafm.com,Jacaranda FM,news
+jns.org,JNS,news
+journaldekinshasa.com,Journal de Kinshasa,news
+journaldesnations.net,Journal des Nations,news
+kelo.com,KELO,news
+kenyanews.go.ke,Kenya News Agency,news
+kenyans.co.ke,Kenyans.co.ke,news
+kfgo.com,KFGO,news
+koaci.com,KOACI,news
+kpbs.org,KPBS,news
+lemonde.fr,Le Monde,news
+local10.com,Local 10,news
+lokutamabe.com,Lokutamabe,news
+marketscreener.com,MarketScreener,news
+matookerepublic.com,Matooke Republic,news
+mediacentre.go.ug,Uganda Media Centre,news
+mediacongo.net,MediaCongo,news
+medicaldaily.com,Medical Daily,news
+medicalxpress.com,Medical Xpress,news
+mfumunkentomagazine.com,Mfumu'nkento Magazine,news
+moneyweb.co.za,Moneyweb,news
+monitor.co.ug,Daily Monitor,news
+montageafrica.com,Montage Africa,news
+nannews.ng,News Agency of Nigeria,news
+nbcnews.com,NBC News,news
+netic-news.net,Netic News,news
+news-medical.net,News-Medical,news
+news.cn,Xinhua,news
+news.mongabay.com,Mongabay,news
+news.un.org,UN News,news
+newsonair.gov.in,All India Radio,news
+newvision.co.ug,New Vision,news
+nilepost.co.ug,Nile Post,news
+noovo.info,Noovo Info,news
+npr.org,NPR,news
+ny1.com,NY1,news
+outbreaknewstoday.substack.com,Outbreak News Today,news
+outlookindia.com,Outlook India,news
+pbs.org,PBS,news
+pm360online.com,PM360,news
+poynter.org,Poynter,news
+pressafrik.com,PressAfrik,news
+pressreader.com,PressReader,news
+prnewswire.com,PR Newswire,news
+qatar-tribune.com,Qatar Tribune,news
+radiomoto.net,Radio Moto,news
+radiookapi.net,Radio Okapi,news
+radiotamazuj.org,Radio Tamazuj,news
+report.az,Report.az,news
+reporter.cd,Reporter.cd,news
+reuters.com,Reuters,news
+reutersconnect.com,Reuters,news
+rfi.fr,RFI,news
+riotimesonline.com,Rio Times,news
+rtavenirituri.com,Radio Télé Avenir Ituri,news
+rtmca.net,RTMCA,news
+rtnc.cd,RTNC,news
+sabcnews.com,SABC News,news
+sciencescheck.org,Sciences Check,news
+scientificamerican.com,Scientific American,news
+scoop-afrique.com,Scoop Afrique,news
+sosmediasburundi.org,SOS Médias Burundi,news
+standardmedia.co.ke,The Standard,news
+statnews.com,STAT,news
+streamlinefeed.co.ke,Streamline Feed,news
+studiohirondellerdc.org,Studio Hirondelle RDC,news
+taipeitimes.com,Taipei Times,news
+theatlantic.com,The Atlantic,news
+thecanadianpressnews.ca,The Canadian Press,news
+thecitizen.co.tz,The Citizen Tanzania,news
+theeastafrican.co.ke,The EastAfrican,news
+theguardian.com,The Guardian,news
+thenewhumanitarian.org,The New Humanitarian,news
+thepeninsulaqatar.com,The Peninsula Qatar,news
+therespondents.co.tz,The Respondents Tanzania,news
+thestar.com.my,The Star Malaysia,news
+theworld.org,The World,news
+thinkglobalhealth.org,Think Global Health,news
+time.com,TIME,news
+timeslive.co.za,TimesLIVE,news
+titrespresse.com,Titres Presse,news
+topafrica.org,Top Africa,news
+tribuneonlineng.com,Nigerian Tribune,news
+ubc.go.ug,Uganda Broadcasting Corporation,news
+usnews.com,U.S. News & World Report,news
+vidal.fr,VIDAL,news
+visiondarunews.com,Vision d'Aru News,news
+von.gov.ng,Voice of Nigeria,news
+washingtonpost.com,The Washington Post,news
+washingtontimes.com,The Washington Times,news
+wionews.com,WION,news
+wsws.org,World Socialist Web Site,news
+yahoo.com,Yahoo,news
+youngpostclub.com,Young Post,news
+capc-ac.net,CAPC-AC,government
+congress.gov,US Congress,government
+diplomatie.gouv.fr,French Ministry for Europe and Foreign Affairs,government
+eac.int,East African Community,government
+eeas.europa.eu,EU External Action Service,government
+eurobats.org,UNEP/EUROBATS,government
+federalregister.gov,US Federal Register,government
+govinfo.gov,US GovInfo,government
+icao.int,ICAO,government
+icpac.net,IGAD Climate Prediction and Applications Centre,government
+igad.int,IGAD,government
+mod.gov.rw,Rwanda Ministry of Defence,government
+mwe.go.ug,Uganda Ministry of Water and Environment,government
+noaa.gov,NOAA,government
+parliament.go.ug,Parliament of Uganda,government
+primature.gouv.cd,DRC Prime Minister's Office,government
+smartraveller.gov.au,Smartraveller (Australia),government
+state.gov,US Department of State,government
+un.org,United Nations,government
+usembassy.gov,US Embassy,government
+usmission.gov,US Mission,government
+uspto.gov,USPTO,government
+wmo.int,WMO,government
+worldbank.org,World Bank,government
+zra.org.zm,Zambia Revenue Authority,government
+wikipedia.org,Wikipedia,encyclopedia
+discourse.group,Discourse forum,blog_forum
+epidemiological.org,epidemiological.org forum,blog_forum
+medium.com,Medium,blog_forum
+substack.com,Substack,blog_forum
+criticalthreats.org,Critical Threats,company_thinktank
+exiger.com,Exiger,company_thinktank
+geopoll.com,GeoPoll,company_thinktank
+kas.de,Konrad-Adenauer-Stiftung,company_thinktank
+bsky.app,Bluesky,social_media
+dailymotion.com,Dailymotion,social_media
+facebook.com,Facebook,social_media
+fxtwitter.com,X,social_media
+instagram.com,Instagram,social_media
+linkedin.com,LinkedIn,social_media
+reddit.com,Reddit,social_media
+sotwe.com,X,social_media
+t.me,Telegram,social_media
+telegram.me,Telegram,social_media
+threads.net,Threads,social_media
+tiktok.com,TikTok,social_media
+twitter.com,X,social_media
+twstalker.com,X,social_media
+x.com,X,social_media
+xcancel.com,X,social_media
+youtu.be,YouTube,video_platform
+youtube-nocookie.com,YouTube,video_platform
+youtube.com,YouTube,video_platform

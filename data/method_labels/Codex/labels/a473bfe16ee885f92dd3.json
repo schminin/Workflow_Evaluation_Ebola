@@ -1,0 +1,76 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "a473bfe16ee885f92dd3",
+  "input_file": "results/forecast_methods/inputs/2026-10-27/Codex_all-data_offline_numbers_a473bfe16ee885f92dd3.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "judgemental",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "mixed",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"use the recent two-week rate, 70 3/7/day, rounded to **70/day**.\" (explanation L98); \"The bridging median is 70 x 8 = **560** and each subsequent weekly marginal median is 70 x 7 = **490**.\" (explanation L98)",
+        "parameter_selection": "\"uncertainty is judgmentally calibrated to the recent levels, daily reporting variability, the partial prior comparison and persistent access/reporting uncertainty.\" (explanation L118); \"The central path's N2 differs from the marginal median by **10 cases** and **7 deaths**, small elicited perturbations for reporting timing.\" (explanation L122)",
+        "uncertainty_methods": "\"specify **20 equally probable complete scenarios**, each probability **5%**.\" (explanation L116); \"Later lower scenarios allow benefits from engagement, continuity and possible pharmaceutical effects\" (explanation L102); \"These elicited lower tails allow sustained improvement or delayed reports; the longer upper tails allow adverse persistence and catch-up.\" (explanation L120)",
+        "computation": "\"All arithmetic, date differences, scenario sums, ordering and quantile extraction were done by hand.\" (explanation L39); \"The bridging median is 70 x 8 = **560**\" (explanation L98); \"The N columns below are elicited future reported additions\" (explanation L116); \"Copy their first 19 entries to the CSV.\" (explanation L183)",
+        "spatial_information": "\"interrupted response activities during a Nia-Nia strike and continuing services amid supply and partner gaps in Katwa.\" (explanation L70); \"This supports uncertainty about reporting and response continuity\" (explanation L70); \"persistent access/reporting uncertainty\" (explanation L118)"
+      },
+      "confidence": "high",
+      "notes": "Central values are calculated by hand from the metric's recent reporting level. The remaining primary new-count quantile values use directly elicited counts in an ordered scenario grid. Observed local response interruptions informed reporting uncertainty. L108–L112 explicitly connect the partial prior comparison to the central update."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "judgemental",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "mixed",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"Weighted weekly level = (2 x 280 + 225)/3\" (explanation L100); \"Thus the bridging marginal median is 37 x 8 = **296**, and each later weekly marginal median is 37 x 7 = **259**.\" (explanation L100)",
+        "parameter_selection": "\"uncertainty is judgmentally calibrated to the recent levels, daily reporting variability, the partial prior comparison and persistent access/reporting uncertainty.\" (explanation L118); \"The central path's N2 differs from the marginal median by **10 cases** and **7 deaths**, small elicited perturbations for reporting timing.\" (explanation L122); \"The two-to-one weighting is an explicit smoothing judgment\" (explanation L100)",
+        "uncertainty_methods": "\"specify **20 equally probable complete scenarios**, each probability **5%**.\" (explanation L116); \"Later lower scenarios allow benefits from engagement, continuity and possible pharmaceutical effects\" (explanation L102); \"These elicited lower tails allow sustained improvement or delayed reports; the longer upper tails allow adverse persistence and catch-up.\" (explanation L120)",
+        "computation": "\"All arithmetic, date differences, scenario sums, ordering and quantile extraction were done by hand.\" (explanation L39); \"the bridging marginal median is 37 x 8 = **296**\" (explanation L100); \"The N columns below are elicited future reported additions\" (explanation L116); \"Copy their first 19 entries to the CSV.\" (explanation L183)",
+        "spatial_information": "\"interrupted response activities during a Nia-Nia strike and continuing services amid supply and partner gaps in Katwa.\" (explanation L70); \"This supports uncertainty about reporting and response continuity\" (explanation L70); \"persistent access/reporting uncertainty\" (explanation L118)"
+      },
+      "confidence": "high",
+      "notes": "Central values are calculated by hand from the metric's recent reporting level. The remaining primary new-count quantile values use directly elicited counts in an ordered scenario grid. Observed local response interruptions informed reporting uncertainty. L108–L112 explicitly connect the partial prior comparison to the central update."
+    }
+  ]
+}

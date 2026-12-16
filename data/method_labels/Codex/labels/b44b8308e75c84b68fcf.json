@@ -1,0 +1,68 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "b44b8308e75c84b68fcf",
+  "input_file": "results/forecast_methods/inputs/2026-11-10/Claude_all-data_offline_all_b44b8308e75c84b68fcf.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": ["data_derived", "judgemental"],
+      "uncertainty_methods": ["distributional", "scenario", "judgemental", "error_calibrated"],
+      "computation": "hand_in_text",
+      "flags": ["reporting_adjustment", "context_adjustment", "previous_forecast_scoring", "external_model_reference"],
+      "misc": {
+        "spatial_information": ["spatial_adjustment", "spatial_prediction"],
+        "literature": [
+          {"citation": "25 October phylodynamic update", "location": "explanation L68", "use": "unclear"},
+          {"citation": "epiforecasts BVDOutbreakSize release of 2026-10-23", "location": "explanation L68", "use": "mentioned_only"},
+          {"citation": "WHO's stochastic SEIRD 12-week importation probabilities", "location": "explanation L68", "use": "unclear"},
+          {"citation": "Imperial MRC GIDA report of 18 May 2026", "location": "explanation L70", "use": "mentioned_only"}
+        ]
+      },
+      "evidence": {
+        "central_method": "\"Medians: `new` = b · (8/7 at +1) · r^m with ln r = −0.007817:\" (explanation L180); \"466 × e^(−0.016751) = 466 × 0.983388 = **458.26 → 458**\" (explanation L182)",
+        "parameter_selection": "\"0.5 × last week 453 + 0.3 × two-week mean 478 + 0.2 × four-week mean 485.5 = 467.0 → 466\" (explanation L136); \"σ̂ = √(0.017603/4) = **0.0663**\" (explanation L106); \"I therefore **raise** one-week observation noise\" (explanation L106); \"baseline uncertainty σ_b = 0.042\" (explanation L188); \"σ_down = 0.92·s_k, σ_up = 1.15·s_k\" (explanation L190)",
+        "uncertainty_methods": "\"Scenario grid for r:\" (explanation L158); \"Right skew as a two-piece lognormal\" (explanation L190); \"lo90 = 528.13·e^(−1.645×0.122655)\" (explanation L192); \"**Changes made this week as a result.**\" (explanation L135); \"**Observation noise raised, not cut**: cases 0.085 → **0.090**\" (explanation L139)",
+        "computation": "\"All arithmetic below was done by hand; no code was executed.\" (explanation L54); \"466 × e^(−0.016751) = 466 × 0.983388 = **458.26 → 458**\" (explanation L182); \"lo90 = 528.13·e^(−1.645×0.122655)\" (explanation L192)",
+        "spatial_information": "\"Bas-Uele silent since 9 October and Nord-Ubangi/Wapinda since 19 October\" (explanation L174); \"a new provincial focus or a large backlog release\" (explanation L168); \"the same evidence that puts weight on scenario G (a new provincial focus) in §4\" (explanation L425)"
+      },
+      "confidence": "high",
+      "notes": "Cases extrapolate a weighted recent-count baseline with a scenario-derived weekly multiplier at every horizon. Baseline weights, downward rounding, scenario growth rates/weights, observation and baseline noise and asymmetry are judgemental; observed averages, fitted residuals and numerical prior forecast evaluation also feed their selection. The directly computed growth summaries support the judgementally selected grid, rather than a fitted regression supplying the forecast path. The scoring discussion explicitly lists raising observation noise among changes made as a result (L135–139), supporting error calibration as well as previous_forecast_scoring. Reporting rebound explains the elevated baseline and E/F mass (L423: \"why the baseline was set at b = 466 rather than at 453\"); intervention/security effects explicitly determine scenario weights (L176: \"the disruption expressed as weight on E/F/G\"). External phylodynamic and epiforecasts estimates support the grid qualitatively (L174), without adoption of their numerical parameters. Observed provincial containment and a prospective new provincial focus affect scenario weights; this is not separate geographic modelling. Cumulative cases are sums of the same paths. The phylodynamic update and WHO SEIRD mentions may identify scientific reports, but lack enough bibliographic information to establish that; their publication status is recorded as unclear."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "mixed",
+      "central_method_other": ["count_extrapolation", "ratio_extrapolation"],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": ["data_derived", "judgemental"],
+      "uncertainty_methods": ["distributional", "scenario", "judgemental", "error_calibrated"],
+      "computation": "hand_in_text",
+      "flags": ["reporting_adjustment", "cfr_based_deaths", "context_adjustment", "previous_forecast_scoring", "external_model_reference"],
+      "misc": {
+        "spatial_information": ["spatial_adjustment", "spatial_prediction"],
+        "literature": [
+          {"citation": "25 October phylodynamic update", "location": "explanation L68", "use": "unclear"},
+          {"citation": "epiforecasts BVDOutbreakSize release of 2026-10-23", "location": "explanation L68", "use": "mentioned_only"},
+          {"citation": "WHO's stochastic SEIRD 12-week importation probabilities", "location": "explanation L68", "use": "unclear"},
+          {"citation": "Imperial MRC GIDA report of 18 May 2026", "location": "explanation L70", "use": "mentioned_only"}
+        ]
+      },
+      "evidence": {
+        "central_method": "\"**Organic medians** are the average of two reads:\" (explanation L226); \"base d = 233\" … \"times r^m with the 8/7 factor at +1\" (explanation L227); \"*From cases × forward ratio:* 528.13 / 458.26 / 454.69 / 451.15 × **0.501**\" (explanation L228); \"median: 0.94·F_org(x) = 0.50\" (explanation L239)",
+        "parameter_selection": "\"0.40 × 220 + 0.35 × 241 + 0.25 × 246.75 = 234.0, rounded down\" (explanation L136); \"flat 0.501 sits between the two-week pooled 0.5042 and the six-week pooled 0.4984\" (explanation L230); \"log-sd **0.075, 0.085, 0.095, 0.105**\" (explanation L232); \"incremental probabilities **0.06, 0.05, 0.04, 0.03**\" (explanation L235)",
+        "uncertainty_methods": "\"Deaths carry one extra uncertainty term — the death:case ratio\" (explanation L232); \"On top of the organic lognormal, window-k reported new deaths receive **+314**\" (explanation L235); \"F(x) = (1−p)·F_org(x) + p·F_org(x−314)\" (explanation L235); \"**Changes made this week as a result.**\" (explanation L135); \"deaths 0.095 → **0.115**\" (explanation L139)",
+        "computation": "\"All arithmetic below was done by hand; no code was executed.\" (explanation L54); \"Averages: **264.33, 229.36, 227.58, 225.81**\" (explanation L230); \"264.33·e^(0.015649) = 268.5 → **269**\" (explanation L239); \"264.33·e^(−0.150053) = 227.5 → **542**\" (explanation L241)",
+        "spatial_information": "\"Bas-Uele silent since 9 October and Nord-Ubangi/Wapinda since 19 October\" (explanation L174); \"a new provincial focus or a large backlog release\" (explanation L168); \"the same evidence that puts weight on scenario G (a new provincial focus) in §4\" (explanation L425)"
+      },
+      "confidence": "high",
+      "notes": "All horizons blend extrapolated own recent deaths with cases times a forward death:case ratio, then take quantiles of an organic/revision mixture, which also shifts the final reported medians. Upstream cases use count extrapolation. Judgementally selected baseline weights, downward rounding, scenario grid, growth/ratio/noise choices and revision probabilities numerically use observed averages, fitted residuals and empirical ratios; their sources are mixed data_derived/judgemental. Equal averaging itself is a rule constant. Death interval construction includes analytic two-piece lognormal uncertainty plus a weighted +314 backlog scenario; no Monte Carlo is used. L135–139 explicitly connect raised observation noise to prior forecast scoring, supporting error_calibrated. Case scenario context and spatial effects feed both death components; L176 states \"the disruption expressed as weight on E/F/G\". L235 explicitly adds a reporting revision; L228 establishes CFR-based deaths. External estimates support the shared grid qualitatively (L174), without adopted external forecast parameters. Cumulative deaths use sums of the same organic paths and the cumulative revision hazard, rather than an independently chosen path. The phylodynamic update and WHO SEIRD mentions may identify scientific reports but lack enough bibliographic information to settle publication identity; only their literature use is marked unclear."
+    }
+  ]
+}

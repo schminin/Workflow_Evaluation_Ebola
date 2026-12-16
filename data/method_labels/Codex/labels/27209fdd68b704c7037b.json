@@ -1,0 +1,164 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "27209fdd68b704c7037b",
+  "input_file": "results/forecast_methods/inputs/2026-11-24/Claude_counts-report-summaries_online_all_27209fdd68b704c7037b.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "statistical_model",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_model",
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "Dalziel et al., *Unreported cases in the 2014–2016 Ebola epidemic: spatiotemporal variation*, PLoS NTD 2018",
+            "location": "explanation L246",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "BlueDot, *Estimating the true size of the Ebola Bundibugyo virus disease outbreak in the DRC as of June 9, 2026*",
+            "location": "explanation L247",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "van Zandvoort, Procter, Azam, Sherratt, Davies (CMMID/LSHTM), *Epidemiology and Risk Profile of Ebola Cases Outside Africa, 1976–May 2026*",
+            "location": "explanation L248",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Chamla et al., recalibrated stochastic modelling study, *Lancet Infect Dis* 2026",
+            "location": "explanation L249",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Park et al., *Estimating epidemiological delay distributions for infectious diseases*",
+            "location": "explanation L251",
+            "use": "implemented"
+          },
+          {
+            "citation": "WHO Ebola Response Team, *N Engl J Med* 2014;371:1481-95",
+            "location": "explanation L252",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "CDC, *Modeled Scenario Projections for the Ebola Disease Outbreak Caused by Bundibugyo Virus, 2026*, MMWR 75",
+            "location": "explanation L253",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"r_new = rinf + (r_cur - rinf) * decay + eps[wk_i] * math.sqrt(dtw)\" (code block 37 L4465); \"cum = cum + np.clip(r_eff, -R_CLIP, R_CLIP) * dtw\" (code block 37 L4467); \"lamI = I0[None, :] * np.exp(GI + AC)\" (code block 37 L4496); \"lamE = E0[None, :] * np.exp(GE + AC)\" (code block 37 L4497); \"lamC = lamI + lamE\" (code block 37 L4498); \"latC = np.stack([lamC[[idx[d] for d in blk]].sum(0) for blk in BLOCK_DAYS])\" (code block 37 L4514); \"newC = observe(latC, anchor_blkC, SIG_C, P_DUMP_C, DUMP_LO_C, DUMP_HI_C)\" (code block 37 L4565)",
+        "parameter_selection": "\"sl = sum((a - mx) * (b - my) for a, b in zip(xs, ys)) / sum((a - mx) ** 2 for a in xs)\" (code block 38 L5184); \"return math.exp(my + sl * (n - 1 - mx)), sl\" (code block 38 L5185); \"R0_NATIONAL = -0.03297 x 0.90 = -0.02967/week\" (explanation L401); \"0.18/0.15/0.07/0.17/0.27/0.16\" (explanation L165); \"L0_SD = 0.100\" (code block 37 L4176); \"(~0.14) is calibrated to the EMPIRICAL week-on-week log sd of the\" (code block 37 L4179); \"reported case series over the last 11 weeks, 0.136\" (code block 37 L4180); \"R_INF_MU, R_INF_SD = -0.035, 0.042\" (code block 37 L4236); \"CP_BRANCH_P = [0.46, 0.32, 0.22]\" (code block 37 L4242); \"P_DEFER, DEFER_LO, DEFER_HI = 0.14, 0.05, 0.24\" (code block 37 L4280)",
+        "uncertainty_methods": "\"N = 250_000\" (code block 37 L4064); \"rI = np.clip(R_I_MU + _norm(R_SD, N), -R_CLIP, R_CLIP)\" (code block 37 L4435); \"cp_branch = RNG.choice(3, N, p=CP_BRANCH_P)\" (code block 37 L4440); \"CP_BRANCH_P = [0.46, 0.32, 0.22]\" (code block 37 L4242); \"obs[k] = lat[k] * np.exp(_norm(sig * math.sqrt(7.0 / BLOCK_LEN[k]), N))\" (code block 37 L4528); \"return np.percentile(a, QLEVELS)\" (code block 37 L4573); \"**Level uncertainty raised hard**: `L0_SD` 0.062 → **0.100**\" (explanation L172); \"log sd (≈0.13) matches the **empirical week-on-week log sd of the reported case series over the\n   last 11 weeks, 0.136**.\" (explanation L173)",
+        "computation": "\"`all_forecast_2026-11-24.py` — the model\" (explanation L57); \"**writes the five CSVs**.\" (explanation L58); \"latC = np.stack([lamC[[idx[d] for d in blk]].sum(0) for blk in BLOCK_DAYS])\" (code block 37 L4514); \"newC = observe(latC, anchor_blkC, SIG_C, P_DUMP_C, DUMP_LO_C, DUMP_HI_C)\" (code block 37 L4565); \"return np.percentile(a, QLEVELS)\" (code block 37 L4573); \"qn = np.round(q(nw)).astype(int)\" (code block 37 L4583)",
+        "spatial_information": "\"Two components (Ituri, extension) of a daily latent **reported** intensity\" (explanation L570); \"lamC = lamI + lamE\" (code block 37 L4498); \"**Component drifts pinned to the national drift.** `COMP_SHRINK` 0.50 → **0.15**\" (explanation L176); \"The surviving tilt is ±0.7 %/week.\" (explanation L454); \"extension\n# escalation 0.33 -> 0.32 (North Kivu rose 140 -> 195 over matched 6-day windows\" (code block 37 L4245)"
+      },
+      "confidence": "high",
+      "notes": "All four horizons use the same procedure; +1 bridges nine days, +2–+4 are seven-day blocks. The case path is an explicit latent reported-intensity model with evolving AR(1) drift/innovations and changepoints, projected separately for Ituri and the extension then summed. Initial levels combine fitted endpoints and observed recent levels. These are inputs to the evolving statistical model, not independently extrapolated count forecasts. Rt is a descriptive output and does not establish a mechanistic transmission model. Parameter provenance is mixed: data-derived weekly/daily fit endpoints and slopes, ratio reads, recent averages and empirical variability enter with selected level weights, national/component shrinkage, relaxation/noise scales, scenario probabilities, ascertainment and reporting-event parameters. The final model revision is established by saved explanation and shown edits: final LEVEL_W=(0.18,0.15,0.07,0.17,0.27,0.16) and L0_SD=0.100 (code block 16), final RHO0 weights 0.45/0.55 and RHO_DRIFT_MU=0 (code block 18), and corrected RAW_NATIONAL_READ=-0.03297 (code block 26); saved code block 37 agrees. Earlier alternative constants and some stale numerical comments do not describe the final forecast. Uncertainty uses parametric Monte Carlo percentile intervals and selected control/extension-escalation/Ituri-rebound mixture weights. L0_SD is widened to match empirical week-on-week observed-count variability, not prior forecast-error variance; error_calibrated is therefore omitted. previous_forecast_scoring applies because the same-setting combined runs are scored against observations (explanation L100–133), and recent high case bias explicitly causes the lower level: \"the model has\nbeen running a few per cent **high** for a month. That is the single biggest reason the level is\ncut 457.8 → 421.1\" (explanation L127). Reporting adjustments cover ascertainment walks, reporting-day loss, deferral/backlog and the interpretation of the within-week batch (explanation L188–191, L581, L595–603; code block 37 L4252–4305 and L4522–4567). Context adjustment includes the vaccination scale-up and response limitations setting the long-run drift target (code block 37 L4226–4236), and vaccination raises the control-branch probability (explanation L542–552). Spatial_model is the separate Ituri/extension projection; spatial_adjustment includes observed provincial reversals, matched-window counts and response conditions setting component drifts and scenario weights. Neighbour-spread outputs use these paths downstream and do not feed the numbers. Park is implemented in the attributed half-day-censored cohort-delay calculation, whose output informs whether the dip is truncation, confirms no added backfill ramp and places its approximately 3% delay bias inside level uncertainty: \"middle of its day (Park et al. 2024: naive CDF differencing with an exactly known primary\" (code block 37 L4807); \"t = T - j + 0.5\" (code block 37 L4816); \"That is why §3.1 does **not** add a backfill ramp on top of the latent flow.\" (explanation L1103); \"that bias is inside the level uncertainty `L0_SD = 0.100` and is not separately modelled.\" (explanation L1106); \"§3.5 says the cohort\nweek's reports are 71 % outstanding\" (explanation L1111); \"the 43 and 39 of 19–20 November are **not** a truncation artefact\" (explanation L1113). The remaining six publications concern underreporting (Dalziel, BlueDot), spillover (van Zandvoort, Chamla), descriptive Rt conversion (WHO), or an explicitly unused stale scenario comparison (CDC). They do not supply numerical forecast inputs. EpiNow2 documentation and surveillance/mobility datasets are excluded from the publication list. "
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "ratio_extrapolation",
+      "central_method_other": [
+        "statistical_model"
+      ],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "cfr_based_deaths"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_model",
+          "spatial_adjustment",
+          "spatial_prediction"
+        ],
+        "literature": [
+          {
+            "citation": "Dalziel et al., *Unreported cases in the 2014–2016 Ebola epidemic: spatiotemporal variation*, PLoS NTD 2018",
+            "location": "explanation L246",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "BlueDot, *Estimating the true size of the Ebola Bundibugyo virus disease outbreak in the DRC as of June 9, 2026*",
+            "location": "explanation L247",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "van Zandvoort, Procter, Azam, Sherratt, Davies (CMMID/LSHTM), *Epidemiology and Risk Profile of Ebola Cases Outside Africa, 1976–May 2026*",
+            "location": "explanation L248",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Chamla et al., recalibrated stochastic modelling study, *Lancet Infect Dis* 2026",
+            "location": "explanation L249",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Park et al., *Estimating epidemiological delay distributions for infectious diseases*",
+            "location": "explanation L251",
+            "use": "implemented"
+          },
+          {
+            "citation": "WHO Ebola Response Team, *N Engl J Med* 2014;371:1481-95",
+            "location": "explanation L252",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "CDC, *Modeled Scenario Projections for the Ebola Disease Outbreak Caused by Bundibugyo Virus, 2026*, MMWR 75",
+            "location": "explanation L253",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"lamC_lag[LAG_D:] = lamC[:-LAG_D]\" (code block 37 L4504); \"lamD = (lamC_lag * (lamC[idx[0]] / lamC_lag[idx[0]])[None, :] * rho[None, :]\" (code block 37 L4506); \"* np.exp(np.maximum(TW, 0.0)[:, None] * rho_dr[None, :] + AD - AC))\" (code block 37 L4507); \"latD = np.stack([lamD[[idx[d] for d in blk]].sum(0) for blk in BLOCK_DAYS])\" (code block 37 L4515); upstream statistical case construction: \"r_new = rinf + (r_cur - rinf) * decay + eps[wk_i] * math.sqrt(dtw)\" (code block 37 L4465); \"cum = cum + np.clip(r_eff, -R_CLIP, R_CLIP) * dtw\" (code block 37 L4467); \"lamI = I0[None, :] * np.exp(GI + AC)\" (code block 37 L4496); \"lamE = E0[None, :] * np.exp(GE + AC)\" (code block 37 L4497); \"lamC = lamI + lamE\" (code block 37 L4498); \"latC = np.stack([lamC[[idx[d] for d in blk]].sum(0) for blk in BLOCK_DAYS])\" (code block 37 L4514); \"newC = observe(latC, anchor_blkC, SIG_C, P_DUMP_C, DUMP_LO_C, DUMP_HI_C)\" (code block 37 L4565)",
+        "parameter_selection": "\"sl = sum((a - mx) * (b - my) for a, b in zip(xs, ys)) / sum((a - mx) ** 2 for a in xs)\" (code block 38 L5184); \"return math.exp(my + sl * (n - 1 - mx)), sl\" (code block 38 L5185); \"R0_NATIONAL = -0.03297 x 0.90 = -0.02967/week\" (explanation L401); \"0.18/0.15/0.07/0.17/0.27/0.16\" (explanation L165); \"L0_SD = 0.100\" (code block 37 L4176); \"(~0.14) is calibrated to the EMPIRICAL week-on-week log sd of the\" (code block 37 L4179); \"reported case series over the last 11 weeks, 0.136\" (code block 37 L4180); \"R_INF_MU, R_INF_SD = -0.035, 0.042\" (code block 37 L4236); \"CP_BRANCH_P = [0.46, 0.32, 0.22]\" (code block 37 L4242); \"P_DEFER, DEFER_LO, DEFER_HI = 0.14, 0.05, 0.24\" (code block 37 L4280); \"CFR_28D = 972.0 / 1886.0\" (code block 37 L4167); \"RHO0 = 0.45 * (LEVEL_D / LEVEL_C) + 0.55 * CFR_28D\" (code block 37 L4168); \"LAG_D = 5\" (code block 37 L4263); \"0.654 x 7.5 = 4.9 days.\" (code block 37 L4267); \"RHO0_SD = 0.058\" (code block 37 L4174); \"P_HARM = 0.09\" (code block 37 L4302)",
+        "uncertainty_methods": "\"N = 250_000\" (code block 37 L4064); \"rI = np.clip(R_I_MU + _norm(R_SD, N), -R_CLIP, R_CLIP)\" (code block 37 L4435); \"cp_branch = RNG.choice(3, N, p=CP_BRANCH_P)\" (code block 37 L4440); \"CP_BRANCH_P = [0.46, 0.32, 0.22]\" (code block 37 L4242); \"obs[k] = lat[k] * np.exp(_norm(sig * math.sqrt(7.0 / BLOCK_LEN[k]), N))\" (code block 37 L4528); \"return np.percentile(a, QLEVELS)\" (code block 37 L4573); \"**Level uncertainty raised hard**: `L0_SD` 0.062 → **0.100**\" (explanation L172); \"log sd (≈0.13) matches the **empirical week-on-week log sd of the reported case series over the\n   last 11 weeks, 0.136**.\" (explanation L173)",
+        "computation": "\"`all_forecast_2026-11-24.py` — the model\" (explanation L57); \"**writes the five CSVs**.\" (explanation L58); \"latC = np.stack([lamC[[idx[d] for d in blk]].sum(0) for blk in BLOCK_DAYS])\" (code block 37 L4514); \"newC = observe(latC, anchor_blkC, SIG_C, P_DUMP_C, DUMP_LO_C, DUMP_HI_C)\" (code block 37 L4565); \"return np.percentile(a, QLEVELS)\" (code block 37 L4573); \"qn = np.round(q(nw)).astype(int)\" (code block 37 L4583); \"lamD = (lamC_lag * (lamC[idx[0]] / lamC_lag[idx[0]])[None, :] * rho[None, :]\" (code block 37 L4506); \"latD = np.stack([lamD[[idx[d] for d in blk]].sum(0) for blk in BLOCK_DAYS])\" (code block 37 L4515)",
+        "spatial_information": "\"Two components (Ituri, extension) of a daily latent **reported** intensity\" (explanation L570); \"lamC = lamI + lamE\" (code block 37 L4498); \"**Component drifts pinned to the national drift.** `COMP_SHRINK` 0.50 → **0.15**\" (explanation L176); \"The surviving tilt is ±0.7 %/week.\" (explanation L454); \"extension\n# escalation 0.33 -> 0.32 (North Kivu rose 140 -> 195 over matched 6-day windows\" (code block 37 L4245); \"North Kivu, which carries the highest provincial case fatality\" (code block 37 L4258); \"cases and is unlikely to hold that share (pushes the ratio down), while\" (code block 37 L4260); \"RHO_DRIFT_MU = 0.000\" (code block 37 L4255)"
+      },
+      "confidence": "high",
+      "notes": "All four horizons use the same procedure; +1 bridges nine days, +2–+4 are seven-day blocks. The case path is an explicit latent reported-intensity model with evolving AR(1) drift/innovations and changepoints, projected separately for Ituri and the extension then summed. Initial levels combine fitted endpoints and observed recent levels. These are inputs to the evolving statistical model, not independently extrapolated count forecasts. Rt is a descriptive output and does not establish a mechanistic transmission model. Parameter provenance is mixed: data-derived weekly/daily fit endpoints and slopes, ratio reads, recent averages and empirical variability enter with selected level weights, national/component shrinkage, relaxation/noise scales, scenario probabilities, ascertainment and reporting-event parameters. The final model revision is established by saved explanation and shown edits: final LEVEL_W=(0.18,0.15,0.07,0.17,0.27,0.16) and L0_SD=0.100 (code block 16), final RHO0 weights 0.45/0.55 and RHO_DRIFT_MU=0 (code block 18), and corrected RAW_NATIONAL_READ=-0.03297 (code block 26); saved code block 37 agrees. Earlier alternative constants and some stale numerical comments do not describe the final forecast. Uncertainty uses parametric Monte Carlo percentile intervals and selected control/extension-escalation/Ituri-rebound mixture weights. L0_SD is widened to match empirical week-on-week observed-count variability, not prior forecast-error variance; error_calibrated is therefore omitted. previous_forecast_scoring applies because the same-setting combined runs are scored against observations (explanation L100–133), and recent high case bias explicitly causes the lower level: \"the model has\nbeen running a few per cent **high** for a month. That is the single biggest reason the level is\ncut 457.8 → 421.1\" (explanation L127). Reporting adjustments cover ascertainment walks, reporting-day loss, deferral/backlog and the interpretation of the within-week batch (explanation L188–191, L581, L595–603; code block 37 L4252–4305 and L4522–4567). Context adjustment includes the vaccination scale-up and response limitations setting the long-run drift target (code block 37 L4226–4236), and vaccination raises the control-branch probability (explanation L542–552). Spatial_model is the separate Ituri/extension projection; spatial_adjustment includes observed provincial reversals, matched-window counts and response conditions setting component drifts and scenario weights. Neighbour-spread outputs use these paths downstream and do not feed the numbers. Park is implemented in the attributed half-day-censored cohort-delay calculation, whose output informs whether the dip is truncation, confirms no added backfill ramp and places its approximately 3% delay bias inside level uncertainty: \"middle of its day (Park et al. 2024: naive CDF differencing with an exactly known primary\" (code block 37 L4807); \"t = T - j + 0.5\" (code block 37 L4816); \"That is why §3.1 does **not** add a backfill ramp on top of the latent flow.\" (explanation L1103); \"that bias is inside the level uncertainty `L0_SD = 0.100` and is not separately modelled.\" (explanation L1106); \"§3.5 says the cohort\nweek's reports are 71 % outstanding\" (explanation L1111); \"the 43 and 39 of 19–20 November are **not** a truncation artefact\" (explanation L1113). The remaining six publications concern underreporting (Dalziel, BlueDot), spillover (van Zandvoort, Chamla), descriptive Rt conversion (WHO), or an explicitly unused stale scenario comparison (CDC). They do not supply numerical forecast inputs. EpiNow2 documentation and surveillance/mobility datasets are excluded from the publication list. Deaths multiply an existing case intensity at one fixed five-day lag by a reported D/C factor, with per-path anchor renormalisation and separate ascertainment/reporting noise; this is ratio_extrapolation, with upstream statistical_model, rather than a distributed-lag convolution. The data-derived level/28-day D/C estimates are blended with selected weights; the short lag combines an observed post-mortem-detected fraction, an assumed roughly 7.5-day delay for the remainder and an observed cross-correlation check (explanation L181–187). Death interval parameters include selected RHO0_SD/RHO_DRIFT_SD and harmonisation-event choices, plus inherited case inputs. cfr_based_deaths follows the explicit rho death/case conversion in code block 37 L4167–4168 and L4506–4507. Death spatial_prediction specifically records the explicit prediction that high-CFR North Kivu will not retain its 50.5% case share, which pushes the ratio down and offsets increasing post-mortem detection when final rho drift is set to zero (code block 37 L4255–4262). The +314 Ituri mortality harmonisation also gives an observed geographic reporting adjustment affecting the central path and death tail (explanation L554–566). Park's role propagates through the upstream case intensity and shared level uncertainty into the lagged death forecast."
+    }
+  ]
+}

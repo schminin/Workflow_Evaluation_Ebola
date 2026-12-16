@@ -1,0 +1,147 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "5a9b24789b477031e127",
+  "input_file": "results/forecast_methods/inputs/2026-11-24/Claude_counts-report-summaries_online_numbers_5a9b24789b477031e127.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental",
+        "literature_value"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "scenario",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "CDC Center for Forecasting and Outbreak Analytics, \"Scenario assessment: 2026 Ebola disease outbreak caused by Bundibugyo virus in the Democratic Republic of Congo\"",
+            "location": "explanation L138",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Verheyden, Mudogo & Jacquet, \"How Predictable Was the 2026 Bundibugyo Virus Disease Outbreak? A Rolling-Origin Evaluation…\", medRxiv 2026.07.28.26359159",
+            "location": "explanation L139",
+            "use": "numbers_forecast"
+          },
+          {
+            "citation": "CDC, \"Modeled Scenario Projections for the Ebola Disease Outbreak Caused by Bundibugyo Virus, 2026\", MMWR 75(22), 11 June 2026",
+            "location": "explanation L140",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Funk et al., \"Assessing the performance of real-time epidemic forecasts: Ebola in Western Area, Sierra Leone, 2014–15\", PLOS Comput Biol 2019",
+            "location": "explanation L141",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Marsaglia-Tsang",
+            "location": "code block 30 L1893",
+            "use": "unclear"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"L = sum(w * W[k] * math.exp(g * k) for k, w in enumerate(wts)) / sum(wts)\" (code block 51 L4054); \"G_C = (P[\\\"W_BASE\\\"] * 0.0 + P[\\\"W_GLM\\\"] * GGLM_C + P[\\\"W_WK\\\"] * GWK_C\" (code block 51 L4195); \"BASE_C = [(L0_C / 7.0) * math.exp(damped_cum(G_C, t / 7.0))\" (code block 51 L4578); \"lam_c += bl\" (code block 51 L4671)",
+        "parameter_selection": "\"g = (sum((x - mx) * (y - my) for x, y in zip(xs, ys))\" (code block 31 L2371); \"GGLM_C, DISP_C = poisson_loglin(0, P[\\\"GLM_WINDOW\\\"])\" (code block 31 L2425); \"# \\\"the three-week totals fell only marginally, by 6.7% for cases and 4.6% for\" (code block 31 L2431); \"GWHO_C = math.log(1.0 - WHO_CASES_DROP_3WK) / 3.0\" (code block 31 L2435); \"0.8–0.9 on a recent-increment baseline for confirmed cases.\" (explanation L303); \"\\\"W_BASE\\\": 0.42,\" (code block 31 L2093); \"So this run sets the **targets** from the realised-error profile by metric and horizon, with a\" (explanation L641); \"small cushion, and tunes the structural terms to hit them:\" (explanation L642); \"That is inside `SD_REPORT`, which is a plausible magnitude, not an estimated one.\" (explanation L823)",
+        "uncertainty_methods": "\"One joint predictive distribution: **200 000 Monte-Carlo paths**, each drawing a full daily\" (explanation L690); \"off = rng.gauss(0.0, P[\\\"SD_OFFSET\\\"])\" (code block 51 L4635); \"greg = -P[\\\"G_REGIME\\\"]\" (code block 51 L4638); \"greg = P[\\\"G_REGIME\\\"]\" (code block 51 L4640); \"adj = off * (t / 7.0) + rw + rep + greg * max(t - 7, 0) / 7.0\" (code block 51 L4655); \"nc = gammavar(P[\\\"NB_CASES\\\"], rng) / P[\\\"NB_CASES\\\"] * lam_c\" (code block 51 L4675); \"vals = [int(round(quant(arrs[i], p))) for p in QLEVELS]\" (code block 51 L4725); \"So this run sets the **targets** from the realised-error profile by metric and horizon, with a\" (explanation L641); \"small cushion, and tunes the structural terms to hit them:\" (explanation L642)",
+        "computation": "\"**Every value in the CSV is produced by that script; no forecast number is typed in by hand.**\" (explanation L59); \"BASE_C = [(L0_C / 7.0) * math.exp(damped_cum(G_C, t / 7.0))\" (code block 51 L4578); \"lam_c += lat(t)\" (code block 51 L4660); \"nc = gammavar(P[\\\"NB_CASES\\\"], rng) / P[\\\"NB_CASES\\\"] * lam_c\" (code block 51 L4675); \"vals = [int(round(quant(arrs[i], p))) for p in QLEVELS]\" (code block 51 L4725)",
+        "spatial_information": "\"**Down:** WHO's three-week totals fell; Ituri's Mandima, Bunia and Rwampara are falling;\" (explanation L729); \"threshold; Beni, Mutwanga, Oicha and Haut-Uélé are intensifying; a 68th health zone (Watsa) was\" (explanation L735); \"enough to tilt the median, so `P_CONTROL = P_EXPANSION = 0.27` and the mixture **widens without\" (explanation L738); \"A **provincial bottom-up** read is deliberately absent. The 2026-11-17 run scored its own\" (explanation L390)"
+      },
+      "confidence": "high",
+      "notes": "All four horizons extrapolate an observed-count level using a damped growth rule. The level is a weighted mean of observed weeks de-trended using a fitted slope; GLM/log-linear fits supply growth parameters, not their fitted intercepts or independent model predictions. The positive backlog mixture shifts medians but remains an adjustment to this own-count extrapolation. Central data-derived inputs are fitted slopes, the testing/positivity calculation and the observed level/weekday estimates; judgement selects blend/damping/cap parameters. Literature_value includes WHO's externally reported 6.7% three-week decline, transformed only to equivalent weekly log-growth, plus Verheyden's numerical optimal baseline weight 0.8–0.9 explicitly used among the reasons for the chosen persistence weight. The WHO situation/risk report is a documented external parameter reference but is not a scientific publication in F2. For intervals, own earlier forecast errors set the width targets, while cushions, smoothing across horizons, structural/noise terms and regime probabilities are judgementally chosen/tuned. Final values SD_RW=.062, SD_REPORT=.078 and P_BACKLOG=.04/BACKLOG_MED=130/BACKLOG_LSD=.65 supersede earlier drafts (block 43 L3444–3447; final block 51). Although prose says the regime has not activated at +1, the generating code activates it on days 8–9 inside the nine-day +1 window and through +2…+4; classification follows that implementation. The shown observation generator multiplies intensities by gamma draws and stochastically rounds, despite the broader gamma-Poisson wording; distributional/simulation labels do not require a separate Poisson draw. Observed geography informs uncertainty symmetry, but the prior provincial forecast is explicitly removed, so there is no spatial_model or separate prediction of future geographic spread. Verheyden feeds numerical weight/width choices; CDC assessments and Funk provide qualitative support, not an attributed implemented forecast method. Marsaglia-Tsang is listed conservatively with use:unclear because code names a gamma-generation algorithm without establishing whether a specific publication is cited; no bibliographic identity is inferred. This literature-only ambiguity does not lower metric confidence. Flag support: \"a whole window's reported increment. This is what `SD_REPORT = 0.078` (one shock per window,\" (explanation L236); \"**The backlog branch** adds `130·exp(N(0, 0.65²))` cases (and 0.55 of that in deaths) to a\" (explanation L542); \"community. These enter the forecast as **width**, on both sides.\" (explanation L486); \"**Up:** CDC's 2026-11-02 assessment judges Scenario C (large, sustained, rising) most likely,\" (explanation L732); \"enough to tilt the median, so `P_CONTROL = P_EXPANSION = 0.27` and the mixture **widens without\" (explanation L738)."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "statistical_model",
+      "central_method_other": [
+        "count_extrapolation"
+      ],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental",
+        "literature_value"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "scenario",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference",
+        "cfr_based_deaths"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "CDC Center for Forecasting and Outbreak Analytics, \"Scenario assessment: 2026 Ebola disease outbreak caused by Bundibugyo virus in the Democratic Republic of Congo\"",
+            "location": "explanation L138",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Verheyden, Mudogo & Jacquet, \"How Predictable Was the 2026 Bundibugyo Virus Disease Outbreak? A Rolling-Origin Evaluation…\", medRxiv 2026.07.28.26359159",
+            "location": "explanation L139",
+            "use": "numbers_forecast"
+          },
+          {
+            "citation": "CDC, \"Modeled Scenario Projections for the Ebola Disease Outbreak Caused by Bundibugyo Virus, 2026\", MMWR 75(22), 11 June 2026",
+            "location": "explanation L140",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Funk et al., \"Assessing the performance of real-time epidemic forecasts: Ebola in Western Area, Sierra Leone, 2014–15\", PLOS Comput Biol 2019",
+            "location": "explanation L141",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Marsaglia-Tsang",
+            "location": "code block 30 L1893",
+            "use": "unclear"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"s += LAG[k] * (lat(tt) if tt >= 1 else HIST_C[tt])\" (code block 51 L4667); \"lam_d += s * PSI[t - 1] * pf\" (code block 51 L4668); \"PSI = [(L0_D / L0_C) * math.exp(damped_cum(G_PSI, t / 7.0))\" (code block 51 L4581); \"G_PSI = G_D - G_C\" (code block 51 L4199); \"L = sum(w * W[k] * math.exp(g * k) for k, w in enumerate(wts)) / sum(wts)\" (code block 51 L4054); \"G_C = (P[\\\"W_BASE\\\"] * 0.0 + P[\\\"W_GLM\\\"] * GGLM_C + P[\\\"W_WK\\\"] * GWK_C\" (code block 51 L4195); \"BASE_C = [(L0_C / 7.0) * math.exp(damped_cum(G_C, t / 7.0))\" (code block 51 L4578); \"lam_c += bl\" (code block 51 L4671)",
+        "parameter_selection": "\"g = (sum((x - mx) * (y - my) for x, y in zip(xs, ys))\" (code block 31 L2371); \"GGLM_C, DISP_C = poisson_loglin(0, P[\\\"GLM_WINDOW\\\"])\" (code block 31 L2425); \"# \\\"the three-week totals fell only marginally, by 6.7% for cases and 4.6% for\" (code block 31 L2431); \"GWHO_C = math.log(1.0 - WHO_CASES_DROP_3WK) / 3.0\" (code block 31 L2435); \"0.8–0.9 on a recent-increment baseline for confirmed cases.\" (explanation L303); \"\\\"W_BASE\\\": 0.42,\" (code block 31 L2093); \"So this run sets the **targets** from the realised-error profile by metric and horizon, with a\" (explanation L641); \"small cushion, and tunes the structural terms to hit them:\" (explanation L642); \"That is inside `SD_REPORT`, which is a plausible magnitude, not an estimated one.\" (explanation L823); \"GWHO_D = math.log(1.0 - WHO_DEATHS_DROP_3WK) / 3.0\" (code block 31 L2436); \"\\\"LAG_K0\\\": 0.45, \\\"LAG_K1\\\": 0.20, \\\"LAG_K2\\\": 0.15, \\\"LAG_K3\\\": 0.10,\" (code block 31 L2136); \"psi(t) = 0.5445 * exp( integral of G_PSI * PHI^u du, 0..t/7 weeks )\" (explanation L432); \"which is a guess disciplined by four clean weeks — not a measurement.\" (explanation L819)",
+        "uncertainty_methods": "\"One joint predictive distribution: **200 000 Monte-Carlo paths**, each drawing a full daily\" (explanation L690); \"off = rng.gauss(0.0, P[\\\"SD_OFFSET\\\"])\" (code block 51 L4635); \"greg = -P[\\\"G_REGIME\\\"]\" (code block 51 L4638); \"greg = P[\\\"G_REGIME\\\"]\" (code block 51 L4640); \"adj = off * (t / 7.0) + rw + rep + greg * max(t - 7, 0) / 7.0\" (code block 51 L4655); \"nc = gammavar(P[\\\"NB_CASES\\\"], rng) / P[\\\"NB_CASES\\\"] * lam_c\" (code block 51 L4675); \"vals = [int(round(quant(arrs[i], p))) for p in QLEVELS]\" (code block 51 L4725); \"So this run sets the **targets** from the realised-error profile by metric and horizon, with a\" (explanation L641); \"small cushion, and tunes the structural terms to hit them:\" (explanation L642); \"nd = gammavar(P[\\\"NB_DEATHS\\\"], rng) / P[\\\"NB_DEATHS\\\"] * lam_d\" (code block 51 L4676); \"lam_d += P[\\\"HARM_MED\\\"] * math.exp(rng.gauss(0.0, P[\\\"HARM_LSD\\\"]))\" (code block 51 L4674)",
+        "computation": "\"**Every value in the CSV is produced by that script; no forecast number is typed in by hand.**\" (explanation L59); \"BASE_C = [(L0_C / 7.0) * math.exp(damped_cum(G_C, t / 7.0))\" (code block 51 L4578); \"lam_c += lat(t)\" (code block 51 L4660); \"nc = gammavar(P[\\\"NB_CASES\\\"], rng) / P[\\\"NB_CASES\\\"] * lam_c\" (code block 51 L4675); \"vals = [int(round(quant(arrs[i], p))) for p in QLEVELS]\" (code block 51 L4725); \"lam_d += s * PSI[t - 1] * pf\" (code block 51 L4668)",
+        "spatial_information": "\"**Down:** WHO's three-week totals fell; Ituri's Mandima, Bunia and Rwampara are falling;\" (explanation L729); \"threshold; Beni, Mutwanga, Oicha and Haut-Uélé are intensifying; a 68th health zone (Watsa) was\" (explanation L735); \"enough to tilt the median, so `P_CONTROL = P_EXPANSION = 0.27` and the mixture **widens without\" (explanation L738); \"A **provincial bottom-up** read is deliberately absent. The 2026-11-17 run scored its own\" (explanation L390); \"within 0.10. Independently, the mechanism is visible in the provincial split: INSP for\" (explanation L438); \"new confirmations against Ituri's 59.0 %, so a rising North Kivu share pushes ψ up.\" (explanation L440)"
+      },
+      "confidence": "high",
+      "notes": "All four horizons extrapolate an observed-count level using a damped growth rule. The level is a weighted mean of observed weeks de-trended using a fitted slope; GLM/log-linear fits supply growth parameters, not their fitted intercepts or independent model predictions. The positive backlog mixture shifts medians but remains an adjustment to this own-count extrapolation. Central data-derived inputs are fitted slopes, the testing/positivity calculation and the observed level/weekday estimates; judgement selects blend/damping/cap parameters. Literature_value includes WHO's externally reported 6.7% three-week decline, transformed only to equivalent weekly log-growth, plus Verheyden's numerical optimal baseline weight 0.8–0.9 explicitly used among the reasons for the chosen persistence weight. The WHO situation/risk report is a documented external parameter reference but is not a scientific publication in F2. For intervals, own earlier forecast errors set the width targets, while cushions, smoothing across horizons, structural/noise terms and regime probabilities are judgementally chosen/tuned. Final values SD_RW=.062, SD_REPORT=.078 and P_BACKLOG=.04/BACKLOG_MED=130/BACKLOG_LSD=.65 supersede earlier drafts (block 43 L3444–3447; final block 51). Although prose says the regime has not activated at +1, the generating code activates it on days 8–9 inside the nine-day +1 window and through +2…+4; classification follows that implementation. The shown observation generator multiplies intensities by gamma draws and stochastically rounds, despite the broader gamma-Poisson wording; distributional/simulation labels do not require a separate Poisson draw. Observed geography informs uncertainty symmetry, but the prior provincial forecast is explicitly removed, so there is no spatial_model or separate prediction of future geographic spread. Verheyden feeds numerical weight/width choices; CDC assessments and Funk provide qualitative support, not an attributed implemented forecast method. Marsaglia-Tsang is listed conservatively with use:unclear because code names a gamma-generation algorithm without establishing whether a specific publication is cited; no bibliographic identity is inferred. This literature-only ambiguity does not lower metric confidence. Flag support: \"a whole window's reported increment. This is what `SD_REPORT = 0.078` (one shock per window,\" (explanation L236); \"**The backlog branch** adds `130·exp(N(0, 0.65²))` cases (and 0.55 of that in deaths) to a\" (explanation L542); \"community. These enter the forecast as **width**, on both sides.\" (explanation L486); \"**Up:** CDC's 2026-11-02 assessment judges Scenario C (large, sustained, rising) most likely,\" (explanation L732); \"enough to tilt the median, so `P_CONTROL = P_EXPANSION = 0.27` and the mixture **widens without\" (explanation L738). Deaths use an explicit weighted convolution over lags 0–6 days, making their central family statistical_model, with the case count extrapolation upstream. A fatality ratio psi multiplies that lagged case base, so cfr_based_deaths applies. psi0 is the ratio of locally estimated death/case levels; drift is the difference of the two estimated growth blends, with the death blend adopting WHO's 4.6% three-week decline. Kernel weights, psi shocks and harmonisation probability/size/dispersion are chosen assumptions. The final pre-anchor kernel input uses a smoothed case level instead of raw tail days (block 39 and block 51 L4583–4597). Observed provincial composition explicitly corroborates the psi drift, supplementing inherited spatially adjusted case uncertainty. Death harmonisation adds a reporting mixture, not a second primary central family."
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "4bc476e79be17d302495",
+  "input_file": "results/forecast_methods/inputs/2026-11-03/Claude_counts_offline_numbers_4bc476e79be17d302495.md",
+  "labelled_by": "GPT-6",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "hand_in_text",
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": []
+      },
+      "confidence": "high",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "evidence": {
+        "central_method": "\"λ₀ = **71.8 cases/day** at 10-31. Weekly ratios **1.015 / 1.008 / 1.002 / 0.996**\" (explanation L298); \"Segment integral from boundary rate R over length L: `R × (e^(aL) − 1)/a`.\" (explanation L303)",
+        "parameter_selection": "\"Simple mean = 6.1707/6 = **1.0285**; sd of the six = **0.0329**\" (explanation L262); \"Four judgement calls, each named:\" (explanation L264); \"**The central ratio is set far below the structural mean (1.0285), at roughly one-fifth of its distance above 1.0.**\" (explanation L266)",
+        "uncertainty_methods": "\"median × exp(±φ(|z|) · σ · |z|)\" (explanation L416); \"I publish **cases base σ = 0.140 / 0.150 / 0.164 / 0.182**\" (explanation L425); \"the shoulder diagnostic (only 4 of 11 outturns inside the central 50%, §3.3)\" (explanation L425)",
+        "computation": "\"(1.01716110 − 1)/0.00212694 = 0.01716110/0.00212694 = **8.068450**. × 71.8 = **579.31**\" (explanation L314); \"lo90 = 579.31 × e^(−1.6449 × 0.1323)\" (explanation L444); \"All arithmetic above was done by hand; no script was written or executed.\" (explanation L499)",
+        "spatial_information": "ABSENT: no sub-national outbreak counts, affected-area observations or geographic-spread reasoning appears in the numbers explanation L37–L499; the unused mobility README and other countries are explicitly excluded at L58."
+      },
+      "notes": "All horizons integrate a piecewise exponential growth rule anchored to the observed case-rate blend; the continuous integration does not make it a fitted statistical or transmission forecast. Fitted slopes and observed block/noise summaries estimate inputs rather than supplying a fitted statistical path. Parameter sources combine numerical observed growth/dispersion estimates with selected recency weights, anti-whipsaw discounts, growth damping, variance-blend weights, interval cushions/skew/shoulders and cross-horizon dependence. Prior outcome scoring lifts growth and confirms the level construction (L150–L165). The prior shoulder-coverage diagnostic explicitly limits the width reduction (L156, L425), so retaining phi and part of the old width is consequential error calibration. Parser/anchor risk and batch-confirmation risk shape width and right-skew (L425, L441). The scenario bracket at L321–L335 is a diagnostic comparison, not an endpoint construction; the drawn-factor distribution is evaluated analytically by hand, without simulation. Cumulative medians sum weekly increments and cumulative intervals use analytic dependence shrinkage."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "hand_in_text",
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": []
+      },
+      "confidence": "high",
+      "metric": "deaths",
+      "central_method": "mixed",
+      "central_method_other": [
+        "count_extrapolation",
+        "ratio_extrapolation"
+      ],
+      "flags": [
+        "reporting_adjustment",
+        "cfr_based_deaths",
+        "previous_forecast_scoring"
+      ],
+      "evidence": {
+        "central_method": "\"*(A) Same-window ratio, 0.520 → 0.518 → 0.516 → 0.514, applied to the unrounded case medians*\" (explanation L378); \"*(B) Direct death-series extrapolation* from λ_D = 37.6/day\" (explanation L379); \"Blend with weights **1 / 1 / 0.5**\" (explanation L382)",
+        "parameter_selection": "\"21-day 767/1489 = **0.51511**; 28-day 989/1923 = **0.51430**\" (explanation L370); \"The drifting ratio is set at **0.520 / 0.518 / 0.516 / 0.514**\" (explanation L370); \"Mean of six = 3.0527/6 = **0.50878** → use **0.509**\" (explanation L372)",
+        "uncertainty_methods": "\"median × exp(±φ(|z|) · σ · |z|)\" (explanation L416); \"I publish **deaths base σ = 0.152 / 0.164 / 0.180 / 0.200**\" (explanation L427); \"the realised level error was −0.0072 in logs\" (explanation L427); \"the batch-confirmation mechanism has no symmetric counterpart\" (explanation L441)",
+        "computation": "\"(301.24 + 301.66 + 0.5 × 300.82)/2.5 = 753.31/2.5 = **301.32**\" (explanation L384); \"Each `new` increment is distributed about its median as median × exp(±φ(|z|) · σ · |z|)\" (explanation L416); \"All arithmetic above was done by hand; no script was written or executed.\" (explanation L499)",
+        "spatial_information": "ABSENT: no geographic outbreak observations or geographic-spread predictions occur in the death method or its upstream case forecast (explanation L37–L499). Mobility and other-country figures are explicitly excluded at L58."
+      },
+      "notes": "At every horizon central deaths blend a contemporaneous CFR conversion of count-extrapolated cases, a separately integrated own-death-count projection, and a one-week-lagged CFR conversion, with weights 1/1/0.5 (L378–L389). Data-derived case/death rates, pooled/lagged CFRs, regression/noise estimates and prior level errors combine with selected growth/CFR drift, recency/blend/variance weights and interval choices; upstream case parameters also feed death routes A/C. Deaths' level-uncertainty shrink explicitly uses the previous death forecast error (L427), and the shared shoulder-coverage diagnostic limits trimming; both justify error_calibrated. Reporting/parser/backlog risk supports width/skew (L425, L441). The same analytical distribution and cumulative dependence shrinkage as cases are evaluated by hand; hypothetical draw language does not establish simulated quantiles. No intervention adjustment is imposed: the explanation explicitly attributes the empirical trajectory to no specific intervention (L271, L481)."
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "0e9547cd8ba351091a5b",
+  "input_file": "results/forecast_methods/inputs/2026-11-03/Codex_counts-report-summaries_offline_all_0e9547cd8ba351091a5b.md",
+  "labelled_by": "GPT-6",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "central_method": "unclear",
+      "central_method_other": [],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "stated_without_derivation",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": []
+      },
+      "confidence": "low",
+      "metric": "cases",
+      "evidence": {
+        "central_method": "ABSENT: explanation L91–L117 claims a hand-built scenario ensemble and supplies final quantile vectors, but gives no generating arithmetic or explicit statement that final central values/path inputs were directly selected. \"I used one hand-built joint ensemble of 100 equal-weight scenario paths.\" (explanation L93)",
+        "parameter_selection": "ABSENT: no numerical growth/level/dispersion/scenario-input derivation or parameter-origin description accompanies the final numbers vectors in explanation L91–L117. Equal weights are the definition of the ensemble, not evidence of additional parameter origins.",
+        "uncertainty_methods": "\"The scenario mixture keeps a central near-plateau/current-trend component, a rebound component, a peak-decline component, and an intervention-compatible plateau component.\" (explanation L95); \"broadens the cumulative tails\" (explanation L89)",
+        "computation": "\"The following vectors are exactly the interval values written\" (explanation L99); \"At +2 through +4 the cumulative rows are the same-path cumulative distribution\" (explanation L110); ABSENT: no arithmetic derives the new-count primary medians/endpoints from observed data or displayed scenario paths (L91–L117).",
+        "spatial_information": "\"The widening is accumulated regime, geographic, reporting-delay and data-quality uncertainty\" (explanation L117)"
+      },
+      "notes": "Low confidence reflects unresolved central generation and parameter origins. The explanation names a hand-built 100-path mixture, but does not show its paths or an explicit growth/CFR/model/direct-value selection rule; unexplained final quantile vectors alone cannot establish judgement. Scenario and judgemental interval labels are supported by the explicit mixture plus the stated decision to broaden tails (L89, L93–L95); no simulation is shown. Primary new medians/endpoints are supplied directly, while the illustrated arithmetic merely adds cumulative anchors, so computation is stated_without_derivation. The prior forecast is compared with partial observed counts and changes or confirms central values (L89); no explicit error-based interval calibration is shown. Reporting catch-up and intervention-compatible paths shape the distribution (L95, L202); geographic uncertainty explicitly widens cumulative intervals (L117), grounded in the province-specific observations at L50. There is no documented CFR route for deaths, and no scientific publication is cited."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "central_method": "unclear",
+      "central_method_other": [],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "stated_without_derivation",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": []
+      },
+      "confidence": "low",
+      "metric": "deaths",
+      "evidence": {
+        "central_method": "ABSENT: explanation L91–L117 claims a hand-built scenario ensemble and supplies final quantile vectors, but gives no generating arithmetic or explicit statement that final central values/path inputs were directly selected. \"I used one hand-built joint ensemble of 100 equal-weight scenario paths.\" (explanation L93)",
+        "parameter_selection": "ABSENT: no numerical growth/level/dispersion/scenario-input derivation or parameter-origin description accompanies the final numbers vectors in explanation L91–L117. Equal weights are the definition of the ensemble, not evidence of additional parameter origins.",
+        "uncertainty_methods": "\"The scenario mixture keeps a central near-plateau/current-trend component, a rebound component, a peak-decline component, and an intervention-compatible plateau component.\" (explanation L95); \"broadens the cumulative tails\" (explanation L89)",
+        "computation": "\"The following vectors are exactly the interval values written\" (explanation L99); \"At +2 through +4 the cumulative rows are the same-path cumulative distribution\" (explanation L110); ABSENT: no arithmetic derives the new-count primary medians/endpoints from observed data or displayed scenario paths (L91–L117).",
+        "spatial_information": "\"The widening is accumulated regime, geographic, reporting-delay and data-quality uncertainty\" (explanation L117)"
+      },
+      "notes": "Low confidence reflects unresolved central generation and parameter origins. The explanation names a hand-built 100-path mixture, but does not show its paths or an explicit growth/CFR/model/direct-value selection rule; unexplained final quantile vectors alone cannot establish judgement. Scenario and judgemental interval labels are supported by the explicit mixture plus the stated decision to broaden tails (L89, L93–L95); no simulation is shown. Primary new medians/endpoints are supplied directly, while the illustrated arithmetic merely adds cumulative anchors, so computation is stated_without_derivation. The prior forecast is compared with partial observed counts and changes or confirms central values (L89); no explicit error-based interval calibration is shown. Reporting catch-up and intervention-compatible paths shape the distribution (L95, L202); geographic uncertainty explicitly widens cumulative intervals (L117), grounded in the province-specific observations at L50. There is no documented CFR route for deaths, and no scientific publication is cited."
+    }
+  ]
+}

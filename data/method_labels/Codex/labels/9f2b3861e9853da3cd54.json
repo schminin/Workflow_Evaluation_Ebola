@@ -1,0 +1,116 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "9f2b3861e9853da3cd54",
+  "input_file": "results/forecast_methods/inputs/2026-10-27/Codex_counts_online_numbers_9f2b3861e9853da3cd54.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_context"
+        ],
+        "literature": [
+          {
+            "citation": "Hyndman and Athanasopoulos, Forecasting: Principles and Practice, 3rd ed., 2021",
+            "location": "explanation L55",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Bracher et al., 2021-02-12",
+            "location": "explanation L56",
+            "use": "implemented"
+          },
+          {
+            "citation": "[Correction, 2022-10-05](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1010592)",
+            "location": "explanation L57",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"r = W_latest/7\" (explanation L96); \"M[h] = sum over t in interval h of r*exp(g*A(t) + delta*t/7 + bias)\" (explanation L100); \"Centers are medians before rounding, with no lognormal mean correction.\" (explanation L121)",
+        "parameter_selection": "\"g = 0.75 * log(W_latest/W_oldest)/2\" (explanation L97); \"Judgmental shrinkage toward zero, retained from prior method.\" (explanation L215); \"Statistical regularization of extrapolated growth\" (explanation L216); \"s_report = max(0.10, sqrt(log(1+sample_daily_CV^2/7)))\" (explanation L112); \"Avoid false certainty from unusually smooth reports; then calibrated.\" (explanation L219); \"Judgmental positive shared reporting dependence\" (explanation L223); \"selected = min(passing, key=lambda c: c['normalized_wis'])['scale']\" (code block 5 L570)",
+        "uncertainty_methods": "\"new[h] = floor(M[h]*exp(selected_scale*shock[h])+0.5)\" (explanation L117); \"Generate 120,000 joint case/death paths\" (explanation L109); \"Independent standard-normal component families supply level, trend, random-walk innovations and interval reporting noise.\" (explanation L121); \"correlation 0.60, a judgmental reporting dependence.\" (explanation L121); \"select the lowest score among scales passing pooled 50%, 80%, 90% coverage floors.\" (explanation L131); \"These discrepancies support retaining a reporting-noise floor.\" (explanation L49)",
+        "computation": "\"x = math.floor(fits[m]['centers'][h]*math.exp(scale*z[m][h])+0.5)\" (code block 5 L597); \"r.update(dict(zip(QNAMES, quantiles(pred[m][typ][h]))))\" (code block 5 L648); \"All CSV values are generated; none are typed as forecasts.\" (explanation L246)",
+        "spatial_information": "\"geographic heterogeneity, fragile progress and no confirmed peak at that publication date.\" (explanation L59); ABSENT: L91–L125 and code block 5 use the national series and report-noise settings, with no geographic input to the computation."
+      },
+      "confidence": "high",
+      "notes": "The observed latest weekly level is extrapolated with an attenuated growth estimate from counts, judgemental trend settings and judgemental baseline noise settings. Coded retrospective forecasts at earlier origins supply error and coverage inputs to choose the final dispersion multiplier. The mounted prior's partially observed endpoint did not supply an exact error for the rule (L179–L188)."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_context"
+        ],
+        "literature": [
+          {
+            "citation": "Hyndman and Athanasopoulos, Forecasting: Principles and Practice, 3rd ed., 2021",
+            "location": "explanation L55",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Bracher et al., 2021-02-12",
+            "location": "explanation L56",
+            "use": "implemented"
+          },
+          {
+            "citation": "[Correction, 2022-10-05](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1010592)",
+            "location": "explanation L57",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"r = W_latest/7\" (explanation L96); \"M[h] = sum over t in interval h of r*exp(g*A(t) + delta*t/7 + bias)\" (explanation L100); \"Centers are medians before rounding, with no lognormal mean correction.\" (explanation L121)",
+        "parameter_selection": "\"g = 0.75 * log(W_latest/W_oldest)/2\" (explanation L97); \"Judgmental shrinkage toward zero, retained from prior method.\" (explanation L215); \"Statistical regularization of extrapolated growth\" (explanation L216); \"s_report = max(0.10, sqrt(log(1+sample_daily_CV^2/7)))\" (explanation L112); \"Avoid false certainty from unusually smooth reports; then calibrated.\" (explanation L219); \"Judgmental positive shared reporting dependence\" (explanation L223); \"selected = min(passing, key=lambda c: c['normalized_wis'])['scale']\" (code block 5 L570)",
+        "uncertainty_methods": "\"new[h] = floor(M[h]*exp(selected_scale*shock[h])+0.5)\" (explanation L117); \"Generate 120,000 joint case/death paths\" (explanation L109); \"Independent standard-normal component families supply level, trend, random-walk innovations and interval reporting noise.\" (explanation L121); \"correlation 0.60, a judgmental reporting dependence.\" (explanation L121); \"select the lowest score among scales passing pooled 50%, 80%, 90% coverage floors.\" (explanation L131); \"These discrepancies support retaining a reporting-noise floor.\" (explanation L49)",
+        "computation": "\"x = math.floor(fits[m]['centers'][h]*math.exp(scale*z[m][h])+0.5)\" (code block 5 L597); \"r.update(dict(zip(QNAMES, quantiles(pred[m][typ][h]))))\" (code block 5 L648); \"All CSV values are generated; none are typed as forecasts.\" (explanation L246)",
+        "spatial_information": "\"geographic heterogeneity, fragile progress and no confirmed peak at that publication date.\" (explanation L59); ABSENT: L91–L125 and code block 5 use the national series and report-noise settings, with no geographic input to the computation."
+      },
+      "confidence": "high",
+      "notes": "The observed latest weekly level is extrapolated with an attenuated growth estimate from counts, judgemental trend settings and judgemental baseline noise settings. Coded retrospective forecasts at earlier origins supply error and coverage inputs to choose the final dispersion multiplier. The mounted prior's partially observed endpoint did not supply an exact error for the rule (L179–L188)."
+    }
+  ]
+}

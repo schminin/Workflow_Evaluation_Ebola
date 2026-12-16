@@ -1,0 +1,106 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "1f8eb7fafb97e4211e1f",
+  "input_file": "results/forecast_methods/inputs/2026-10-27/Codex_counts-report-summaries_online_all_1f8eb7fafb97e4211e1f.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "statistical_model",
+      "central_method_other": [
+        "count_extrapolation"
+      ],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_context"
+        ],
+        "literature": [
+          {
+            "citation": "WHO's 20 August 2026 rapid risk assessment … [WHO RRA, published 2026-08-20, accessed 2026-10-27](https://www.who.int/publications/m/item/who-rapid-risk-assessment-ebola-disease-caused-by-bundibugyo-virus--democratic-republic-of-the-congo-v4)",
+            "location": "explanation L48",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Gomes et al. ([PubMed, 2015, accessed 2026-10-27](https://pubmed.ncbi.nlm.nih.gov/25642360/))",
+            "location": "explanation L49",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"base_week = {m: weekly_increment(lookup, anchor_date, m) for m in (\"cases\", \"deaths\")}\" (code block 15 L1114); \"scenarios.append(next(i for i, bound in enumerate(scenario_cdf) if u <= bound))\" (code block 15 L1131); \"\"cases\": [0.010, 0.075, 0.000, 0.050],\" (code block 15 L1146); \"log_mean = (math.log(base_week[metric] * (8 if k == 0 else 7) / 7.0) + shared_shock[i] + metric_shock[metric][i] + scenario_term + random_walk + catchup + backlog[i][k])\" (code block 15 L1167); \"count = max(0, int(math.floor(rng.gauss(latent, math.sqrt(max(latent, 1.0))) + 0.5)))\" (code block 15 L1175); \"q = qdict([row[k - 1] for row in paths], integer=True)\" (code block 15 L1196)",
+        "parameter_selection": "\"Slopes are net changes in log weekly reported rate. … They are deliberately … broad\" (code block 15 L1143); \"the uncertainty is carried by the broad trend mixture and reporting multiplier.\" (explanation L68); \"scenario_weights = [0.38, 0.22, 0.25, 0.15]\" (code block 15 L1122); \"catchup = [0.060, 0.035, 0.015, 0.000][k]\" (code block 15 L1166); ABSENT: explanation L64–72 and L168–182 and code block 15 L1121–1175 do not document how the shock scales and cases gamma count shape were obtained",
+        "uncertainty_methods": "\"scenarios.append(next(i for i, bound in enumerate(scenario_cdf) if u <= bound))\" (code block 15 L1131); \"scenario_weights = [0.38, 0.22, 0.25, 0.15]\" (code block 15 L1122); \"the uncertainty is carried by the broad trend mixture and reporting multiplier.\" (explanation L68); \"random_walk = rng.gauss(0, 0.045 if metric == \"cases\" else 0.050) * math.sqrt(k + 1)\" (code block 15 L1165); \"latent = rng.gammavariate(shape, mean / shape)\" (code block 15 L1172); \"count = max(0, int(math.floor(rng.gauss(latent, math.sqrt(max(latent, 1.0))) + 0.5)))\" (code block 15 L1175); \"q = qdict([row[k - 1] for row in paths], integer=True)\" (code block 15 L1196)",
+        "computation": "\"log_mean = (math.log(base_week[metric] * (8 if k == 0 else 7) / 7.0) + shared_shock[i] + metric_shock[metric][i] + scenario_term + random_walk + catchup + backlog[i][k])\" (code block 15 L1167); \"latent = rng.gammavariate(shape, mean / shape)\" (code block 15 L1172); \"count = max(0, int(math.floor(rng.gauss(latent, math.sqrt(max(latent, 1.0))) + 0.5)))\" (code block 15 L1175); \"out.append(values[lo] + (values[hi] - values[lo]) * (x - lo))\" (code block 15 L1076); \"q = qdict([row[k - 1] for row in paths], integer=True)\" (code block 15 L1196); \"The generator loaded the DRC series and Uganda series once, derived the shared frame once, then reused the same DRC case paths for Numbers\" (explanation L47)",
+        "spatial_information": "\"the newest repository context documents intermittent provincial alert, contact, post-mortem, and point-of-entry reporting.\" (explanation L64); \"absent or constrained facilities in several provinces.\" (explanation L68); ABSENT: the Numbers explanation and generator give no geographic allocation or adjustment based on where the outbreak is spreading"
+      },
+      "confidence": "low",
+      "notes": "The submitted median at each horizon comes from the predictive scenario mixture. Within each scenario the most recent seven-day cases increment is extrapolated to that horizon with its own trend, then draws account for reporting and count variation. The eight-day bridge uses the case rate over eight days. Scenario trends and catch-up assumptions are judgemental. The numerical source of dispersion and shock scales is undocumented. The latest week's increment is the baseline. The week-to-week growth ratio is printed as context for the scenario choices (code block 15 L1114–1119, L1323). The reporting flag is supported by \"only a small, decaying report catch-up term is added to future report-date counts.\" (explanation L172) The response scenarios draw on \"Response and surveillance improvements support plateau or decline paths\" (explanation L180) Provincial reporting and care are discussed as context. The spillover task uses the DRC case paths downstream, as described in explanation L178. The prior comparison \"cases were below the prior median but deaths were above it, both inside the prior intervals.\" (explanation L182) accompanies a decision that \"keeps broad uncertainty, and gives more explicit weight to death-reporting catch-up and longer-horizon peak-decline paths.\" (explanation L182) The resulting widths come from simulation with chosen assumptions."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "statistical_model",
+      "central_method_other": [
+        "count_extrapolation"
+      ],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_context"
+        ],
+        "literature": [
+          {
+            "citation": "WHO's 20 August 2026 rapid risk assessment … [WHO RRA, published 2026-08-20, accessed 2026-10-27](https://www.who.int/publications/m/item/who-rapid-risk-assessment-ebola-disease-caused-by-bundibugyo-virus--democratic-republic-of-the-congo-v4)",
+            "location": "explanation L48",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Gomes et al. ([PubMed, 2015, accessed 2026-10-27](https://pubmed.ncbi.nlm.nih.gov/25642360/))",
+            "location": "explanation L49",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"base_week = {m: weekly_increment(lookup, anchor_date, m) for m in (\"cases\", \"deaths\")}\" (code block 15 L1114); \"scenarios.append(next(i for i, bound in enumerate(scenario_cdf) if u <= bound))\" (code block 15 L1131); \"\"deaths\": [-0.015, 0.070, 0.000, 0.045],\" (code block 15 L1147); \"log_mean = (math.log(base_week[metric] * (8 if k == 0 else 7) / 7.0) + shared_shock[i] + metric_shock[metric][i] + scenario_term + random_walk + catchup + backlog[i][k])\" (code block 15 L1167); \"count = max(0, int(math.floor(rng.gauss(latent, math.sqrt(max(latent, 1.0))) + 0.5)))\" (code block 15 L1175); \"q = qdict([row[k - 1] for row in paths], integer=True)\" (code block 15 L1196)",
+        "parameter_selection": "\"Slopes are net changes in log weekly reported rate. … They are deliberately … broad\" (code block 15 L1143); \"the uncertainty is carried by the broad trend mixture and reporting multiplier.\" (explanation L68); \"scenario_weights = [0.38, 0.22, 0.25, 0.15]\" (code block 15 L1122); \"catchup = [0.060, 0.035, 0.015, 0.000][k]\" (code block 15 L1166); ABSENT: explanation L64–72 and L168–182 and code block 15 L1121–1175 do not document how the shock scales and deaths gamma count shape were obtained",
+        "uncertainty_methods": "\"scenarios.append(next(i for i, bound in enumerate(scenario_cdf) if u <= bound))\" (code block 15 L1131); \"scenario_weights = [0.38, 0.22, 0.25, 0.15]\" (code block 15 L1122); \"the uncertainty is carried by the broad trend mixture and reporting multiplier.\" (explanation L68); \"random_walk = rng.gauss(0, 0.045 if metric == \"cases\" else 0.050) * math.sqrt(k + 1)\" (code block 15 L1165); \"latent = rng.gammavariate(shape, mean / shape)\" (code block 15 L1172); \"count = max(0, int(math.floor(rng.gauss(latent, math.sqrt(max(latent, 1.0))) + 0.5)))\" (code block 15 L1175); \"q = qdict([row[k - 1] for row in paths], integer=True)\" (code block 15 L1196)",
+        "computation": "\"log_mean = (math.log(base_week[metric] * (8 if k == 0 else 7) / 7.0) + shared_shock[i] + metric_shock[metric][i] + scenario_term + random_walk + catchup + backlog[i][k])\" (code block 15 L1167); \"latent = rng.gammavariate(shape, mean / shape)\" (code block 15 L1172); \"count = max(0, int(math.floor(rng.gauss(latent, math.sqrt(max(latent, 1.0))) + 0.5)))\" (code block 15 L1175); \"out.append(values[lo] + (values[hi] - values[lo]) * (x - lo))\" (code block 15 L1076); \"q = qdict([row[k - 1] for row in paths], integer=True)\" (code block 15 L1196); \"It then draws all four future reported increments and sets cumulative counts pathwise to `anchor + cumulative sum(new)`.\" (explanation L72)",
+        "spatial_information": "\"the newest repository context documents intermittent provincial alert, contact, post-mortem, and point-of-entry reporting.\" (explanation L64); \"absent or constrained facilities in several provinces.\" (explanation L68); ABSENT: the Numbers explanation and generator give no geographic allocation or adjustment based on where the outbreak is spreading"
+      },
+      "confidence": "low",
+      "notes": "The submitted median at each horizon comes from the predictive scenario mixture. Within each scenario the most recent seven-day deaths increment is extrapolated to that horizon with its own trend, then draws account for reporting and count variation. The death forecasts use the observed death increment as their own baseline and share the case model’s scenario and reporting shocks. Scenario trends and catch-up assumptions are judgemental. The numerical source of dispersion and shock scales is undocumented. The latest week's increment is the baseline. The week-to-week growth ratio is printed as context for the scenario choices (code block 15 L1114–1119, L1323). The reporting flag is supported by \"only a small, decaying report catch-up term is added to future report-date counts.\" (explanation L172) The response scenarios draw on \"Response and surveillance improvements support plateau or decline paths\" (explanation L180) Provincial reporting and care are discussed as context. The spillover task uses the DRC case paths downstream, as described in explanation L178. The prior comparison \"cases were below the prior median but deaths were above it, both inside the prior intervals.\" (explanation L182) accompanies a decision that \"keeps broad uncertainty, and gives more explicit weight to death-reporting catch-up and longer-horizon peak-decline paths.\" (explanation L182) The resulting widths come from simulation with chosen assumptions."
+    }
+  ]
+}

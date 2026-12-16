@@ -1,0 +1,178 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "7ec5f4df20295d43b069",
+  "input_file": "results/forecast_methods/inputs/2026-11-17/Claude_all-data_offline_all_7ec5f4df20295d43b069.md",
+  "labelled_by": "Codex",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "hand_in_text",
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment",
+          "spatial_prediction"
+        ],
+        "literature": [
+          {
+            "citation": "epiforecasts BVDOutbreakSize",
+            "location": "explanation L71",
+            "use": "numbers_forecast"
+          },
+          {
+            "citation": "US CDC qualitative scenario assessment (2 Nov, indicators as of 30 Oct)",
+            "location": "explanation L71",
+            "use": "numbers_forecast"
+          },
+          {
+            "citation": "Virological.org genomic report (posted 5 Nov, genomes through 5 Oct)",
+            "location": "explanation L71",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Science (12 Nov): mobility a principal driver of early spatial expansion 10 May–1 June, early doubling time about 10 days.",
+            "location": "explanation L71",
+            "use": "unclear"
+          },
+          {
+            "citation": "Research Square (10 Nov): alert volume +81% per 30 days",
+            "location": "explanation L71",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Research Square funnel-plot preprint (13 Nov)",
+            "location": "explanation L71",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Infectious Diseases of Poverty (5 Nov): Uganda's preparedness instruments cover 47 of 52 components (90.4%) against the DRC's 38 (73.1%)",
+            "location": "explanation L71",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "WHO SEIRD 12-week importation probabilities",
+            "location": "explanation L71",
+            "use": "unclear"
+          },
+          {
+            "citation": "Imperial MRC GIDA report of 18 May 2026",
+            "location": "explanation L73",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "confidence": "low",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "evidence": {
+        "central_method": "\"`new` = b · (8/7 at +1) · r^m with ln r = −0.006212\" (explanation L199); \"460 × 1.142857 × e^(1.071429 × −0.006212)\" (explanation L200)",
+        "parameter_selection": "\"0.5 × last week 456 + 0.3 × two-week mean 454.5 + 0.2 × four-week mean 480.25\" (explanation L155); \"because four independent sources\" (explanation L156); \"I **hold σ_obs = 0.090 for cases**\" (explanation L121); ABSENT: provenance or explicit selection of baseline uncertainty σ_b = 0.042 (L207) is not established elsewhere in explanation L37–L481.",
+        "uncertainty_methods": "\"Log-sd of a single window: s_k = √(m_k²·0.00646389 + σ_obs² + σ_b²)\" (explanation L207); \"Right skew as a two-piece lognormal\" (explanation L209); \"disruption expressed as weight on E/F/G and as the widened noise term\" (explanation L195); \"Scenario grid for r:\" (explanation L177)",
+        "computation": "\"lo90 = 522.228 · e^(−1.645 × 0.120952)\" (explanation L211); \"All arithmetic below was done by hand; no code was executed.\" (explanation L54)",
+        "spatial_information": "\"**three health zones entering or re-entering the record this week\" (explanation L193); \"a new provincial focus or a large backlog release\" (explanation L187); \"clear national decline (Ituri's controlled zones generalise)\" (explanation L182)"
+      },
+      "notes": "All horizons extrapolate the observed weighted case level using the median of a judgementally weighted growth-scenario grid. Documented parameter sources include data-derived fitted residuals and numerical growth summaries, plus judgemental baseline weights, scenario parameters and skew; the origin of σ_b = 0.042 is missing, so parameter selection is unclear and whole-record confidence is low. Reporting and intervention risks set scenario weights (L193–L195); prior scoring explicitly motivates baseline/grid changes (L154–L159), and epiforecasts/CDC externally support the growth choices (L111, L156, L193). The spatial effects include observed zones setting scenario mass and predicted generalisation/new provincial spread in B/G. Epiforecasts and the CDC assessment inform manually selected growth scenarios; the genomic reconstruction supplies qualitative support only. The Science mention may identify research or news, and the WHO SEIRD mention lacks clear publication identity, so their literature use is unclear. The remaining papers serve comparison/background or other deliverables. Cumulative cases are sums of the count-extrapolated path, not an independent central method."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "hand_in_text",
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment",
+          "spatial_prediction"
+        ],
+        "literature": [
+          {
+            "citation": "epiforecasts BVDOutbreakSize",
+            "location": "explanation L71",
+            "use": "numbers_forecast"
+          },
+          {
+            "citation": "US CDC qualitative scenario assessment (2 Nov, indicators as of 30 Oct)",
+            "location": "explanation L71",
+            "use": "numbers_forecast"
+          },
+          {
+            "citation": "Virological.org genomic report (posted 5 Nov, genomes through 5 Oct)",
+            "location": "explanation L71",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Science (12 Nov): mobility a principal driver of early spatial expansion 10 May–1 June, early doubling time about 10 days.",
+            "location": "explanation L71",
+            "use": "unclear"
+          },
+          {
+            "citation": "Research Square (10 Nov): alert volume +81% per 30 days",
+            "location": "explanation L71",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Research Square funnel-plot preprint (13 Nov)",
+            "location": "explanation L71",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Infectious Diseases of Poverty (5 Nov): Uganda's preparedness instruments cover 47 of 52 components (90.4%) against the DRC's 38 (73.1%)",
+            "location": "explanation L71",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "WHO SEIRD 12-week importation probabilities",
+            "location": "explanation L71",
+            "use": "unclear"
+          },
+          {
+            "citation": "Imperial MRC GIDA report of 18 May 2026",
+            "location": "explanation L73",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "confidence": "low",
+      "metric": "deaths",
+      "central_method": "mixed",
+      "central_method_other": [
+        "count_extrapolation",
+        "ratio_extrapolation"
+      ],
+      "flags": [
+        "reporting_adjustment",
+        "cfr_based_deaths",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "evidence": {
+        "central_method": "\"**Organic medians** are the average of two reads:\" (explanation L253); \"*From the deaths series itself:* base d = 242\" (explanation L254); \"*From cases × forward ratio:*\" (explanation L255); \"window-k reported new deaths receive **+314**\" (explanation L262)",
+        "parameter_selection": "\"the flat 0.513 is the six-week pooled ratio\" (explanation L257); \"**Revision probability cut hard**\" (explanation L159); \"deaths cut 0.115 → 0.112\" (explanation L158); ABSENT: provenance or explicit selection of death baseline uncertainty σ_b = 0.046 (L259), and upstream case σ_b = 0.042 (L207), is not established elsewhere in explanation L37–L481.",
+        "uncertainty_methods": "\"Quantiles are read off the mixture CDF F(x) = (1−p)·F_org(x) + p·F_org(x−314).\" (explanation L262); \"same two-piece skew (0.92 / 1.15)\" (explanation L260); \"Scenario grid for r:\" (explanation L177); \"disruption expressed as weight on E/F/G and as the widened noise term\" (explanation L195)",
+        "computation": "\"Averages: **271.32, 235.83, 234.37, 232.92**\" (explanation L257); \"F_org = 0.50/0.97 = 0.515464\" (explanation L266); \"All arithmetic below was done by hand; no code was executed.\" (explanation L54)",
+        "spatial_information": "\"**three health zones entering or re-entering the record this week\" (explanation L193); \"a new provincial focus or a large backlog release\" (explanation L187); \"Deaths = the same r-grid combined with a forward death:case ratio\" (explanation L173)"
+      },
+      "notes": "At every horizon the organic death path averages own-count extrapolation and CFR × the upstream case count extrapolation; reported medians and intervals additionally include the discrete +314 reporting-revision branch. Numerically evaluated revision mixtures are not a transmission model. Observed CFR/variance estimates are data-derived, while scenario weights, baseline weights, variance inflation, skew and revision probabilities involve judgement. Provenance for σ_b = 0.046 and upstream σ_b = 0.042 is missing, requiring unclear parameter selection and low confidence. Own prior scoring changes the forward CFR and revision probability (L152–L159); interval changes reflect observed residuals/ratio variation rather than an explicitly error-calibrated width rule. Geographic adjustment/prediction and intervention effects propagate through the common r-grid and case path. External models support the common growth choices (L111, L156, L193); epiforecasts CFR/funnel-plot ranges at L285 are comparisons. Literature identity ambiguities are as recorded for cases; WHO SEIRD and preparedness/mobility publications serve spread only. Cumulative death mixtures reuse the organic path sums and revision process."
+    }
+  ]
+}

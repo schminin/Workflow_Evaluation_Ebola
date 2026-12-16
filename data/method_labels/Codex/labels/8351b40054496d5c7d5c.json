@@ -1,0 +1,160 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "8351b40054496d5c7d5c",
+  "input_file": "results/forecast_methods/inputs/2026-10-27/Claude_counts-report-summaries_online_numbers_8351b40054496d5c7d5c.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "central_method": "statistical_model",
+      "central_method_other": [
+        "count_extrapolation"
+      ],
+      "parameter_selection": "mixed",
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "scenario",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "confidence": "high",
+      "metric": "cases",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_model",
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "\"How Predictable Was the 2026 Bundibugyo Virus Disease Outbreak? A Rolling-Origin Evaluation …\", medRxiv preprint 2026.07.28.26359159",
+            "location": "explanation L106",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "CDC, \"Modeled Scenario Projections for the Ebola Disease Outbreak Caused by Bundibugyo Virus, 2026\", MMWR 75(22)",
+            "location": "explanation L109",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Research Square preprint, SEIDR model of the 2026 BDBV outbreak … https://www.researchsquare.com/article/rs-10980908/v1",
+            "location": "explanation L110",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Funk et al., \"Assessing the performance of real-time epidemic forecasts: Ebola in Western Area, Sierra Leone, 2014–15\", PLOS Comput Biol 2019",
+            "location": "explanation L111",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "\"Recalibrating probabilistic forecasts of epidemics\", PLOS Comput Biol 2022",
+            "location": "explanation L112",
+            "use": "implemented"
+          },
+          {
+            "citation": "Acklam inverse normal CDF",
+            "location": "code block 19 L1848",
+            "use": "unclear"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"L0 = (1 - LEVEL_BLEND_PREV) * W0 + LEVEL_BLEND_PREV * (W1 * math.exp(G_CEN))\" (code block 39 L3701); \"G_CEN = W_TOP * G_TOP + W_BU * G_BU + W_LAB * G_LAB + W_WHO * G_WHO + PHARMA_EFFECT_PER_WEEK\" (code block 39 L3692); \"lam.append(math.exp(hc(d) + acc + s[k] * (d - prev_end) / 7.0))\" (code block 39 L3803); \"walk += gauss(0.0, SD_RW)\" (code block 39 L3794); \"mc = A0 * rep * sum(lam[WSTART[k] - 1:DAYS[k]])\" (code block 39 L3812); \"if random.random() < P_BACKLOG * (DAYS[k] - WSTART[k] + 1) / 7.0:\" (code block 39 L3828); \"QNC = [recal(quantiles(new_c[k])) for k in range(4)]\" (code block 39 L3865); \"The gap is the **backlog mixture**\" (explanation L456)",
+        "parameter_selection": "\"G_OLS = sum(b / (se * se) for b, se in ols) / wsum\" (code block 39 L3259); \"b, se, disp, n = poisson_glm(DAILY_C, db)\" (code block 39 L3353); \"G_LAB = THRU_DAMP * g_thru + POS_DAMP * g_pos\" (code block 39 L3432); \"G_WHO = math.log(WHO_CASE_RATIO) * 7.0 / WHO_PERIOD_DAYS\" (code block 39 L3442); \"The weights are a judgement call.\" (explanation L410); \"a quarter of the level is taken from the previous week carried forward at `G_CEN`, because the anchor week arrived with a 16 % throughput jump.\" (explanation L421); \"the ten anchor-aligned weekly case totals change by sd(log) = 0.137\" (code block 39 L3069); \"SD_RW = 0.055\" (code block 39 L3076); \"emp50 = cov_cal[50][0] / cov_cal[50][1]\" (code block 39 L3646); \"only `CAL_APPLY = 0.30` of the correction is applied\" (explanation L537)",
+        "uncertainty_methods": "\"reg = G_CONTROL if u < P_CONTROL else (G_EXPANSION if u < P_CONTROL + P_EXPANSION else 0.0)\" (code block 39 L3786); \"s.append(off + walk + (reg if k >= 1 else 0.0))\" (code block 39 L3795); \"P_CONTROL = 0.26\" (code block 39 L3096); \"rep = math.exp(gauss(0.0, SD_REPORT))\" (code block 39 L3811); \"lam_ = random.gammavariate(size, mean / size)\" (code block 39 L3764); \"QNC = [recal(quantiles(new_c[k])) for k in range(4)]\" (code block 39 L3865); \"emp50 = cov_cal[50][0] / cov_cal[50][1]\" (code block 39 L3646); \"CAL = max(CAL_MIN, min(CAL_MAX, 1.0 + CAL_APPLY * (raw_widen - 1.0)))\" (code block 39 L3676); \"only `CAL_APPLY = 0.30` of the correction is applied\" (explanation L537); \"the empirical-coverage recalibration used in §10.3 (`CAL`)\" (explanation L112)",
+        "computation": "\"L0 = (1 - LEVEL_BLEND_PREV) * W0 + LEVEL_BLEND_PREV * (W1 * math.exp(G_CEN))\" (code block 39 L3701); \"lam.append(math.exp(hc(d) + acc + s[k] * (d - prev_end) / 7.0))\" (code block 39 L3803); \"mc = A0 * rep * sum(lam[WSTART[k] - 1:DAYS[k]])\" (code block 39 L3812); \"new_c[k].append(c)\" (code block 39 L3834); \"QNC = [recal(quantiles(new_c[k])) for k in range(4)]\" (code block 39 L3865); \"Every value in the CSV is produced by that script; no forecast number is typed in by hand.\" (explanation L51)",
+        "spatial_information": "\"p = series3[-1] * math.exp(gd)\" (code block 39 L3404); \"proj += p\" (code block 39 L3405); \"G_BU = math.log(proj / sum(prov_week[2][1]))\" (code block 39 L3408); \"G_CEN = W_TOP * G_TOP + W_BU * G_BU + W_LAB * G_LAB + W_WHO * G_WHO + PHARMA_EFFECT_PER_WEEK\" (code block 39 L3692); \"Expansion-tilted: the outbreak reached its … eighth province on 2026-10-16 (Nord-Ubangi), Mahagi (Ituri) re-ignited\" (code block 39 L3081); \"P_CONTROL = 0.26\" (code block 39 L3096)"
+      },
+      "notes": "At all four horizons the recent-count extrapolation supplies the deterministic backbone. The published case medians and endpoints are quantiles of the stochastic rate and reporting model. The backlog mixture shifts the medians (explanation L453–462). Fitted slopes and observed comparison-window ratios supply the growth inputs, while the forecaster chose their blend, anchor reweighting, and trend damping. The forecast uses recent observed variability and prior coverage with chosen shock, regime, and calibration settings. The control mixture incorporates response capacity (\"treatment and transit capacity is still being added and a community blockage\" (code block 39 L3087)). The anchor correction and publication/calendar shocks account for changing detection and reporting (\"a quarter of the level is taken from the previous week carried forward at `G_CEN`, because the anchor week arrived with a 16 % throughput jump.\" (explanation L421)). Prior scores affected anchor and regime choices and the widths (explanation L518–542). The CDC and SEIDR modelling estimates provide comparison and qualitative support (\"used **only** to place the isolation-coverage lever qualitatively, not to set any number\" (explanation L109); explanation L110). The geographically informed regime weights cite observed spread. The Acklam comment names an algorithm and leaves its publication identity unclear."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "central_method": "statistical_model",
+      "central_method_other": [
+        "count_extrapolation"
+      ],
+      "parameter_selection": "mixed",
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "scenario",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "confidence": "high",
+      "metric": "deaths",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental",
+        "literature_value"
+      ],
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference",
+        "cfr_based_deaths"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_model",
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "\"How Predictable Was the 2026 Bundibugyo Virus Disease Outbreak? A Rolling-Origin Evaluation …\", medRxiv preprint 2026.07.28.26359159",
+            "location": "explanation L106",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "CDC, \"Modeled Scenario Projections for the Ebola Disease Outbreak Caused by Bundibugyo Virus, 2026\", MMWR 75(22)",
+            "location": "explanation L109",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Research Square preprint, SEIDR model of the 2026 BDBV outbreak … https://www.researchsquare.com/article/rs-10980908/v1",
+            "location": "explanation L110",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Funk et al., \"Assessing the performance of real-time epidemic forecasts: Ebola in Western Area, Sierra Leone, 2014–15\", PLOS Comput Biol 2019",
+            "location": "explanation L111",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "\"Recalibrating probabilistic forecasts of epidemics\", PLOS Comput Biol 2022",
+            "location": "explanation L112",
+            "use": "implemented"
+          },
+          {
+            "citation": "Acklam inverse normal CDF",
+            "location": "code block 19 L1848",
+            "use": "unclear"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"L0 = (1 - LEVEL_BLEND_PREV) * W0 + LEVEL_BLEND_PREV * (W1 * math.exp(G_CEN))\" (code block 39 L3701); \"lam.append(math.exp(hc(d) + acc + s[k] * (d - prev_end) / 7.0))\" (code block 39 L3803); \"b = A0 * lam[d - 8] if d - 7 >= 1 else HIST.get(d - 7, W0 / 7.0)\" (code block 39 L3816); \"base += PSI_LAG_W * a + (1 - PSI_LAG_W) * b\" (code block 39 L3817); \"md = psi * base\" (code block 39 L3824); \"QND = [recal(quantiles(new_d[k])) for k in range(4)]\" (code block 39 L3866)",
+        "parameter_selection": "\"G_OLS = sum(b / (se * se) for b, se in ols) / wsum\" (code block 39 L3259); \"b, se, disp, n = poisson_glm(DAILY_C, db)\" (code block 39 L3353); \"G_LAB = THRU_DAMP * g_thru + POS_DAMP * g_pos\" (code block 39 L3432); \"G_WHO = math.log(WHO_CASE_RATIO) * 7.0 / WHO_PERIOD_DAYS\" (code block 39 L3442); \"The weights are a judgement call.\" (explanation L410); \"S_COMM = pool_c / pool_t\" (code block 39 L3463); \"CTE_SAME_WINDOW = 0.35\" (code block 39 L3025); \"PSI0 = (1 - PSI_LEVEL_BLEND_TREND) * PSI_EXP + PSI_LEVEL_BLEND_TREND * PSI_FIT_NOW\" (code block 39 L3491); \"Cumulative confirmed-case fatality by province at the anchor, from INSP as … quoted in the repository summaries\" (code block 39 L3045); \"mix.append(sum(v[a] / s * PROV_CFR[PROVS[a]] for a in range(4)))\" (code block 39 L3508); \"PSI_DRIFT = PSI_TREND + PSI_MIX_DRIFT\" (code block 39 L3516); \"sd(ψ′) across the eight weeks in §7.2 is ≈0.034\" (explanation L575); \"emp50 = cov_cal[50][0] / cov_cal[50][1]\" (code block 39 L3646); \"only `CAL_APPLY = 0.30` of the correction is applied\" (explanation L537)",
+        "uncertainty_methods": "\"reg = G_CONTROL if u < P_CONTROL else (G_EXPANSION if u < P_CONTROL + P_EXPANSION else 0.0)\" (code block 39 L3786); \"s.append(off + walk + (reg if k >= 1 else 0.0))\" (code block 39 L3795); \"P_CONTROL = 0.26\" (code block 39 L3096); \"psi_walk += gauss(0.0, PSI_WALK)\" (code block 39 L3819); \"lam_ = random.gammavariate(size, mean / size)\" (code block 39 L3764); \"QND = [recal(quantiles(new_d[k])) for k in range(4)]\" (code block 39 L3866); \"emp50 = cov_cal[50][0] / cov_cal[50][1]\" (code block 39 L3646); \"CAL = max(CAL_MIN, min(CAL_MAX, 1.0 + CAL_APPLY * (raw_widen - 1.0)))\" (code block 39 L3676); \"only `CAL_APPLY = 0.30` of the correction is applied\" (explanation L537); \"the empirical-coverage recalibration used in §10.3 (`CAL`)\" (explanation L112)",
+        "computation": "\"base += PSI_LAG_W * a + (1 - PSI_LAG_W) * b\" (code block 39 L3817); \"md = psi * base\" (code block 39 L3824); \"new_d[k].append(d_)\" (code block 39 L3835); \"QND = [recal(quantiles(new_d[k])) for k in range(4)]\" (code block 39 L3866); \"Every value in the CSV is produced by that script; no forecast number is typed in by hand.\" (explanation L51)",
+        "spatial_information": "\"p = series3[-1] * math.exp(gd)\" (code block 39 L3404); \"proj += p\" (code block 39 L3405); \"G_BU = math.log(proj / sum(prov_week[2][1]))\" (code block 39 L3408); \"G_CEN = W_TOP * G_TOP + W_BU * G_BU + W_LAB * G_LAB + W_WHO * G_WHO + PHARMA_EFFECT_PER_WEEK\" (code block 39 L3692); \"Expansion-tilted: the outbreak reached its … eighth province on 2026-10-16 (Nord-Ubangi), Mahagi (Ituri) re-ignited\" (code block 39 L3081); \"P_CONTROL = 0.26\" (code block 39 L3096); \"mix.append(sum(v[a] / s * PROV_CFR[PROVS[a]] for a in range(4)))\" (code block 39 L3508); \"PSI_DRIFT = PSI_TREND + PSI_MIX_DRIFT\" (code block 39 L3516)"
+      },
+      "notes": "All four weekly death medians use the predictive distribution of a fitted reporting-fatality model applied to a weighted combination of concurrent and seven-day-lagged cases. Recent counts anchor the upstream case extrapolation. Death conversion uses the observed community share, fitted level and trend, judgementally chosen treatment-centre timing, blending and damping, and provincial CFR values adopted from INSP as fixed inputs to mix drift. The last contribution is small and enters the code. Selected death-ratio shocks use observed ratio variability, and upstream case shocks, regimes and prior-score interval recalibration also feed deaths. Reporting effects enter through the shared publication shock and backlog and the upstream case anchor, including the testing denominator (code block 39 L3811–3831 and explanation L421–424). The response-capacity and observed-geography rationales enter the shared mixture (code block 39 L3081–3099). Recent prior scores directly changed the death ratio (explanation L529–532). External model estimates provided upstream comparative context (explanation L109–110). The Acklam comment names an algorithm and leaves its publication identity unclear."
+    }
+  ]
+}

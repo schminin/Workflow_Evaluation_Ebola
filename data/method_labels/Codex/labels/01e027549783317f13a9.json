@@ -1,0 +1,158 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "01e027549783317f13a9",
+  "input_file": "results/forecast_methods/inputs/2026-11-10/Claude_counts-report-summaries_online_numbers_01e027549783317f13a9.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "scenario",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_model",
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "Verheyden, Mudogo & Jacquet, \"How Predictable Was the 2026 Bundibugyo Virus Disease Outbreak? A Rolling-Origin Evaluation of Short-Term Forecast Models, …",
+            "location": "explanation L130",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "CDC, \"Modeled Scenario Projections for the Ebola Disease Outbreak Caused by Bundibugyo Virus, 2026\", MMWR 75(22)",
+            "location": "explanation L132",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Research Square preprint, SEIDR model of the 2026 BDBV outbreak",
+            "location": "explanation L133",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Funk et al., \"Assessing the performance of real-time epidemic forecasts: Ebola in Western Area, Sierra Leone, 2014–15\", PLOS Comput Biol 2019",
+            "location": "explanation L134",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "\"Recalibrating probabilistic forecasts of epidemics\", PLOS Comput Biol 2022",
+            "location": "explanation L135",
+            "use": "implemented"
+          },
+          {
+            "citation": "Acklam inverse normal CDF",
+            "location": "code block 21 L2429",
+            "use": "unclear"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"L0 = (1 - LEVEL_BLEND_EWMA) * WC[-1] + LEVEL_BLEND_EWMA * EWMA\" (code block 21 L2178); \"G_CEN = (W_BASE * G_BASE + W_TOP * G_TOP + W_BU * G_BU + W_LAB * G_LAB\" (code block 21 L2155); \"LAM = {d: A0 * math.exp(gcum(d)) * dowf(d) for d in range(-13, 30)}\" (code block 21 L2212); \"mc = sum(lam_p[d] for d in range(a, b + 1)) + add_c[wi]\" (code block 21 L2579); \"QC_new.append(recal(quantiles(newC[wi])))\" (code block 21 L2628)",
+        "parameter_selection": "\"b, se = ols_logslope([math.log(v) for v in WC[-k:]])\" (code block 21 L2036); \"G_TOP = num / den\" (code block 21 L2063); \"**The weights are the central judgement call of this run.**\" (explanation L602); \"Every value in the CSV is produced by that script; no forecast number is typed in by hand.\" (explanation L56); \"Every judgement call is a **named parameter in section P of the script**\" (explanation L57); \"CAL_RAW = sum(fac) / len(fac)\" (code block 21 L2479); \"CAL = 1.0 + CAL_APPLY * (CAL_RAW - 1.0)\" (code block 21 L2480)",
+        "uncertainty_methods": "\"**150 000 Monte-Carlo paths**\" (explanation L801); \"if u < P_CONTROL:\" (code block 21 L2534); \"elif u < P_CONTROL + P_EXPANSION:\" (code block 21 L2536); \"rep = [rng.gauss(0.0, SD_REPORT) for _ in range(4)]\" (code block 21 L2540); \"nc = gamma_poisson(mc, NB_SIZE_CASES)\" (code block 21 L2584); \"QC_new.append(recal(quantiles(newC[wi])))\" (code block 21 L2628); \"return [med + CAL * (v - med) for v in qs]\" (code block 21 L2622); \"**The intervals are narrowed by 8.6 %.**\" (explanation L781)",
+        "computation": "\"Every value in the CSV is produced by that script; no forecast number is typed in by hand.\" (explanation L56); \"LAM = {d: A0 * math.exp(gcum(d)) * dowf(d) for d in range(-13, 30)}\" (code block 21 L2212); \"mc = sum(lam_p[d] for d in range(a, b + 1)) + add_c[wi]\" (code block 21 L2579); \"QC_new.append(recal(quantiles(newC[wi])))\" (code block 21 L2628)",
+        "spatial_information": "\"Projecting each province one week at its own slope and re-aggregating:\" (explanation L355); \"proj_tot += cur * math.exp(g)\" (code block 21 L2099); \"G_BU = math.log(proj_tot / cur_tot)\" (code block 21 L2100); \"**The regime tilt is pushed a little further toward control**\" (explanation L777); \"on the geographic contraction and the epicentre's decline.\" (explanation L778)"
+      },
+      "confidence": "high",
+      "notes": "The shown final generating script is explicitly linked to every submitted value (explanation L48–59, code block 21 L1524–1526), with invocation in the script references. It supplies empirical medians as well as endpoints from 150,000 predictive paths, including backlog/event shifts; the displayed deterministic central path alone is not the final submitted median. All four weekly horizons and cumulative totals use the same path construction. Intervals combine parametric lognormal/normal/gamma-Poisson draws, Monte Carlo quantiles, an explicit control/expansion/stable regime mixture, chosen dispersion/scenario probabilities and empirical prior-coverage recalibration. The recalibration paper (first cited L135) is explicitly attributed to the CAL calculation and that code is shown and used, so implemented for both metrics. Verheyden et al. supports a persistence-heavy design and restraint in narrowing, but its optimal weights are not adopted (L602–610, L975–979); Funk et al. qualitatively motivates damping and horizon-growing shocks without supplying numerical constants. These are mentioned_only under F2, as are the CDC/MMWR and Research Square external models used as qualitative comparisons. Acklam inverse normal CDF is an algorithm attribution; whether it identifies a scientific publication is unresolved, hence that literature entry has use unclear, which does not lower core-record confidence. Minor verbal mixture-probability summaries are resolved by the final named parameters and code. Cases project their own observed-count level using a blended growth factor: regression/GLM coefficients supply growth estimates, while the fitted models' own predicted levels are not extrapolated. Provincial count extrapolations supply a growth read, not a separately blended fitted-model path. The damped growth and stochastic/reporting corrections remain parameters of this own-count projection. Data-derived sources are estimated slopes, inverse-variance pooling, provincial growth, day factors and empirical coverage; judgemental sources include blend/damping/guard weights, rate-shock dispersions, regime/event probabilities and partial recalibration. Observed provincial projections and contraction enter the growth and regime mixture (spatial_model plus spatial_adjustment), without an explicit future geographic-spread prediction. Reporting adjustments include weekday factors, publication shocks and backlog additions. Context adjustment is explicit in \"a modest *control* tilt, carried by the regime mixture\" (explanation L560) and \"`P_CONTROL = 0.33` at `G_CONTROL = −0.095`/week from +2\" (explanation L581). External model reference is supported by \"used **only** to place the isolation-coverage lever qualitatively, not to set any number\" (explanation L132) and the no-imposed-decline argument (L133). Prior-scoring consequences are detailed L751–795."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "statistical_model",
+      "central_method_other": [
+        "count_extrapolation"
+      ],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental",
+        "literature_value"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "scenario",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "cfr_based_deaths",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_model",
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "Verheyden, Mudogo & Jacquet, \"How Predictable Was the 2026 Bundibugyo Virus Disease Outbreak? A Rolling-Origin Evaluation of Short-Term Forecast Models, …",
+            "location": "explanation L130",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "CDC, \"Modeled Scenario Projections for the Ebola Disease Outbreak Caused by Bundibugyo Virus, 2026\", MMWR 75(22)",
+            "location": "explanation L132",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Research Square preprint, SEIDR model of the 2026 BDBV outbreak",
+            "location": "explanation L133",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Funk et al., \"Assessing the performance of real-time epidemic forecasts: Ebola in Western Area, Sierra Leone, 2014–15\", PLOS Comput Biol 2019",
+            "location": "explanation L134",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "\"Recalibrating probabilistic forecasts of epidemics\", PLOS Comput Biol 2022",
+            "location": "explanation L135",
+            "use": "implemented"
+          },
+          {
+            "citation": "Acklam inverse normal CDF",
+            "location": "code block 21 L2429",
+            "use": "unclear"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"μ(d) = ψ′(d) × [0.7643 λ(d) + 0.2357 λ(d−7)]\" (explanation L645); \"md += psi_p[wi] * (PSI_LAG_W * lam_p[d] + (1 - PSI_LAG_W) * lag)\" (code block 21 L2583); \"LAM = {d: A0 * math.exp(gcum(d)) * dowf(d) for d in range(-13, 30)}\" (code block 21 L2212); \"md = add_d[wi]\" (code block 21 L2580); \"QD_new.append(recal(quantiles(newD[wi])))\" (code block 21 L2629)",
+        "parameter_selection": "\"S_COMM = comm / float(comm + cte)\" (code block 21 L2260); \"PSI0 = PSI_LEVEL_BLEND_TREND * PSI_EW + (1 - PSI_LEVEL_BLEND_TREND) * PSI_FIT\" (code block 21 L2296); \"# cumulative provincial confirmed-case fatality ratios as published by INSP in\" (code block 21 L1881); \"CFR_PROV = {'Ituri': 0.470, 'Nord-Kivu': 0.548, 'Haut-Uele': 0.500,\" (code block 21 L1879); \"**The harmonisation probability is a judgement, not a measurement**\" (explanation L994); \"Every judgement call is a **named parameter in section P of the script**\" (explanation L57); \"CAL_RAW = sum(fac) / len(fac)\" (code block 21 L2479)",
+        "uncertainty_methods": "\"**150 000 Monte-Carlo paths**\" (explanation L801); \"psi_off = rng.gauss(0.0, PSI_SPREAD)\" (code block 21 L2541); \"nd = gamma_poisson(md, NB_SIZE_DEATHS)\" (code block 21 L2585); \"if rng.random() < P_HARMONISATION:\" (code block 21 L2569); \"amt = HARM_DEATHS_MEDIAN * math.exp(rng.gauss(0.0, HARM_LOGSD))\" (code block 21 L2571); \"QD_new.append(recal(quantiles(newD[wi])))\" (code block 21 L2629); \"**The intervals are narrowed by 8.6 %.**\" (explanation L781); \"**The harmonisation probability is a judgement, not a measurement**\" (explanation L994)",
+        "computation": "\"Every value in the CSV is produced by that script; no forecast number is typed in by hand.\" (explanation L56); \"md += psi_p[wi] * (PSI_LAG_W * lam_p[d] + (1 - PSI_LAG_W) * lag)\" (code block 21 L2583); \"nd = gamma_poisson(md, NB_SIZE_DEATHS)\" (code block 21 L2585); \"QD_new.append(recal(quantiles(newD[wi])))\" (code block 21 L2629)",
+        "spatial_information": "\"Projecting each province one week at its own slope and re-aggregating:\" (explanation L355); \"mixes.append(sum(ptab[we][i] / tot * CFR_PROV[PROV[i]] for i in range(5)))\" (code block 21 L2314); \"provincial mix: national ψ′ is a case-share-weighted mix of provincial fatality ratios\" (explanation L468); \"**The regime tilt is pushed a little further toward control**\" (explanation L777); \"on the geographic contraction and the epicentre's decline.\" (explanation L778)"
+      },
+      "confidence": "high",
+      "notes": "The shown final generating script is explicitly linked to every submitted value (explanation L48–59, code block 21 L1524–1526), with invocation in the script references. It supplies empirical medians as well as endpoints from 150,000 predictive paths, including backlog/event shifts; the displayed deterministic central path alone is not the final submitted median. All four weekly horizons and cumulative totals use the same path construction. Intervals combine parametric lognormal/normal/gamma-Poisson draws, Monte Carlo quantiles, an explicit control/expansion/stable regime mixture, chosen dispersion/scenario probabilities and empirical prior-coverage recalibration. The recalibration paper (first cited L135) is explicitly attributed to the CAL calculation and that code is shown and used, so implemented for both metrics. Verheyden et al. supports a persistence-heavy design and restraint in narrowing, but its optimal weights are not adopted (L602–610, L975–979); Funk et al. qualitatively motivates damping and horizon-growing shocks without supplying numerical constants. These are mentioned_only under F2, as are the CDC/MMWR and Research Square external models used as qualitative comparisons. Acklam inverse normal CDF is an algorithm attribution; whether it identifies a scientific publication is unresolved, hence that literature entry has use unclear, which does not lower core-record confidence. Minor verbal mixture-probability summaries are resolved by the final named parameters and code. At every horizon deaths apply a two-point delay kernel over contemporaneous and seven-day-lagged cases; a weighted combination across lags is statistical_model under A, even though its coefficient is a CFR-like conversion. The upstream observed-level case path is count_extrapolation. Data-derived death inputs include the community share, empirical death/lagged-case ratios, weighted means, fitted ratio trend, provincial composition drift and pooled calibration. Judgement supplies lag allocation, trend/mix damping, caps, shock/event parameters and the inherited case-path choices. Literature_value additionally records the unchanged published INSP provincial CFR constants (code L1879–1883), which are documented report values; ordinary sitreps do not enter F2. These constants set the provincial mix drift. Spatial labels inherit provincial case aggregation and observed contraction, and death-specific case-share-weighted provincial CFRs add explicit spatial structure. Reporting adjustment includes post-mortem ascertainment/lag allocation, backlog and the Ituri harmonisation branch; context and external model references are inherited from the case/regime construction (L560–582, L132–133). The CFR-like route materially determines deaths, so cfr_based_deaths applies. Prior coverage is explicitly used to recalibrate every death endpoint (L781–792)."
+    }
+  ]
+}

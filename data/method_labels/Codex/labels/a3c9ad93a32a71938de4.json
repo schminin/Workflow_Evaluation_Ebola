@@ -1,0 +1,68 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "a3c9ad93a32a71938de4",
+  "input_file": "results/forecast_methods/inputs/2026-11-10/Claude_counts_online_all_a3c9ad93a32a71938de4.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": ["data_derived", "judgemental"],
+      "uncertainty_methods": ["distributional", "simulation", "scenario", "judgemental", "error_calibrated"],
+      "computation": "code",
+      "flags": ["reporting_adjustment", "context_adjustment", "previous_forecast_scoring"],
+      "misc": {
+        "spatial_information": ["spatial_model", "spatial_adjustment"],
+        "literature": [
+          {"citation": "CDC *Emerging Infectious Diseases* 32(10), reanalysis of the 2007 Uganda BDBV outbreak", "location": "explanation L119", "use": "mentioned_only"},
+          {"citation": "Preprints.org 202606.0743v1, historical BDBV outbreak analysis", "location": "explanation L120", "use": "mentioned_only"},
+          {"citation": "Höhle & an der Heiden (2014)", "location": "explanation L121", "use": "mentioned_only"},
+          {"citation": "medRxiv 2025.11.25.25340977, *Characterizing spatiotemporal patterns of case reporting backfill*", "location": "explanation L122", "use": "mentioned_only"}
+        ]
+      },
+      "evidence": {
+        "central_method": "\"L0 = {m: sum(LEVEL_W[k]*EST[m][k] for k in LEVEL_W) for m in (\"cases\", \"deaths\")}\" (code block 6 L1999); \"CENTRAL_WK_C = [L0_CASES*(R**W_BLOC)*math.exp(PP_DRIFT[k]) for k, R in enumerate(R_CENTRAL)]\" (code block 6 L2211)",
+        "parameter_selection": "\"computed in the script from the measured ratios, not typed\" (explanation L370); \"This is **halved** (`POSTPEAK_SHRINK = 0.50`) before use\" (explanation L402); \"# ---- JUDGMENT CALL: estimator weights\" (code block 6 L1992); \"Each path draws a shared level factor `LogNormal(0, 0.080)`\" (explanation L488)",
+        "uncertainty_methods": "\"Regime shocks\" (explanation L494); \"up with probability\" (explanation L494); \"down with 0.10 / 0.09 / 0.07\" (explanation L496); \"Each path draws a shared level factor `LogNormal(0, 0.080)`\" (explanation L488); \"q = mono_int([qtl(series[k], p) for p in QL], floor=(0 if typ == \"new\" else anchor))\" (code block 6 L2254); \"The targets are set from the scoring record (§2.4), **widened** by a uniform +0.010 this\" (explanation L623)",
+        "computation": "\"Every published CSV value is produced by `reasoning/code/all_forecast_full_2026-11-10.py` from named parameters\" (explanation L1290–L1292); \"CENTRAL_WK_C = [L0_CASES*(R**W_BLOC)*math.exp(PP_DRIFT[k]) for k, R in enumerate(R_CENTRAL)]\" (code block 6 L2211); \"q = mono_int([qtl(series[k], p) for p in QL], floor=(0 if typ == \"new\" else anchor))\" (code block 6 L2254)",
+        "spatial_information": "\"R_k = 0.463·0.9780^k + 0.453·1.0425^k + 0.084·1.0579^k\" (explanation L535); \"The measured bloc ratios are therefore shrunk toward 1 at **0.25** rather\" (explanation L211); \"and `W_BLOC` is cut **0.50 → 0.35**\" (explanation L212)"
+      },
+      "confidence": "high",
+      "notes": "All horizons use a weighted recent case level multiplied by an aggregated provincial growth factor and a shrunken post-peak bias correction: these remain count extrapolation, including the geometric blend with persistence. Provincial projections are summed and observed provincial composition/growth changes the national forecast. Data-derived sources include provincial growth ratios, DOW multipliers and retrospective level-bias estimates; blend/shrink weights, shock probabilities and widths are explicitly judgemental. The interval ensemble mixes persistent upward/downward bloc regimes and backlog/gap states as well as parametric observation and model noise. Previous-round errors change the level/bloc weights and interval targets (explanation L179–L225). Reporting shocks explicitly model backlog/gaps (L502–L506); access degradation is priced as variance (L603–L606), and North Kivu movement measures enter the shrunken growth rate (L664–L669), supporting context_adjustment. The cited publications support the separate underreporting/late-reporting tasks or qualitative consistency discussion; no publication's numerical parameter or attributed method supplies the Numbers projection. CEPI and Gavi are informational webpages rather than scientific publications."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "ratio_extrapolation",
+      "central_method_other": ["count_extrapolation"],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": ["data_derived", "judgemental"],
+      "uncertainty_methods": ["distributional", "simulation", "scenario", "judgemental", "error_calibrated"],
+      "computation": "code",
+      "flags": ["reporting_adjustment", "cfr_based_deaths", "context_adjustment", "previous_forecast_scoring"],
+      "misc": {
+        "spatial_information": ["spatial_model", "spatial_adjustment"],
+        "literature": [
+          {"citation": "CDC *Emerging Infectious Diseases* 32(10), reanalysis of the 2007 Uganda BDBV outbreak", "location": "explanation L119", "use": "mentioned_only"},
+          {"citation": "Preprints.org 202606.0743v1, historical BDBV outbreak analysis", "location": "explanation L120", "use": "mentioned_only"},
+          {"citation": "Höhle & an der Heiden (2014)", "location": "explanation L121", "use": "mentioned_only"},
+          {"citation": "medRxiv 2025.11.25.25340977, *Characterizing spatiotemporal patterns of case reporting backfill*", "location": "explanation L122", "use": "mentioned_only"}
+        ]
+      },
+      "evidence": {
+        "central_method": "\"CENTRAL_WK_D = [c*r for c, r in zip(CENTRAL_WK_C, RHO_CENTRAL)]\" (code block 6 L2213); \"CENTRAL_WK_C = [L0_CASES*(R**W_BLOC)*math.exp(PP_DRIFT[k]) for k, R in enumerate(R_CENTRAL)]\" (code block 6 L2211); \"Deaths\" (explanation L507); \"death-to-case ratio\" (explanation L509)",
+        "parameter_selection": "\"DC_NOW = L0_DEATHS_BLEND / L0_CASES\" (code block 6 L2002); \"Three reads of the long run agree to within 0.002\" (explanation L315); \"target 0.502 ± 0.028\" (explanation L327); \"φ ~ N(0.35, 0.25)\" (explanation L327); \"This is **halved** (`POSTPEAK_SHRINK = 0.50`) before use\" (explanation L402); \"# ---- JUDGMENT CALL: estimator weights\" (code block 6 L1992)",
+        "uncertainty_methods": "\"per path `dc_target ~ N(0.502, 0.028)` and `φ ~ N(0.35, 0.25)`\" (explanation L508); \"probability **0.05** per block (was 0.07), shift **±Uniform(50, 260)**\" (explanation L515–L516); \"q = mono_int([qtl(series[k], p) for p in QL], floor=(0 if typ == \"new\" else anchor))\" (code block 6 L2254); \"The targets are set from the scoring record (§2.4), **widened** by a uniform +0.010 this\" (explanation L623); \"Regime shocks\" (explanation L494)",
+        "computation": "\"Every published CSV value is produced by `reasoning/code/all_forecast_full_2026-11-10.py` from named parameters\" (explanation L1290–L1292); \"lvl_d_rep = lvl_c_rep*rho*align_d[k-1]*math.exp(widen_d[k-1]*wz_d)\" (code block 6 L2189); \"q = mono_int([qtl(series[k], p) for p in QL], floor=(0 if typ == \"new\" else anchor))\" (code block 6 L2254)",
+        "spatial_information": "\"R_k = 0.463·0.9780^k + 0.453·1.0425^k + 0.084·1.0579^k\" (explanation L535); \"cases drive the shared national path; deaths inherit it through ρ\" (explanation L406–L407); \"and `W_BLOC` is cut **0.50 → 0.35**\" (explanation L212)"
+      },
+      "confidence": "high",
+      "notes": "All horizons convert the spatial case-count extrapolation into deaths through a mean-reverting reported D/C ratio; no delay convolution or transmission model supplies deaths. The own-death recent level contributes to DC_NOW and does not create an independently blended death path. Data-derived ratio/level, provincial and retrospective-bias estimates combine with chosen ratio reversion, target dispersion, shrink/blend weights and interval targets. The case ensemble's geography, reporting shocks, regime scenarios and access/movement adjustments propagate to deaths. Additional additive administrative-revision states affect death intervals (explanation L515–L520). Previous death errors and ratio reversion are evaluated and explicitly confirm/change the procedure (L179–L225); the interval targets are widened from that scoring. Context-adjustment support is the inherited access variance (L603–L606) and North Kivu measures priced into growth (L664–L669). Publications concern other tasks or qualitative coherence, without a publication-derived Numbers parameter or implemented method."
+    }
+  ]
+}

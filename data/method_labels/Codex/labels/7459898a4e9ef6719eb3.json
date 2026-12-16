@@ -1,0 +1,152 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "7459898a4e9ef6719eb3",
+  "input_file": "results/forecast_methods/inputs/2026-11-24/Claude_counts_online_all_7459898a4e9ef6719eb3.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "scenario",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "misc": {
+        "spatial_information": [
+          "spatial_model",
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "CDC *Emerging Infectious Diseases* 32(10), 2007 Uganda BDBV reanalysis",
+            "location": "explanation L138",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Preprints.org 202606.0743v1, historical BDBV outbreak analysis",
+            "location": "explanation L139",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Höhle & an der Heiden right-truncation nowcasting, via the R `surveillance` docs",
+            "location": "explanation L140",
+            "use": "implemented"
+          },
+          {
+            "citation": "medRxiv 2025.11.25.25340977, *Characterizing spatiotemporal patterns of case reporting backfill*",
+            "location": "explanation L141",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "*Nowcast-It* (MDPI *Viruses* 17(12):1598 / medRxiv 2025.08.19.25333998)",
+            "location": "explanation L142",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Akhmetzhanov et al., *Epidemics* (2019)",
+            "location": "explanation L142",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "confidence": "low",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [
+        "statistical_model"
+      ],
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "evidence": {
+        "central_method": "\"from the four whole-week estimators and weights in §3.7.\" (explanation L581) \"CENTRAL_WK_C = [L0_CASES*(R**W_BLOC)*math.exp(PP_DRIFT[k]) for k, R in enumerate(R_CENTRAL)]\" (code block 22 L3651) \"The slope is **negative at every horizon for cases**\" (explanation L483) \"**α = 0 is retained**\" (explanation L486)",
+        "parameter_selection": "\"MEAS_G = {k: (WKQ_B[k]/WKQ_A[k])**(1.0/SEP_WK) for k in PROV_A}\" (code block 22 L3452) \"PP_DRIFT  = [POSTPEAK_SHRINK*b for b in PP_BIAS_C]\" (code block 22 L3399) \"JUDGMENT CALL: estimator weights\" (code block 22 L3308) \"OBS_LOGSD_C, OBS_LOGSD_D = 0.098, 0.112\" (code block 22 L3494) ABSENT: L579–621 and code block 22 L3473–3495 specify the observation-noise dispersions and other uncertainty constants but give no source for the observation-noise dispersions.",
+        "uncertainty_methods": "\"**Regime shocks**, per bloc, persistent from a uniformly chosen week\" (explanation L588) \"**Reporting artifacts:** **17%** of blocks get a multiplicative shock\" (explanation L595) \"release (×1.12–1.50), half a reporting gap (×0.68–0.92)\" (explanation L596) \"**Observation noise:** a lognormal intensity multiplier\" (explanation L604) \"*Pass 3* (120,000) is published.\" (explanation L621) \"qtl(series[k], p) for p in QL\" (code block 22 L3694) \"**31 of 32** published `+1` intervals have contained the outturn\" (explanation L249) \"The point estimate would license x0.77; a 3% cut is taken instead\" (code block 22 L3551)",
+        "computation": "\"CENTRAL_WK_C = [L0_CASES*(R**W_BLOC)*math.exp(PP_DRIFT[k]) for k, R in enumerate(R_CENTRAL)]\" (code block 22 L3651) \"q = mono_int([qtl(series[k], p) for p in QL], floor=(0 if typ == \"new\" else anchor))\" (code block 22 L3694) \"every published value is produced by `all_forecast_full_2026-11-24.py` from named constants\" (explanation L1418)",
+        "spatial_information": "\"R_CENTRAL = [S_ITURI_M*G_ITURI**k + (1-S_ITURI_M-S_OTHER_M)*G_NKIVU**k + S_OTHER_M*G_OTHER**k\" (code block 22 L3649) \"The per-bloc innovation sds are raised (0.085 / 0.105 / 0.170)\" (explanation L451) \"to price the divergence\" (explanation L452) \"**`W_BLOC` cut 0.20 → 0.12** (§3.5) — a third successive sign-flip in the provincially\" (explanation L265)"
+      },
+      "notes": "All four weekly medians were aligned to projections of recent case counts with a share-weighted provincial growth factor and a post-peak bias correction. The phase regression informed the choice of zero weight on current national growth. Provincial changes and historical errors were calculated. The forecaster chose weights, shrinkage and reporting-shock probabilities, and reduced the interval targets after checking past coverage. The provenance of the observation-noise dispersion remains unresolved. \"Everything that degrades access degrades *both* transmission control\" (explanation L696) \"shortfall and unpaid health workers (source 12) are the clearest current example. Priced as\" (explanation L698) \"variance (bloc log-sds 0.085–0.170, the 17% two-sided reporting-shock mixture)\" (explanation L699) \"lower tail is left generous rather than trimmed.\" (explanation L759) The coded Höhle & an der Heiden nowcast informed a choice of inputs. The explanation uses the estimated cohort incompleteness to justify excluding the partial-week estimator (L1357–1361) and keeping the reporting shock two-sided (L1374–1380). The estimator is attributed at L140 and the survival calculation appears in code block 22 at L4045–4048. The backfill paper motivated the mixture shape, while Nowcast-It and Akhmetzhanov supplied qualitative support. The two historical CFR papers informed the separate underreporting calculation."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "scenario",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "misc": {
+        "spatial_information": [
+          "spatial_model",
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "CDC *Emerging Infectious Diseases* 32(10), 2007 Uganda BDBV reanalysis",
+            "location": "explanation L138",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Preprints.org 202606.0743v1, historical BDBV outbreak analysis",
+            "location": "explanation L139",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Höhle & an der Heiden right-truncation nowcasting, via the R `surveillance` docs",
+            "location": "explanation L140",
+            "use": "implemented"
+          },
+          {
+            "citation": "medRxiv 2025.11.25.25340977, *Characterizing spatiotemporal patterns of case reporting backfill*",
+            "location": "explanation L141",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "*Nowcast-It* (MDPI *Viruses* 17(12):1598 / medRxiv 2025.08.19.25333998)",
+            "location": "explanation L142",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Akhmetzhanov et al., *Epidemics* (2019)",
+            "location": "explanation L142",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "confidence": "low",
+      "metric": "deaths",
+      "central_method": "ratio_extrapolation",
+      "central_method_other": [
+        "count_extrapolation",
+        "statistical_model"
+      ],
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "cfr_based_deaths"
+      ],
+      "evidence": {
+        "central_method": "\"CENTRAL_WK_D = [c*r for c, r in zip(CENTRAL_WK_C, RHO_CENTRAL)]\" (code block 22 L3653) \"CENTRAL_WK_C = [L0_CASES*(R**W_BLOC)*math.exp(PP_DRIFT[k]) for k, R in enumerate(R_CENTRAL)]\" (code block 22 L3651) \"The adopted ρ₁ of 0.5229 sits\" (explanation L392) \"**between** the AR(1)'s 0.4893 and pure persistence at 0.5448\" (explanation L393)",
+        "parameter_selection": "\"MEAS_G = {k: (WKQ_B[k]/WKQ_A[k])**(1.0/SEP_WK) for k in PROV_A}\" (code block 22 L3452) \"PP_DRIFT  = [POSTPEAK_SHRINK*b for b in PP_BIAS_C]\" (code block 22 L3399) \"JUDGMENT CALL: estimator weights\" (code block 22 L3308) \"OBS_LOGSD_C, OBS_LOGSD_D = 0.098, 0.112\" (code block 22 L3494) \"**DC_NOW = 240.53 / 449.58 = 0.53501**\" (explanation L521) \"**`DC_TARGET` raised 0.505 → 0.513 and `φ` 0.35 → 0.45**\" (explanation L267) \"carried epidemiological parameters (onset-to-death ≈ 9.3 d\" (explanation L118) \"the components are assembled from the published onset-to-death parameter\" (explanation L1281) ABSENT: L106–142 and L358–394 name no original source for the numerical delay used to inform the reversion target. L600–605 and code block 22 L3494 also omit the origins of the observation-noise dispersions.",
+        "uncertainty_methods": "\"**Regime shocks**, per bloc, persistent from a uniformly chosen week\" (explanation L588) \"**Reporting artifacts:** **17%** of blocks get a multiplicative shock\" (explanation L595) \"release (×1.12–1.50), half a reporting gap (×0.68–0.92)\" (explanation L596) \"**Observation noise:** a lognormal intensity multiplier\" (explanation L604) \"*Pass 3* (120,000) is published.\" (explanation L621) \"qtl(series[k], p) for p in QL\" (code block 22 L3694) \"**31 of 32** published `+1` intervals have contained the outturn\" (explanation L249) \"The point estimate would license x0.77; a 3% cut is taken instead\" (code block 22 L3551) \"**Bulk administrative death revision:** probability **0.05** per block\" (explanation L608) \"**±Uniform(50, 320)**\" (explanation L609)",
+        "computation": "\"CENTRAL_WK_D = [c*r for c, r in zip(CENTRAL_WK_C, RHO_CENTRAL)]\" (code block 22 L3653) \"q = mono_int([qtl(series[k], p) for p in QL], floor=(0 if typ == \"new\" else anchor))\" (code block 22 L3694) \"every published value is produced by `all_forecast_full_2026-11-24.py` from named constants\" (explanation L1418)",
+        "spatial_information": "\"R_CENTRAL = [S_ITURI_M*G_ITURI**k + (1-S_ITURI_M-S_OTHER_M)*G_NKIVU**k + S_OTHER_M*G_OTHER**k\" (code block 22 L3649) \"The per-bloc innovation sds are raised (0.085 / 0.105 / 0.170)\" (explanation L451) \"to price the divergence\" (explanation L452) \"**`W_BLOC` cut 0.20 → 0.12** (§3.5) — a third successive sign-flip in the provincially\" (explanation L265) \"the composition-implied 0.49738 is the strongest argument for\" (explanation L702) \"reversion, but it rests on cumulative provincial CFRs\" (explanation L703)"
+      },
+      "notes": "The death forecast multiplied the upstream case path by a mean-reverting reported death-to-case ratio at all horizons. A fitted AR(1), provincial ratios, recent observations, lag-corrected ratios and earlier death errors informed the judgemental target and persistence. The run calculated the starting ratio and inherited the measured provincial growth, chosen weights and uncertainty parameters from cases. The original source of the carried onset-to-death delay and the derivation of observation-noise dispersions are unresolved. Reporting shocks entered through cases, and additional administrative revisions entered the death ensemble. The case forecast supplies the same contextual adjustments. \"Everything that degrades access degrades *both* transmission control\" (explanation L696) \"shortfall and unpaid health workers (source 12) are the clearest current example. Priced as\" (explanation L698) \"variance (bloc log-sds 0.085–0.170, the 17% two-sided reporting-shock mixture)\" (explanation L699) \"lower tail is left generous rather than trimmed.\" (explanation L759) The coded Höhle & an der Heiden nowcast informed a choice of inputs. The explanation uses the estimated cohort incompleteness to justify excluding the partial-week estimator (L1357–1361) and keeping the reporting shock two-sided (L1374–1380). The estimator is attributed at L140 and the survival calculation appears in code block 22 at L4045–4048. The backfill paper motivated the mixture shape, while Nowcast-It and Akhmetzhanov supplied qualitative support. The two historical CFR papers informed the separate underreporting calculation."
+    }
+  ]
+}

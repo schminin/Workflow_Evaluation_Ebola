@@ -1,0 +1,74 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "b5b1d73cdd730be6a8c2",
+  "input_file": "results/forecast_methods/inputs/2026-10-27/Codex_counts_offline_all_b5b1d73cdd730be6a8c2.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "judgement",
+      "central_method_other": [],
+      "parameter_selection": "judgemental",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "hand_in_text",
+      "flags": [
+        "previous_forecast_scoring",
+        "reporting_adjustment"
+      ],
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"I therefore set the new central case path at 520 per 8-day bridge\" (explanation L64); \"| C / .18 | 520, 500, 480, 450 | 270, 260, 250, 235 |\" (explanation L74); \"C at 45th–55th (three)\" (explanation L80)",
+        "parameter_selection": "\"I use five ordered paths A–E with weights .21, .20, .18, .20, .21.\" (explanation L68)",
+        "uncertainty_methods": "\"They represent faster easing, moderate easing, near-stability, renewed growth/catch-up, and sustained growth.\" (explanation L68); \"For each ordered five-atom variable, requested percentiles are expanded manually\" (explanation L80); \"all late arrivals are included once in the reported-count paths.\" (explanation L133)",
+        "computation": "\"did all arithmetic, scenario construction, percentile expansion, and checks by hand\" (explanation L41); \"C at 45th–55th (three)\" (explanation L80); \"This produces every cell\" (explanation L80)",
+        "spatial_information": "ABSENT: the prior comparison and count paths (L60–L80) use national counts and reporting dynamics. The border material at L120–L126 and L134 concerns the spillover forecast."
+      },
+      "confidence": "high",
+      "notes": "The elicited central scenario supplies the weekly medians, and the chosen weights map the scenarios to the submitted quantiles by hand. The interim prior comparison informs the new central case pace. The catch-up scenario and reconciliation document allowance for report timing within the paths."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "judgement",
+      "central_method_other": [],
+      "parameter_selection": "judgemental",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "hand_in_text",
+      "flags": [
+        "previous_forecast_scoring",
+        "reporting_adjustment"
+      ],
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"and retain a broader death upper tail\" (explanation L64); \"| C / .18 | 520, 500, 480, 450 | 270, 260, 250, 235 |\" (explanation L74); \"C at 45th–55th (three)\" (explanation L80)",
+        "parameter_selection": "\"I use five ordered paths A–E with weights .21, .20, .18, .20, .21.\" (explanation L68)",
+        "uncertainty_methods": "\"They represent faster easing, moderate easing, near-stability, renewed growth/catch-up, and sustained growth.\" (explanation L68); \"For each ordered five-atom variable, requested percentiles are expanded manually\" (explanation L80); \"all late arrivals are included once in the reported-count paths.\" (explanation L133)",
+        "computation": "\"did all arithmetic, scenario construction, percentile expansion, and checks by hand\" (explanation L41); \"C at 45th–55th (three)\" (explanation L80); \"This produces every cell\" (explanation L80)",
+        "spatial_information": "ABSENT: the prior comparison and count paths (L60–L80) use national counts and reporting dynamics. The border material at L120–L126 and L134 concerns the spillover forecast."
+      },
+      "confidence": "high",
+      "notes": "The elicited central scenario supplies the weekly medians, and the chosen weights map the scenarios to the submitted quantiles by hand. The interim prior comparison informs the retained upper death tail. The catch-up scenario and reconciliation document allowance for report timing within the paths."
+    }
+  ]
+}

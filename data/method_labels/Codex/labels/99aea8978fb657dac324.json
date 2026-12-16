@@ -1,0 +1,164 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "99aea8978fb657dac324",
+  "input_file": "results/forecast_methods/inputs/2026-10-27/Claude_all-data_online_all_99aea8978fb657dac324.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "simulation",
+        "distributional",
+        "scenario",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "medRxiv 2026.07.28.26359159, posted 30 July 2026",
+            "location": "explanation L144",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "medRxiv 2026.09.29.26364338, posted 5 October 2026",
+            "location": "explanation L151",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "medRxiv 2026.08.12.26360244, posted 12 August 2026",
+            "location": "explanation L158",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "EClinicalMedicine, 'Bundibugyo virus disease evidence map', published 3 September 2026",
+            "location": "explanation L163",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "epiforecasts `BVDOutbreakSize`",
+            "location": "explanation L167",
+            "use": "unclear"
+          },
+          {
+            "citation": "BMC Infect Dis scoping review, 9 Jul 2026",
+            "location": "code block 29 L2912",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "CDC MMWR, … 11 Jun 2026",
+            "location": "code block 29 L2912",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "confidence": "high",
+      "metric": "cases",
+      "central_method": "statistical_model",
+      "central_method_other": [],
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "evidence": {
+        "central_method": "\"a negative-binomial log-linear model on the **interval** increments,\" (explanation L399); \"L0 = 0.40 × BMA intercept (69.1/day) + 0.35 × 7-day rate (72.7/day) + 0.25 × 14-day rate (70.4/day)\" (explanation L436); \"gC = (RNG.normal(gpost[j], sdpost[j]) + CALIB_GROWTH_WK) / 7.0\" (code block 40 L3885); \"lamC = L0c * np.exp(epsC[:, None] + base + shared) * dowc[None, :] * wkm\" (code block 40 L3943); \"newC[:, wk_of_day[t]] += RNG.poisson(RNG.gamma(kC, lamC[:, t] / kC))\" (code block 40 L3957); \"np.percentile(new[:, k], QLEVELS).round().astype(int).tolist())\" (code block 40 L4024)",
+        "parameter_selection": "\"Weights are half equal and half a softmax of each window's log-likelihood on the most\" (explanation L418); \"The shrink is 0.45 because the four rounds\" (explanation L276); \"a negative-binomial log-linear model on the **interval** increments\" (explanation L399); \"negative-binomial observation noise with k estimated on the last\" (explanation L453); \"# regulariser that stops the 14-day window\" (code block 40 L3690); \"GROWTH_PRIOR_SD_WK = 0.060\" (code block 40 L3693); \"LEVEL_W_BMA, LEVEL_W_7D, LEVEL_W_14D = 0.40, 0.35, 0.25\" (code block 40 L3709); \"GROWTH_RW_SD_DAY   = 0.0075\" (code block 40 L3701)",
+        "uncertainty_methods": "\"400 000 paths over the 29 days 2026-10-25 → 2026-11-22 (`_model.py`, seed 20261027)\" (explanation L445); \"negative-binomial observation noise with k estimated on the last\" (explanation L453); \"widened from 0.0065 because the +4 horizon of\" (explanation L448); \"the previous rounds covered only 1 of 2 scored observations inside its 90% band\" (explanation L449); \"P_STRIKE_RUNNING   = 0.60\" (code block 40 L3785); \"wkmult[:, k] = np.where(back_on & (back_wk == k), wkmult[:, k] * (1.0 + bs), wkmult[:, k])\" (code block 40 L3920); \"np.percentile(new[:, k], QLEVELS).round().astype(int).tolist())\" (code block 40 L4024)",
+        "computation": "\"a negative-binomial log-linear model on the **interval** increments,\" (explanation L399); \"L0 = 0.40 × BMA intercept (69.1/day) + 0.35 × 7-day rate (72.7/day) + 0.25 × 14-day rate (70.4/day)\" (explanation L436); \"gC = (RNG.normal(gpost[j], sdpost[j]) + CALIB_GROWTH_WK) / 7.0\" (code block 40 L3885); \"lamC = L0c * np.exp(epsC[:, None] + base + shared) * dowc[None, :] * wkm\" (code block 40 L3943); \"newC[:, wk_of_day[t]] += RNG.poisson(RNG.gamma(kC, lamC[:, t] / kC))\" (code block 40 L3957); \"np.percentile(new[:, k], QLEVELS).round().astype(int).tolist())\" (code block 40 L4024) \"`_model.py` computes the Numbers quantiles and the regime probabilities in the same\" (explanation L1036); \"np.percentile(new[:, k], QLEVELS).round().astype(int).tolist())\" (code block 40 L4024); \"q = monotone([max(0, int(x)) for x in draws[\\\"quantiles\\\"][metric][typ][k]])\" (code block 16 L2022)",
+        "spatial_information": "\"The strike loss is kept small deliberately. Nia-Nia is one health zone of Mambasa\" (explanation L492); \"North Kivu is ~43% of national notifications, and the fare evidence says the rule is\" (explanation L504); \"0.45 × 1.5 %/wk is a deliberately modest central effect.\" (explanation L507)"
+      },
+      "notes": "The case medians are predictive quantiles of a national stochastic count model with model-averaged fitted trends and a level blended from fitted and recent observed rates. Fitted trends, weekday patterns, dispersions, and estimated forecast-error slopes are data-derived inputs (L256–291, L398–426, code block 38 L3380–3416). Judgement sets shrinkage, mixture and level weights, reporting and intervention scenarios, and the widths of several random terms (L418–441, L445–454, L484–531). Past coverage changes the growth random-walk width (L445–454), and fitted past forecast errors adjust the growth centre (L273–279). Reporting effects and mitigation change simulated rates (L484–507, L525–531). The IDM model is used as a comparison (L151–157, L564–576). The July medRxiv paper serves as precedent for recalibration and supports inflating trend uncertainty. The local calibration uses the run's scored errors rather than an implementation of the cited study's quality-gated procedure (L144–150, L254–291, code block 40 L3694–3700). The undated BVDOutbreakSize repository identifies a live model, with the status of a specific publication unresolved."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "simulation",
+        "distributional",
+        "scenario",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "medRxiv 2026.07.28.26359159, posted 30 July 2026",
+            "location": "explanation L144",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "medRxiv 2026.09.29.26364338, posted 5 October 2026",
+            "location": "explanation L151",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "medRxiv 2026.08.12.26360244, posted 12 August 2026",
+            "location": "explanation L158",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "EClinicalMedicine, 'Bundibugyo virus disease evidence map', published 3 September 2026",
+            "location": "explanation L163",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "epiforecasts `BVDOutbreakSize`",
+            "location": "explanation L167",
+            "use": "unclear"
+          },
+          {
+            "citation": "BMC Infect Dis scoping review, 9 Jul 2026",
+            "location": "code block 29 L2912",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "CDC MMWR, … 11 Jun 2026",
+            "location": "code block 29 L2912",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "confidence": "high",
+      "metric": "deaths",
+      "central_method": "ratio_extrapolation",
+      "central_method_other": [
+        "statistical_model"
+      ],
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "cfr_based_deaths"
+      ],
+      "evidence": {
+        "central_method": "\"λ_D(d) = λ_C(d) × ρ(d), with log ρ an Ornstein–Uhlenbeck path:\" (explanation L471); \"lamD = lamC * np.exp(log_rho) * (dowd / dowc)[None, :]\" (code block 40 L3949); \"newD[:, wk_of_day[t]] += RNG.poisson(RNG.gamma(kD, lamD[:, t] / kD))\" (code block 40 L3958); \"a negative-binomial log-linear model on the **interval** increments,\" (explanation L399); \"L0 = 0.40 × BMA intercept (69.1/day) + 0.35 × 7-day rate (72.7/day) + 0.25 × 14-day rate (70.4/day)\" (explanation L436); \"gC = (RNG.normal(gpost[j], sdpost[j]) + CALIB_GROWTH_WK) / 7.0\" (code block 40 L3885); \"lamC = L0c * np.exp(epsC[:, None] + base + shared) * dowc[None, :] * wkm\" (code block 40 L3943); \"newC[:, wk_of_day[t]] += RNG.poisson(RNG.gamma(kC, lamC[:, t] / kC))\" (code block 40 L3957); \"np.percentile(new[:, k], QLEVELS).round().astype(int).tolist())\" (code block 40 L4024)",
+        "parameter_selection": "\"ρ̄ = 0.5048   (13-week anchor-aligned geometric mean, log sd 0.0791), drawn with sd 0.035\" (explanation L476); \"φ  ~ U(0.35, 1.60) per week\" (explanation L477); \"then halved, giving **+1.0 %/week**.\" (explanation L286); \"Weights are half equal and half a softmax of each window's log-likelihood on the most\" (explanation L418); \"The shrink is 0.45 because the four rounds\" (explanation L276); \"a negative-binomial log-linear model on the **interval** increments\" (explanation L399); \"negative-binomial observation noise with k estimated on the last\" (explanation L453); \"# regulariser that stops the 14-day window\" (code block 40 L3690); \"GROWTH_PRIOR_SD_WK = 0.060\" (code block 40 L3693); \"LEVEL_W_BMA, LEVEL_W_7D, LEVEL_W_14D = 0.40, 0.35, 0.25\" (code block 40 L3709); \"GROWTH_RW_SD_DAY   = 0.0075\" (code block 40 L3701)",
+        "uncertainty_methods": "\"400 000 paths over the 29 days 2026-10-25 → 2026-11-22 (`_model.py`, seed 20261027)\" (explanation L445); \"negative-binomial observation noise with k estimated on the last\" (explanation L453); \"widened from 0.0065 because the +4 horizon of\" (explanation L448); \"the previous rounds covered only 1 of 2 scored observations inside its 90% band\" (explanation L449); \"P_STRIKE_RUNNING   = 0.60\" (code block 40 L3785); \"wkmult[:, k] = np.where(back_on & (back_wk == k), wkmult[:, k] * (1.0 + bs), wkmult[:, k])\" (code block 40 L3920); \"np.percentile(new[:, k], QLEVELS).round().astype(int).tolist())\" (code block 40 L4024); \"ρ̄ sd 0.030 → 0.035, ρ₀ sd 0.040 → 0.045\" (explanation L1143); \"the only two rows outside the 90% band in the whole score were deaths\" (explanation L1143)",
+        "computation": "\"lamD = lamC * np.exp(log_rho) * (dowd / dowc)[None, :]\" (code block 40 L3949); \"newD[:, wk_of_day[t]] += RNG.poisson(RNG.gamma(kD, lamD[:, t] / kD))\" (code block 40 L3958); \"`_model.py` computes the Numbers quantiles and the regime probabilities in the same\" (explanation L1036); \"np.percentile(new[:, k], QLEVELS).round().astype(int).tolist())\" (code block 40 L4024); \"q = monotone([max(0, int(x)) for x in draws[\\\"quantiles\\\"][metric][typ][k]])\" (code block 16 L2022)",
+        "spatial_information": "\"The strike loss is kept small deliberately. Nia-Nia is one health zone of Mambasa\" (explanation L492); \"North Kivu is ~43% of national notifications, and the fare evidence says the rule is\" (explanation L504); \"0.45 × 1.5 %/wk is a deliberately modest central effect.\" (explanation L507); \"# 0.030 to allow the mean itself to move with the provincial mix (North Kivu,\" (code block 40 L3724)"
+      },
+      "notes": "Daily death rates apply a contemporaneous mean-reverting reported death-to-case ratio and relative weekday factors to the statistical case-rate paths, with negative-binomial observation noise. This rate conversion feeds all four medians and intervals. Fitted endpoint ratios, the geometric-mean reversion target and fitted error drift supply data-derived inputs. The drift cap and shrinkage, reversion speed and ratio dispersions reflect judgement using those estimates and the prior misses (L283–291, L459–482, L1143, code block 40 L3715–3744). Upstream case-fit and reporting/intervention parameter sources carry through. The national ratio dispersion also accounts for the observed change in provincial case mix (code block 40 L3722–3728)."
+    }
+  ]
+}

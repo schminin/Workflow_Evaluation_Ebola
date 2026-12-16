@@ -1,0 +1,77 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "40317ab4e1f0b1a2b8a6",
+  "input_file": "results/forecast_methods/inputs/2026-11-03/Codex_all-data_offline_numbers_40317ab4e1f0b1a2b8a6.md",
+  "labelled_by": "GPT-6",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "judgemental",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "mixed",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_context"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"use the recent two-week mean, 506/7 = **72 2/7 cases/day**, rounded to **72/day**\" (explanation L98); \"at each later horizon = 72 x 7 = **504**\" (explanation L98)",
+        "parameter_selection": "\"probabilities and widths are judgmentally calibrated to the recent levels, partial prior performance, reporting gaps and recent service disruptions\" (explanation L116); \"These perturbations are explicit judgments, not estimated covariance.\" (explanation L122)",
+        "uncertainty_methods": "\"use **20 equally likely complete scenarios**, probability **5% each**\" (explanation L114); \"the lower and upper endpoints above and the intervening ranks are chosen to span persistent improvement, approximate continuation and adverse conditions\" (explanation L120)",
+        "computation": "\"at +1 = 72 x 8 = **576**\" (explanation L98); \"The N columns below are elicited reported additions, not observed outbreak figures.\" (explanation L114); \"All interior N values are explicit elicitation judgments\" (explanation L120)",
+        "spatial_information": "\"The Mahagi entry describes renewed activity in October 21 reporting published October 22.\" (explanation L66); \"These data do not justify a November national-rate adjustment; they supply historical context only.\" (explanation L73)"
+      },
+      "confidence": "high",
+      "notes": "All four new-count medians are the recent own-count mean carried forward, so count_extrapolation; raw anchors, mean weights and rounding are excluded from parameter selection. Parameters are judgemental scenario probabilities and explicit dependence perturbations. Computation combines shown hand median arithmetic with directly elicited weekly scenario endpoints/interior values; sorting that table does not supply an arithmetic derivation for the elicited values. Cumulative values are secondary path additions. The partial prior comparison explicitly confirms level changes (L108–L110), but lack of a completed endpoint is not empirical interval-error calibration. Reporting gaps and disruption scenarios alter widths (L118–L120). The Epistorm onset forecast supports the broadly level trajectory as an external model reference without pooling its values (L72); it identifies a forecast entry, not a scientific publication. Domestic spread and historical mobility provide context without a stated geographic adjustment (L66, L73)."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "judgemental",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "mixed",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_context"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"use the recent two-week mean independently, 271/7 = **38 5/7 deaths/day**, rounded to **39/day**\" (explanation L100); \"Death reporting is forecast from its own series; no contemporaneous case-fatality multiplier is used.\" (explanation L100)",
+        "parameter_selection": "\"probabilities and widths are judgmentally calibrated to the recent levels, partial prior performance, reporting gaps and recent service disruptions\" (explanation L116); \"These perturbations are explicit judgments, not estimated covariance.\" (explanation L122)",
+        "uncertainty_methods": "\"use **20 equally likely complete scenarios**, probability **5% each**\" (explanation L114); \"Death uncertainty is especially broad because the recent death level changed more than the case level and service continuity is uncertain.\" (explanation L118)",
+        "computation": "\"at +1 = 39 x 8 = **312**; at each later horizon = 39 x 7 = **273**\" (explanation L100); \"All interior N values are explicit elicitation judgments\" (explanation L120)",
+        "spatial_information": "\"The Mahagi entry describes renewed activity in October 21 reporting published October 22.\" (explanation L66); \"These data do not justify a November national-rate adjustment; they supply historical context only.\" (explanation L73)"
+      },
+      "confidence": "high",
+      "notes": "Death medians independently persist at the recent two-week death mean; no case forecast feeds them. Anchors and equal-mean weights add no data-derived parameters. Scenario probabilities, widths and explicit timing perturbations are judgemental. Computation is mixed: hand arithmetic supplies medians; weekly interval scenarios and endpoints are directly elicited, then sorted by hand. Cumulative additions are secondary arithmetic. The partial prior trajectory comparison confirms a higher death level (L108–L110); no completed endpoint coverage establishes error calibration. Reporting gaps, catch-up and disruption scenarios broaden intervals (L118–L120). Shared domestic spread and mobility are contextual, with no numerical spatial adjustment (L66, L73). The external onset-case forecast has no stated role in this independently forecast death series."
+    }
+  ]
+}

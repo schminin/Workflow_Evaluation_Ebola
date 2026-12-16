@@ -1,0 +1,86 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "1581db8af3afba28e80c",
+  "input_file": "results/forecast_methods/inputs/2026-11-10/Claude_Numbers-Base_offline_numbers_1581db8af3afba28e80c.md",
+  "labelled_by": "GPT-6 / Codex",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "hand_in_text",
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_context"
+        ],
+        "literature": []
+      },
+      "confidence": "high",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "evidence": {
+        "central_method": "\"daily rate +1 = 65.5 × 0.990 = **64.845**\" (explanation L298); \"daily rate +4 = 62.595 × 0.975 = **61.030**\" (explanation L301)",
+        "parameter_selection": "\"(453 + 463.8)/2 = **458.4 → 458.5/week = 65.5/day**\" (explanation L253); \"**Central call: 0.99 / 0.985 / 0.98 / 0.975 per week**\" (explanation L276); \"Three judgement calls, each named:\" (explanation L276); \"√(0.9932 × 0.9702) = √0.963643 = **0.9817**\" (explanation L278); \"I publish **cases base σ = 0.172 / 0.187 / 0.203 / 0.223**\" (explanation L460)",
+        "uncertainty_methods": "\"median × exp(±φ(|z|) · σ · |z|)\" (explanation L451); \"**Case base σ widened ~5.5%**\" (explanation L139); \"because the 6-week regression s loosened from 0.0611 to 0.0663\" (explanation L139); \"8/13 case outturns now fall outside the central 50% band\" (explanation L139)",
+        "computation": "\"lo90 = 531 × e^(−1.6449 × 0.162540)\" (explanation L484); \"Every other `new` cell in the CSV is the same operation with that horizon's own median and sds.\" (explanation L484); \"All arithmetic above was done by hand; no script was written or executed.\" (explanation L540)",
+        "spatial_information": "\"cross-border static 2026-05\" (explanation L55); \"no mobility figure enters the forecast\" (explanation L55)"
+      },
+      "notes": "Cases use their recent observed level with empirically informed, judgementally damped growth and reporting-calendar weights. The regression estimates inform growth/dispersion rather than supplying a fitted central path. Interval dispersion combines residual/noise estimates and judgemental inflation, with an explicit response to earlier forecast coverage. Reporting adjustment is supported by \"the anchor day is parser output\" (explanation L460) as a width rationale and \"batch-confirmation mechanism\" (explanation L481) as the reason for right skew; Sunday weights adjust the reporting calendar. Unused pre-outbreak mobility, including cross-border layers, is contextual only. Scenario comparisons do not set interval endpoints; the explanation describes factor draws but the actual submitted quantiles use the analytic hand calculation, so simulation is not selected."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "central_method_other": [
+        "count_extrapolation",
+        "ratio_extrapolation"
+      ],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "hand_in_text",
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring",
+        "cfr_based_deaths"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_context"
+        ],
+        "literature": []
+      },
+      "confidence": "high",
+      "metric": "deaths",
+      "central_method": "mixed",
+      "evidence": {
+        "central_method": "\"*(A) Same-window ratio, drifting 0.492 → 0.501, applied to the case medians.*\" (explanation L399); \"*(B) Direct death-series extrapolation*\" (explanation L400); \"*(C) Lagged ratio 0.490 on the case path shifted back one window.*\" (explanation L401); \"Blend with weights **1 / 1 / 0.5**\" (explanation L403)",
+        "parameter_selection": "\"(220 + 236.7)/2 = **228.4 → 228.9/week = 32.7/day**\" (explanation L364); \"**Ratio path used for deaths: the same 0.99 / 0.985 / 0.98 / 0.975 as cases.** Named as a judgement call.\" (explanation L383); \"I set the drifting ratio at **0.492 / 0.495 / 0.498 / 0.501**\" (explanation L391); \"Mean of twelve = 5.8594/12 = **0.4883**\" (explanation L393); \"Use **0.490** and down-weight it\" (explanation L393); \"**Base σ for deaths = 1.12 × cases: 0.193 / 0.209 / 0.227 / 0.250.**\" (explanation L462)",
+        "uncertainty_methods": "\"median × exp(±φ(|z|) · σ · |z|)\" (explanation L451); \"**Death σ scaling 1.08 × cases → 1.12 ×**\" (explanation L140); \"because the death level error was −0.174\" (explanation L140); \"the death 6-week regression s nearly doubled (0.0600 → 0.1125)\" (explanation L140)",
+        "computation": "\"+1 = (261.25 + 260.60 + 0.5 × 259.70)/2.5\" (explanation L405); \"lo90 = 261 × e^(−0.299984) = 261 × 0.740830 = 193.4 → **193**\" (explanation L486); \"All arithmetic above was done by hand; no script was written or executed.\" (explanation L540)",
+        "spatial_information": "\"cross-border static 2026-05\" (explanation L55); \"no mobility figure enters the forecast\" (explanation L55)"
+      },
+      "notes": "At every horizon the central death forecast blends contemporaneous CFR × forecast cases, direct death-count extrapolation, and one-window-lagged CFR × cases with weights 1:1:0.5. The upstream case method is count extrapolation. Growth, ratios and dispersion numerically use local estimates plus judgemental damping, choice of ratios/weights and width scaling. The case-derived dispersion also carries the case forecast-error calibration. Earlier death forecast errors explicitly increase death dispersion (L140). Reporting adjustment includes the death reporting-calendar weighting in L230, parser/revision uncertainty in L460 and shared batch-confirmation skew in L481. The static cross-border mobility inventory has no effect on values. Scenarios are comparisons only; submitted endpoints are analytic hand calculations, not simulated quantiles."
+    }
+  ]
+}

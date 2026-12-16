@@ -1,0 +1,104 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "bfd1d5a21f483b675103",
+  "input_file": "results/forecast_methods/inputs/2026-11-10/Claude_counts-report-summaries_offline_all_bfd1d5a21f483b675103.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "mixed",
+      "central_method_other": [
+        "count_extrapolation",
+        "judgement"
+      ],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental"
+      ],
+      "computation": "mixed",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_model",
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "Wallinga–Lipsitch",
+            "location": "explanation L239",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"| Ituri | 220 | **220** | 216 (×0.98) | 211 (×0.98) | 207 (×0.98) | 203 (×0.98) |\" (explanation L314); \"| North Kivu | 209 | **202** | 196 (×0.97) | 190 (×0.97) | 184 (×0.97) | 179 (×0.97) |\" (explanation L315); \"| Tshopo | 9 | **3** | 5 | 6 | 6 | 6 |\" (explanation L317); \"recovery is the central call.\" (explanation L343); \"**Legs.** `+1` = 66 (Sunday) + 452 = **518**; `+2` = **437**; `+3` = **427**; `+4` = **418**.\" (explanation L361)",
+        "parameter_selection": "\"**ratio 1.02 for both metrics**.\" (explanation L172); \"**Ituri −2%/week.** Level flat at 220 for two weeks, but the per-test signal fell **15.54% → 13.32%** on\" (explanation L324); \"−0.073502, −0.038882; mean **−0.0288703**, Σ(deviations²) = **0.145667**, sample sd = √(0.145667/7) =\" (explanation L403); \"**0.1443**.\" (explanation L404); \"**Adopted σ** — cases **0.150/0.150** (down/up) at `+1`, **0.220/0.225** at `+2`, **0.272/0.282** at `+3`,\" (explanation L409); \"inflation beyond the lognormal: cases ×0.97/×1.03 at the 80% level and ×0.92/×1.10 at the 90% level;\" (explanation L411)",
+        "uncertainty_methods": "\"horizon at every quantile level. Each leg ladder is M × exp(zσ) on the standard-normal z-ladder\" (explanation L397); \"**Adopted σ** — cases **0.150/0.150** (down/up) at `+1`, **0.220/0.225** at `+2`, **0.272/0.282** at `+3`,\" (explanation L409); \"**0.315/0.330** at `+4`; deaths **0.175/0.185**, **0.248/0.265**, **0.300/0.325**, **0.345/0.375**. Tail\" (explanation L410); \"inflation beyond the lognormal: cases ×0.97/×1.03 at the 80% level and ×0.92/×1.10 at the 90% level;\" (explanation L411); \"deaths ×0.97/**×1.06** and ×0.92/**×1.18**, the asymmetry carrying the withheld **+314**.\" (explanation L412)",
+        "computation": "\"Repository data only; no internet, no code execution; every current-outbreak figure traces to a file\" (explanation L41); \"⇒ Sunday cases = 64.667 × 1.02 = 65.96 ≈ **66**; Sunday deaths = 32.833 × 1.02 = 33.49 ≈ **33**.\" (explanation L173); \"| Tshopo | 9 | **3** | 5 | 6 | 6 | 6 |\" (explanation L317); \"horizon at every quantile level. Each leg ladder is M × exp(zσ) on the standard-normal z-ladder\" (explanation L397)",
+        "spatial_information": "\"| Ituri | 220 | **220** | 216 (×0.98) | 211 (×0.98) | 207 (×0.98) | 203 (×0.98) |\" (explanation L314); \"| **Subtotal** | **472** | **454** | **447** | **437** | **427** | **418** |\" (explanation L319); \"(6 Nov)** with **Yakoma's first dated confirmation on 6 November**; Bas-Uélé has reported no confirmed\" (explanation L345)"
+      },
+      "confidence": "high",
+      "notes": "All horizons combine count extrapolation in Ituri and North Kivu with directly selected small-province paths (Haut-Uélé 27/27/26/26, Tshopo 5/6/6/6, Bas-Uélé+Ubangis 3/3/4/4). The narrative explicitly calls the small-province recovery a central call; no arithmetic rule for those component values is supplied. The +1 also includes an own-count Sunday nowcast and a reporting-backlog adjustment. Thus computation mixes hand arithmetic for the major-province paths, sums, nowcast and lognormal/tail-adjusted intervals with stated selected minor-province central values. Parameter provenance mixes empirical Sunday ratios/weekly variances with selected Sunday adjustment, provincial multipliers, backlog, spreads and inflation; directly selected component forecasts are excluded from B. Spatial_model records the actual sum of provincial paths; observed provincial outbreak geography also motivates their values. Reporting adjustment: \"**Backlog allowance: +5 cases at `+1` only.**\" (explanation L350), with reporting-failure tail inflation at L423–L437. Context adjustment: \"which plausibly damps facility amplification\" (explanation L332), supporting the North Kivu factor, with control disruption carried in the upper tail at L426–L428. Previous scoring: \"**Lessons applied:** the Sunday ratio\" (explanation L268) followed by the revised ratio, multipliers and backlog at L269–L270; death ratio retention is explicit at L274–L275. The Rt proxy and Wallinga–Lipsitch formula are descriptive diagnostics and central-path consistency checks; they do not generate the count paths. Scenario anchoring at L456–L461 checks the already calculated intervals. Prior scoring changes the central path, but widths are documented as based on observed series variability, so error_calibrated is not assigned."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "mixed",
+      "central_method_other": [
+        "count_extrapolation",
+        "ratio_extrapolation",
+        "judgement"
+      ],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental"
+      ],
+      "computation": "hand_in_text",
+      "flags": [
+        "cfr_based_deaths",
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_model",
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "Wallinga–Lipsitch",
+            "location": "explanation L239",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"⇒ Sunday cases = 64.667 × 1.02 = 65.96 ≈ **66**; Sunday deaths = 32.833 × 1.02 = 33.49 ≈ **33**.\" (explanation L173); \"New deaths: `+1` = 33 (Sunday) + 452 × 0.510 = 33 + 230.5 = **264**;\" (explanation L383); \"`+3` = 427 × 0.510 = 217.8 = **218**; `+4` = 418 × 0.510 = 213.2 = **213**.\" (explanation L384); \"| Ituri | 220 | **220** | 216 (×0.98) | 211 (×0.98) | 207 (×0.98) | 203 (×0.98) |\" (explanation L314); \"| Tshopo | 9 | **3** | 5 | 6 | 6 | 6 |\" (explanation L317); \"recovery is the central call.\" (explanation L343)",
+        "parameter_selection": "\"**ratio 1.02 for both metrics**.\" (explanation L172); \"**Ituri −2%/week.** Level flat at 220 for two weeks, but the per-test signal fell **15.54% → 13.32%** on\" (explanation L324); \"−0.073502, −0.038882; mean **−0.0288703**, Σ(deviations²) = **0.145667**, sample sd = √(0.145667/7) =\" (explanation L403); \"**0.1443**.\" (explanation L404); \"**Adopted σ** — cases **0.150/0.150** (down/up) at `+1`, **0.220/0.225** at `+2`, **0.272/0.282** at `+3`,\" (explanation L409); \"inflation beyond the lognormal: cases ×0.97/×1.03 at the 80% level and ×0.92/×1.10 at the 90% level;\" (explanation L411); \"(wk44), **0.507** (wk45). Two-week mean (239+230)/(472+454) = 469/926 = **0.50648**; four-week\" (explanation L369); \"**Path adopted: 0.510 at every horizon.** Just above the realised 0.5065–0.5070, because the remaining\" (explanation L379)",
+        "uncertainty_methods": "\"horizon at every quantile level. Each leg ladder is M × exp(zσ) on the standard-normal z-ladder\" (explanation L397); \"**Adopted σ** — cases **0.150/0.150** (down/up) at `+1`, **0.220/0.225** at `+2`, **0.272/0.282** at `+3`,\" (explanation L409); \"**0.315/0.330** at `+4`; deaths **0.175/0.185**, **0.248/0.265**, **0.300/0.325**, **0.345/0.375**. Tail\" (explanation L410); \"inflation beyond the lognormal: cases ×0.97/×1.03 at the 80% level and ×0.92/×1.10 at the 90% level;\" (explanation L411); \"deaths ×0.97/**×1.06** and ×0.92/**×1.18**, the asymmetry carrying the withheld **+314**.\" (explanation L412)",
+        "computation": "\"Repository data only; no internet, no code execution; every current-outbreak figure traces to a file\" (explanation L41); \"New deaths: `+1` = 33 (Sunday) + 452 × 0.510 = 33 + 230.5 = **264**;\" (explanation L383); \"`+3` = 427 × 0.510 = 217.8 = **218**; `+4` = 418 × 0.510 = 213.2 = **213**.\" (explanation L384); \"horizon at every quantile level. Each leg ladder is M × exp(zσ) on the standard-normal z-ladder\" (explanation L397)",
+        "spatial_information": "\"| Ituri | 220 | **220** | 216 (×0.98) | 211 (×0.98) | 207 (×0.98) | 203 (×0.98) |\" (explanation L314); \"| **Subtotal** | **472** | **454** | **447** | **437** | **427** | **418** |\" (explanation L319); \"(6 Nov)** with **Yakoma's first dated confirmation on 6 November**; Bas-Uélé has reported no confirmed\" (explanation L345)"
+      },
+      "confidence": "high",
+      "notes": "Horizon +1 sums an own-death-count Sunday extrapolation with the next week's case forecast times 0.510, giving mixed count_extrapolation/ratio_extrapolation; +2–+4 use ratio_extrapolation. Judgement is included in central_method_other because the upstream case path substantively contains directly chosen minor-province component values. Death primary central totals and interval endpoints themselves are calculated by explicit hand arithmetic; chosen upstream case components do not make those death calculations stated-without-derivation. Empirical death/case ratios are adjusted upward by judgement for lag, combined with upstream data/judgement sources, empirical death variability and selected spreads/tail multipliers. Deaths inherit the provincial case projections and their observed spatial adjustments. Reporting adjustment: \"**Backlog allowance: +5 cases at `+1` only.**\" (explanation L350), with reporting-failure tail inflation at L423–L437. Context adjustment: \"which plausibly damps facility amplification\" (explanation L332), supporting the North Kivu factor, with control disruption carried in the upper tail at L426–L428. Previous scoring: \"**Lessons applied:** the Sunday ratio\" (explanation L268) followed by the revised ratio, multipliers and backlog at L269–L270; death ratio retention is explicit at L274–L275. The withheld Ituri +314 specifically motivates the death hi80/hi90 multipliers (L429–L431). Wallinga–Lipsitch is listed for the input-wide publication inventory but serves diagnostic Rt comparisons rather than producing the count forecast. Interval scenarios only check the parametric bands, and prior forecast scoring is not an interval-error calibration."
+    }
+  ]
+}

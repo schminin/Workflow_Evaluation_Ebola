@@ -1,0 +1,96 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "944dddc19dd0be7224a7",
+  "input_file": "results/forecast_methods/inputs/2026-11-17/Codex_counts-report-summaries_online_numbers_944dddc19dd0be7224a7.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "statistical_model",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_context"
+        ],
+        "literature": [
+          {
+            "citation": "Hyndman and Athanasopoulos, *Forecasting: Principles and Practice*, third edition (**2021**)",
+            "location": "explanation L60",
+            "use": "implemented"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"weighted least squares fits `log(W_j) = a + b*x_j`\" (explanation L93); \"Set `A=0.25*a+0.75*log(W_latest)` and `g=0.30*b`:\" (explanation L93); \"lograte = A-math.log(7) + g*H + level + slope*H + walk\" (code block 8 L627)",
+        "parameter_selection": "\"coef = np.linalg.lstsq(design*root_weight, np.log(weekly)*root_weight, rcond=None)[0]\" (code block 8 L589); \"These are named structural judgments, not biological quantities or independently estimated causal parameters.\" (explanation L123); \"Select the scale minimizing mean normalized weighted interval score (WIS) over `0.75, 1, 1.25, 1.5, 2`,\" (explanation L125)",
+        "uncertainty_methods": "\"daily intensity ~ Gamma(shape=12/s², scale=rate/(12/s²))\" (explanation L109); \"daily reported increment ~ Poisson(daily intensity)\" (explanation L110); \"The same **250,000** joint paths, random seed **20261117**, produce every output quantile\" (explanation L117); \"The allowance is judgmental, not an estimated causal effect.\" (explanation L115); \"Select the scale minimizing mean normalized weighted interval score (WIS) over `0.75, 1, 1.25, 1.5, 2`,\" (explanation L125)",
+        "computation": "\"Every forecast value is computed by the generator from the frozen count source, parameter dictionary and seed.\" (explanation L218); \"intensity = rng.gamma(shape, np.exp(lograte)/shape)\" (code block 8 L629); \"inc = rng.poisson(intensity)\" (code block 8 L630); \"return np.quantile(paths, PROBS, axis=0, method=P['quantile_method']).astype(np.int64)\" (code block 8 L645)",
+        "spatial_information": "\"These findings argue against assuming an imminent nationwide cessation; no local count is substituted into the national model.\" (explanation L55); \"These summaries do not identify a defensible nationwide effective coverage, incremental effect size, or timing of a change in reported counts.\" (explanation L56)"
+      },
+      "confidence": "high",
+      "notes": "The fitted weighted-regression intercept contributes to the log level A, and the fitted level/slope process supplies the predictive path. This is statistical_model rather than a growth factor applied solely to an observed-count anchor. The latest-week observation tempers the fitted state within one statistical procedure, rather than forming a numerical blend of independently produced forecasts. Deaths have their own fitted model; no CFR route is used. Data-derived regression coefficients and WIS-selected scale combine with explicitly judgemental recency weighting, shrinkage, damping, process/reporting distributions, correlation and the 1.15 allowance. Active rolling-origin WIS selection makes the parametric joint-path intervals error_calibrated as well as distributional, simulation and judgemental. Prior diagnostic coverage also explicitly retains the allowance (explanation L194); the incomplete mounted-prior bridge is not a completed-target score. Reporting adjustment is the retained 1.15 multiplier: \"This retains the prior allowance because coverage remains uneven and uncertainty about reporting persists, despite the improvement in follow-up.\" (explanation L115). No separately quantified intervention effect is imposed. The Hyndman book is implemented through the attributed rolling-origin evaluation/distributional scoring procedure that sets the scale (explanation L60, L125; code block 8 L661–L691, L742–L747); the count generator is explicitly not ETS. Observed local activity only supports general continued-outbreak reasoning, with no numerical parameter, interval or forecast value linked to that geography; the reporting allowance is justified by follow-up uncertainty rather than outbreak distribution. Thus spatial_context applies."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "statistical_model",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_context"
+        ],
+        "literature": [
+          {
+            "citation": "Hyndman and Athanasopoulos, *Forecasting: Principles and Practice*, third edition (**2021**)",
+            "location": "explanation L60",
+            "use": "implemented"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"weighted least squares fits `log(W_j) = a + b*x_j`\" (explanation L93); \"Set `A=0.25*a+0.75*log(W_latest)` and `g=0.30*b`:\" (explanation L93); \"lograte = A-math.log(7) + g*H + level + slope*H + walk\" (code block 8 L627)",
+        "parameter_selection": "\"coef = np.linalg.lstsq(design*root_weight, np.log(weekly)*root_weight, rcond=None)[0]\" (code block 8 L589); \"These are named structural judgments, not biological quantities or independently estimated causal parameters.\" (explanation L123); \"Select the scale minimizing mean normalized weighted interval score (WIS) over `0.75, 1, 1.25, 1.5, 2`,\" (explanation L125)",
+        "uncertainty_methods": "\"daily intensity ~ Gamma(shape=12/s², scale=rate/(12/s²))\" (explanation L109); \"daily reported increment ~ Poisson(daily intensity)\" (explanation L110); \"The same **250,000** joint paths, random seed **20261117**, produce every output quantile\" (explanation L117); \"The allowance is judgmental, not an estimated causal effect.\" (explanation L115); \"Select the scale minimizing mean normalized weighted interval score (WIS) over `0.75, 1, 1.25, 1.5, 2`,\" (explanation L125)",
+        "computation": "\"Every forecast value is computed by the generator from the frozen count source, parameter dictionary and seed.\" (explanation L218); \"intensity = rng.gamma(shape, np.exp(lograte)/shape)\" (code block 8 L629); \"inc = rng.poisson(intensity)\" (code block 8 L630); \"return np.quantile(paths, PROBS, axis=0, method=P['quantile_method']).astype(np.int64)\" (code block 8 L645)",
+        "spatial_information": "\"These findings argue against assuming an imminent nationwide cessation; no local count is substituted into the national model.\" (explanation L55); \"These summaries do not identify a defensible nationwide effective coverage, incremental effect size, or timing of a change in reported counts.\" (explanation L56)"
+      },
+      "confidence": "high",
+      "notes": "The fitted weighted-regression intercept contributes to the log level A, and the fitted level/slope process supplies the predictive path. This is statistical_model rather than a growth factor applied solely to an observed-count anchor. The latest-week observation tempers the fitted state within one statistical procedure, rather than forming a numerical blend of independently produced forecasts. Deaths have their own fitted model; no CFR route is used. Data-derived regression coefficients and WIS-selected scale combine with explicitly judgemental recency weighting, shrinkage, damping, process/reporting distributions, correlation and the 1.15 allowance. Active rolling-origin WIS selection makes the parametric joint-path intervals error_calibrated as well as distributional, simulation and judgemental. Prior diagnostic coverage also explicitly retains the allowance (explanation L194); the incomplete mounted-prior bridge is not a completed-target score. Reporting adjustment is the retained 1.15 multiplier: \"This retains the prior allowance because coverage remains uneven and uncertainty about reporting persists, despite the improvement in follow-up.\" (explanation L115). No separately quantified intervention effect is imposed. The Hyndman book is implemented through the attributed rolling-origin evaluation/distributional scoring procedure that sets the scale (explanation L60, L125; code block 8 L661–L691, L742–L747); the count generator is explicitly not ETS. Observed local activity only supports general continued-outbreak reasoning, with no numerical parameter, interval or forecast value linked to that geography; the reporting allowance is justified by follow-up uncertainty rather than outbreak distribution. Thus spatial_context applies."
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "1c257ab5159f0e05fc07",
+  "input_file": "results/forecast_methods/inputs/2026-11-17/Claude_counts_offline_numbers_1c257ab5159f0e05fc07.md",
+  "labelled_by": "Codex",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental",
+        "error_calibrated",
+        "scenario"
+      ],
+      "computation": "hand_in_text",
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": []
+      },
+      "confidence": "high",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "evidence": {
+        "central_method": "\"Weekly ratios **0.990 / 0.992 / 0.994 / 0.996**\" (explanation L339); \"Segment integral from boundary rate R over length L: `R × (e^(aL) − 1)/a`.\" (explanation L344); \"0.5 × 65.1429 + 0.3 × 64.9286 + 0.2 × 67.2381\" (explanation L318)",
+        "parameter_selection": "\"Simple mean = 5.9217/6 = **0.9870**\" (explanation L296); \"Four judgement calls, each named:\" (explanation L298); \"**The central ratio sits about half-way between the structural mean (0.9870) and flat (1.0000).**\" (explanation L300); \"I publish **cases base σ = 0.136 / 0.147 / 0.163 / 0.182**\" (explanation L467)",
+        "uncertainty_methods": "\"Each `new` increment is distributed about its median as median × exp(±φ(|z|) · σ · |z|)\" (explanation L458); \"the shoulder diagnostic (0 of 13 outside the 90% band against an expected 1.3)\" (explanation L473); \"the width is set so that both of those scenarios sit inside the central 70% band.\" (explanation L524)",
+        "computation": "\"× 65.5 = **521.00**\" (explanation L355); \"lo90 = 521.00 × e^(−1.644900 × 0.128520)\" (explanation L492); \"All arithmetic above was done by hand; no script was written or executed.\" (explanation L549)",
+        "spatial_information": "ABSENT: explanation L37–L549 contains no sub-national counts, affected-area totals or geographic spread used for the DRC case forecast; excluded countries are only target/calendar context."
+      },
+      "notes": "All horizons use piecewise exponential growth of the observed weighted case rate, integrated across their lengths; integration does not make this a transmission model. Central growth uses numerical regression/block estimates plus explicit judgemental damping. Interval inputs combine data-derived innovation/residual/structural scatter with selected blend weights, trend/cushion/skew parameters and assumed correlation. Error calibration is explicit from prior coverage (L176, L473). Scenario is also selected because the explanation explicitly states that two alternative numerical growth paths are used to set the width (L524); the separate L362–L378 scenario table alone would not establish this. Reporting adjustments include narrower widths for stable reporting provenance (L335, L471) and upper-tail allowance for batch confirmations/uncertain detection (L324–L329, L489). No simulation is established despite descriptive shared-draw language: final quantiles are evaluated analytically by hand. Cumulative totals are secondary arithmetic."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "hand_in_text",
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": []
+      },
+      "confidence": "high",
+      "metric": "deaths",
+      "central_method": "mixed",
+      "central_method_other": [
+        "count_extrapolation",
+        "ratio_extrapolation"
+      ],
+      "flags": [
+        "reporting_adjustment",
+        "cfr_based_deaths",
+        "previous_forecast_scoring"
+      ],
+      "evidence": {
+        "central_method": "\"*(A) Same-window ratio, 0.513 → 0.511 → 0.509 → 0.507, applied to the unrounded case medians*\" (explanation L420); \"*(B) Direct death-series extrapolation*\" (explanation L421); \"*(C) Lagged ratio 0.511 on the case path shifted back one window.*\" (explanation L422); \"Blend with weights **1 / 1 / 0.5**\" (explanation L424)",
+        "parameter_selection": "\"Six-week mean = 3.0772/6 = **0.51287**.\" (explanation L412); \"The drifting ratio is set at **0.513 / 0.511 / 0.509 / 0.507**\" (explanation L412); \"Mean of six = 3.0637/6 = **0.51062** → use **0.511**.\" (explanation L414); \"I publish **deaths base σ = 0.160 / 0.174 / 0.194 / 0.218**\" (explanation L475)",
+        "uncertainty_methods": "\"Each `new` increment is distributed about its median as median × exp(±φ(|z|) · σ · |z|)\" (explanation L458); \"because the death series' own noise did not fall and its scored outturns continue to swing\" (explanation L475)",
+        "computation": "\"+1 = (267.27 + 273.78 + 0.5 × 254.48)/2.5 = 668.29/2.5 = **267.32**\" (explanation L426); \"All arithmetic above was done by hand; no script was written or executed.\" (explanation L549); \"median × exp(±φ(|z|) · σ · |z|)\" (explanation L458)",
+        "spatial_information": "ABSENT: no sub-national counts, affected-area totals or geographic spread in the DRC death construction or upstream case forecast (explanation L37–L549)."
+      },
+      "notes": "Every horizon blends own-death extrapolation with contemporaneous and one-window-lagged CFR conversions of the case count extrapolation. Data-derived sources include CFR means, growth summaries, own-death dispersion and upstream case statistics; judgement chooses the CFR drift, growth synthesis, blend weights, dispersion cushions, skew and dependence. Scoring explicitly changes death level/growth/CFR (L183, L188–L195, L412) and informs interval narrowing (L475), giving previous_forecast_scoring and error_calibrated. Death-specific widths use their own variance decomposition and error history (L475); the case-only alternative-path width check (L524) is not established as generating death intervals, so scenario is not assigned here. Reporting adjustments include outcome-reporting lag in the direct death growth (L421), batch/backlog uncertainty (L489), and upstream reporting-provenance narrowing (L335, L471). The analytic hand calculations, rather than actual random sampling, produce the intervals. Cumulative totals are secondary arithmetic."
+    }
+  ]
+}

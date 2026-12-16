@@ -1,0 +1,90 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "130ce0c5598ca4354f1d",
+  "input_file": "results/forecast_methods/inputs/2026-11-17/Claude_all-data_offline_numbers_130ce0c5598ca4354f1d.md",
+  "labelled_by": "Codex",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "computation": "hand_in_text",
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": []
+      },
+      "confidence": "medium",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "evidence": {
+        "central_method": "\"Weekly factors applied to b₀ = 65.00/day\" (explanation L465); \"| +1 | 15–22 Nov | **8** | **0.985** | 64.025 | 64.025 × 8 = 512.2 → **512** |\" (explanation L473)",
+        "parameter_selection": "\"**Median of the ten = (0.986 + 1.007)/2 = 0.9965; geometric mean = 0.9857**\" (explanation L428); \"**The judgment calls, named.**\" (explanation L485); \"I use **s_trend = 0.075**, between the two\" (explanation L643); \"**Delivered spreads: σ = 0.170, 0.240, 0.305, 0.360**\" (explanation L647)",
+        "uncertainty_methods": "\"`new_cases(+h) = median_cases(+h) × e^(σ_h z)`\" (explanation L625); \"Reasons +1 is held at 0.170\" (explanation L656); \"last run's +1 landed at P56 on cases and P67 on deaths.\" (explanation L659)",
+        "computation": "\"P05 at +1 = 512.2 × e^(0.170 × −1.6449)\" (explanation L707); \"All arithmetic in\" (explanation L959); \"this file was done by hand; no code was run.\" (explanation L960)",
+        "spatial_information": "\"**Geographic spread resumed**: Watsa (Haut-Uélé) newly affected on 11 November\" (explanation L357); \"a new health zone was declared\" (explanation L490); \"a new\" (explanation L653); \"health zone was declared after three static weeks\" (explanation L654)"
+      },
+      "notes": "Cases at all horizons are own-count extrapolation with chosen horizon growth multipliers. Data-derived numerical inputs include regression/block/provincial growth estimates, test positivity, innovation scatter and ensemble dispersion; judgement synthesises these into growth and trend/interval inflation. The parameter evidence spans central and interval inputs. Reporting losses, pending tests and improved detection change chosen growth and width (L486–L494, L650–L659). Context adjustment is explicit: \"The fade rests on dated, identifiable causes\" (L497), including restrictions and vaccination (L498–L499). Prior scoring changes growth (L207–L208) and explicitly retains +1 width (L659), giving error_calibrated. External model reference is inferred from using the quantified 2007 Uganda pre/post-control Rt credible intervals to benchmark the forecast tails (L519–L524); the input does not identify a specific scientific publication, so literature is empty. This inference makes whole-record confidence medium. Provincial calculations/cross-checks inform a national parameter, rather than producing the final values by summed per-area forecasts. The P05/P25/P75/P95 table interprets analytic percentile paths; it is not a separate case interval-generation scenario mixture. Cumulative totals are secondary arithmetic."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "computation": "hand_in_text",
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": []
+      },
+      "confidence": "medium",
+      "metric": "deaths",
+      "central_method": "ratio_extrapolation",
+      "central_method_other": [
+        "count_extrapolation"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental",
+        "error_calibrated",
+        "scenario"
+      ],
+      "flags": [
+        "reporting_adjustment",
+        "cfr_based_deaths",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "evidence": {
+        "central_method": "\"**Central same-window ratio path 0.525, 0.522, 0.519, 0.516.**\" (explanation L579); \"+1: 0.525 × 512.2 = 268.905 → **269**\" (explanation L589); \"Weekly factors applied to b₀ = 65.00/day\" (explanation L465)",
+        "parameter_selection": "\"the realised **0.5373**\" (explanation L579); \"and the 28-day pooled **0.5242** average to **0.5308**\" (explanation L580); \"**0.525** at +1\" (explanation L581); \"I use ρ = **0.050, 0.058, 0.065, 0.072**.\" (explanation L750); \"**cut R from 200 to 60**\" (explanation L733)",
+        "uncertainty_methods": "\"`new_deaths(+h) = median_deaths(+h) × e^((σ_h + ρ_h) z) + A_h(p)`\" (explanation L626); \"top quartile\" (explanation L735); \"last run's +1 landed at P56 on cases and P67 on deaths.\" (explanation L659); \"`0.25 × 60 × a(p)`\" (explanation L740)",
+        "computation": "\"+1: 0.525 × 512.2 = 268.905 → **269**\" (explanation L589); \"P95 at +4 deaths = 207.793 × e^(0.432 × 1.6449) + 15\" (explanation L779); \"this file was done by hand; no code was run.\" (explanation L960)",
+        "spatial_information": "\"**Mix now pushes the national ratio *down* slightly.**\" (explanation L563); \"North Kivu's share of new confirmations fell\" (explanation L563); \"48.1 % → **35.7 %** while it carries the higher marginal ratio\" (explanation L564); \"a new health zone was declared\" (explanation L490)"
+      },
+      "notes": "Every horizon applies a selected CFR to the upstream count-extrapolated case path. Case growth/dispersion sources propagate to deaths. CFR numerically uses observed weekly/pooled ratios then judgemental mean reversion and drift (L579–L585); extra ratio dispersion is chosen with reference to measured log-SD (L746–L750). The +60 reconciliation allowance combines a data-derived ~35-death residual with judgement (L721–L735), with judgementally selected upper-quartile allocation (L738–L742); this is a reporting-event scenario affecting intervals, not a second median method. Reporting losses alter the CFR (L558–L583), while treatment/vaccination context alters its drift (L570–L585). The common +1 width is explicitly retained based partly on this run’s own previous death forecast percentile (L659), supporting error calibration and previous scoring; CFR correction also responds to the prior low death median (L209–L210). Observed provincial composition changes the ratio and inherited case growth/width, giving spatial_adjustment. The external-model-reference flag and medium confidence inherit the numerical historical Rt-tail benchmarking of the case path (L519–L524), without a specifically identified publication. No simulation is established; normal quantiles and reconciliation additions are calculated by hand. Cumulative totals are secondary arithmetic."
+    }
+  ]
+}

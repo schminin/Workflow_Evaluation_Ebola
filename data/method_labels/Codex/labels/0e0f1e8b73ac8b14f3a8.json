@@ -1,0 +1,118 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "0e0f1e8b73ac8b14f3a8",
+  "input_file": "results/forecast_methods/inputs/2026-11-10/Codex_counts_online_all_0e0f1e8b73ac8b14f3a8.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": [
+          {
+            "citation": "WHO rapid risk assessment v4, 20 August 2026",
+            "location": "explanation L47",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "CDC Emerging Infectious Diseases early-action review, October 2026",
+            "location": "explanation L51",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "WHO Member State information session, 9 June 2026",
+            "location": "explanation L53",
+            "use": "unclear"
+          },
+          {
+            "citation": "Izudi & Bajunirwe, 2024 pooled CFR meta-analysis",
+            "location": "explanation L55",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"base = 0.65 * prior_median + 0.35 * latest\" (code block 10 L1244); \"week_factor = (1.0 + trend_frac) ** (k - 1)\" (code block 10 L1261); \"mu = base * intensity * days / 7.0\" (code block 10 L1263)",
+        "parameter_selection": "\"slope = linear_slope(list(reversed(prior)))\" (code block 10 L1245); \"# Damping is a named judgment: the compiled cumulative series can contain\" (code block 10 L1246); ABSENT: origins of 0.65/0.35 level weights, dispersion, AR coefficients and noise scales are not supplied in explanations L37–L354 or code blocks 5/10; values are merely assigned at code block 10 L1244–L1267.",
+        "uncertainty_methods": "\"sd = math.sqrt(max(mu + dispersion * mu * mu, 1.0))\" (code block 10 L1267); \"new = max(0, int(round(rng.gauss(mu, sd))))\" (code block 10 L1268); \"qs = quantiles(vals)\" (code block 10 L1319); \"Each path uses serially correlated lognormal activity and a metric shock\" (explanation L277)",
+        "computation": "\"using standard-library Monte Carlo with `N_PATHS=40000` and `SEED=20261110`. It writes the five CSVs\" (explanation L273); \"mu = base * intensity * days / 7.0\" (code block 10 L1263); \"new = max(0, int(round(rng.gauss(mu, sd))))\" (code block 10 L1268); \"qs = quantiles(vals)\" (code block 10 L1319)",
+        "spatial_information": "ABSENT: no sub-national counts, geographic spread or country-specific geographic covariates enter the Numbers construction in explanation L275–L291, cross-task reconciliation L334–L340, or code block 10 L1240–L1336. Border information is confined to the separate spillover block L1402–L1486."
+      },
+      "confidence": "low",
+      "notes": "All four horizons extrapolate cases from its own weighted recent observed count level using a fitted, judgementally damped slope as a growth factor; the regression does not supply an independently extrapolated fitted-model level. The stochastic AR states supply correlated multiplicative activity/noise and do not establish a mechanistic transmission model. Counts and quantiles are computed by the generator linked to all final files in explanation L273, L288 and L348. Parameter provenance is partially known: the slope is fitted from observations and 0.35 trend damping is explicitly judgemental. The level weights, growth cap, noise standard deviations, AR coefficients, loading and overdispersion lack origins; therefore parameter_selection is unclear rather than mixed. The known distributional simulation is explicit even though those parameters' sources are unknown; the input does not establish a judgemental choice of interval widths. Damping protects against backfill jumps (code block 10 L1246–L1248), supporting reporting_adjustment. \"possible response effects are represented by the damped trend and path uncertainty\" (explanation L277) supports context_adjustment. The mounted prior is compared with observed increments and the near-term base is lowered (explanation L284), supporting previous_forecast_scoring; interval widths are not calibrated from those errors. Deaths are independently projected from death counts; the cited CFR is used only in underreporting (L318), without a death-count CFR route. Spatial information and neighbour predictions serve spillover only. The WHO risk assessment and EID review are contextual scientific reports/articles, and Izudi/Bajunirwe supplies only the separate underreporting CFR. The WHO Member State session is retained with use unclear because the input does not establish whether the briefing is a scientific publication. Disease Outbreak News and the CDC nowcasting overview are excluded as a situation report and generic methods webpage."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": [
+          {
+            "citation": "WHO rapid risk assessment v4, 20 August 2026",
+            "location": "explanation L47",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "CDC Emerging Infectious Diseases early-action review, October 2026",
+            "location": "explanation L51",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "WHO Member State information session, 9 June 2026",
+            "location": "explanation L53",
+            "use": "unclear"
+          },
+          {
+            "citation": "Izudi & Bajunirwe, 2024 pooled CFR meta-analysis",
+            "location": "explanation L55",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"base = 0.65 * prior_median + 0.35 * latest\" (code block 10 L1244); \"week_factor = (1.0 + trend_frac) ** (k - 1)\" (code block 10 L1261); \"mu = base * intensity * days / 7.0\" (code block 10 L1263)",
+        "parameter_selection": "\"slope = linear_slope(list(reversed(prior)))\" (code block 10 L1245); \"# Damping is a named judgment: the compiled cumulative series can contain\" (code block 10 L1246); ABSENT: origins of 0.65/0.35 level weights, dispersion, AR coefficients and noise scales are not supplied in explanations L37–L354 or code blocks 5/10; values are merely assigned at code block 10 L1244–L1267.",
+        "uncertainty_methods": "\"sd = math.sqrt(max(mu + dispersion * mu * mu, 1.0))\" (code block 10 L1267); \"new = max(0, int(round(rng.gauss(mu, sd))))\" (code block 10 L1268); \"qs = quantiles(vals)\" (code block 10 L1319); \"Each path uses serially correlated lognormal activity and a metric shock\" (explanation L277)",
+        "computation": "\"using standard-library Monte Carlo with `N_PATHS=40000` and `SEED=20261110`. It writes the five CSVs\" (explanation L273); \"mu = base * intensity * days / 7.0\" (code block 10 L1263); \"new = max(0, int(round(rng.gauss(mu, sd))))\" (code block 10 L1268); \"qs = quantiles(vals)\" (code block 10 L1319)",
+        "spatial_information": "ABSENT: no sub-national counts, geographic spread or country-specific geographic covariates enter the Numbers construction in explanation L275–L291, cross-task reconciliation L334–L340, or code block 10 L1240–L1336. Border information is confined to the separate spillover block L1402–L1486."
+      },
+      "confidence": "low",
+      "notes": "All four horizons extrapolate deaths from its own weighted recent observed count level using a fitted, judgementally damped slope as a growth factor; the regression does not supply an independently extrapolated fitted-model level. The stochastic AR states supply correlated multiplicative activity/noise and do not establish a mechanistic transmission model. Counts and quantiles are computed by the generator linked to all final files in explanation L273, L288 and L348. Parameter provenance is partially known: the slope is fitted from observations and 0.35 trend damping is explicitly judgemental. The level weights, growth cap, noise standard deviations, AR coefficients, loading and overdispersion lack origins; therefore parameter_selection is unclear rather than mixed. The known distributional simulation is explicit even though those parameters' sources are unknown; the input does not establish a judgemental choice of interval widths. Damping protects against backfill jumps (code block 10 L1246–L1248), supporting reporting_adjustment. \"possible response effects are represented by the damped trend and path uncertainty\" (explanation L277) supports context_adjustment. The mounted prior is compared with observed increments and the near-term base is lowered (explanation L284), supporting previous_forecast_scoring; interval widths are not calibrated from those errors. Deaths are independently projected from death counts; the cited CFR is used only in underreporting (L318), without a death-count CFR route. Spatial information and neighbour predictions serve spillover only. The WHO risk assessment and EID review are contextual scientific reports/articles, and Izudi/Bajunirwe supplies only the separate underreporting CFR. The WHO Member State session is retained with use unclear because the input does not establish whether the briefing is a scientific publication. Disease Outbreak News and the CDC nowcasting overview are excluded as a situation report and generic methods webpage."
+    }
+  ]
+}

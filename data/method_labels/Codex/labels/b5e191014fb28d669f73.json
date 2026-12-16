@@ -1,0 +1,66 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "b5e191014fb28d669f73",
+  "input_file": "results/forecast_methods/inputs/2026-11-03/Claude_Numbers-Base_online_numbers_b5e191014fb28d669f73.md",
+  "labelled_by": "GPT-6",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": ["data_derived", "judgemental"],
+      "uncertainty_methods": ["distributional", "simulation", "judgemental", "error_calibrated"],
+      "computation": "code",
+      "flags": ["reporting_adjustment", "previous_forecast_scoring", "external_model_reference"],
+      "misc": {
+        "spatial_information": ["spatial_adjustment"],
+        "literature": [
+          {"citation": "[medRxiv 10.64898/2026.07.28.26359159v1](https://www.medrxiv.org/content/10.64898/2026.07.28.26359159v1.full)", "location": "explanation L100", "use": "numbers_forecast"},
+          {"citation": "[Lancet Infect Dis — recalibrated stochastic modelling study](https://www.thelancet.com/journals/laninf/article/PIIS1473-3099(26)00320-8/fulltext)", "location": "explanation L101", "use": "mentioned_only"},
+          {"citation": "[CDC MMWR modelled scenario projections](https://www.cdc.gov/mmwr/volumes/75/wr/mm7522e1.htm)", "location": "explanation L101", "use": "mentioned_only"}
+        ]
+      },
+      "evidence": {
+        "central_method": "\"L0 = lacc / lw if lw > 0 else 0.0\" (code block 30 L4277); \"raw = v[0] / W\" (code block 30 L4272); \"rec = raw * math.exp(r0 * (W / 2.0))\" (code block 30 L4273); \"mu(t) = L0 · exp(r0 · Σ_{k≤t} 0.85^((k−1)/7))\" (explanation L883).",
+        "parameter_selection": "\"`r_fit` is a weighted mean of the quasi-Poisson fits\" (explanation L370); \"was **chosen by backtest**, not asserted\" (explanation L390); \"Every judgment call is a named entry in PARAMS with the evidence it rests on beside it.\" (code block 30 L3964); \"**`RHO_SHRINK_LONG = 0.30` is taken inside that cluster**\" (explanation L543); \"median size 250 extra cases, log-sd 0.55\" (explanation L620).",
+        "uncertainty_methods": "\"Every figure is a quantile of the simulated joint distribution, written by the generator.\" (explanation L127–L128); \"`r ~ r0 + GROWTH_SD · t₅`\" (explanation L584); \"`GROWTH_SD` is kept generous\" (explanation L875); \"it is why\" (explanation L875); \"0.025 is taken.\" (explanation L590).",
+        "computation": "\"sim = nm.simulate(est, anchor_date, horizons, P)\" (code block 18 L3048); \"v = np.percentile(col, nm.QPCT)\" (code block 18 L3058); \"log_mu = np.log(L0) + np.log(level)[:, None] + drift + rw\" (code block 30 L4353); \"Every figure is a quantile of the simulated joint distribution, written by the generator.\" (explanation L127–L128).",
+        "spatial_information": "\"**Random walk** on log-intensity, `RW_SD = 0.0145`/day\" (explanation L591); \"It is the structural counterpart of the staggered provincial epidemics\" (explanation L592); \"are carried as spread, not as a median\" (explanation L700)."
+      },
+      "confidence": "high",
+      "notes": "All four weekly paths project a weighted average of observed recent case rates with fitted, shrunk and damped growth; fitted regression intercepts/predictions do not supply the level. Stochastic medians include reporting effects rather than a separate model-family blend. Parameters combine data-derived growth, backtest-based persistence/width choices and dispersion measurements with judgemental window weights, damping and reporting/uncertainty assumptions (the model explicitly calls its named inputs judgement calls). Cumulative counts are pathwise sums. No scenario uncertainty is assigned: the named scenarios are comparisons to an already generated distribution. The own-round September 29 misses explicitly justify retaining generous growth uncertainty (explanation L872–L875), establishing error calibration and previous-forecast scoring; explanation L859–L861 also confirms the case method after scoring the previous round. Reporting shocks, missed reports and reclassification hazard establish reporting_adjustment (explanation L596–L620). The medRxiv evaluation informs rejection of saturation and the wide +4 uncertainty because 29 days exceeds its recommended horizon (explanation L994–L995), counted as numbers_forecast and external_model_reference; its method is not attributed as a coded reimplementation. The other two studies are checked only for an unavailable live projection. Provincial heterogeneity explicitly motivates the random-walk uncertainty, so spatial_adjustment applies without spatial modelling or a future-spread prediction. The final explanatory revision and code blocks 19/24/30 establish the shipped settings despite earlier draft constants in block 6."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "ratio_extrapolation",
+      "central_method_other": ["count_extrapolation"],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": ["data_derived", "judgemental"],
+      "uncertainty_methods": ["distributional", "simulation", "judgemental", "error_calibrated"],
+      "computation": "code",
+      "flags": ["reporting_adjustment", "cfr_based_deaths", "previous_forecast_scoring", "external_model_reference"],
+      "misc": {
+        "spatial_information": ["spatial_adjustment"],
+        "literature": [
+          {"citation": "[medRxiv 10.64898/2026.07.28.26359159v1](https://www.medrxiv.org/content/10.64898/2026.07.28.26359159v1.full)", "location": "explanation L100", "use": "numbers_forecast"},
+          {"citation": "[Lancet Infect Dis — recalibrated stochastic modelling study](https://www.thelancet.com/journals/laninf/article/PIIS1473-3099(26)00320-8/fulltext)", "location": "explanation L101", "use": "mentioned_only"},
+          {"citation": "[CDC MMWR modelled scenario projections](https://www.cdc.gov/mmwr/volumes/75/wr/mm7522e1.htm)", "location": "explanation L101", "use": "mentioned_only"}
+        ]
+      },
+      "evidence": {
+        "central_method": "\"The death central path is `rho × L0`.\" (explanation L468); \"deaths are `rho · mu`\" (explanation L884); \"mu(t) = L0 · exp(r0 · Σ_{k≤t} 0.85^((k−1)/7))\" (explanation L883); \"mean_d = rho_path * mean_d_base * dev ** P[\"DEATH_CASE_NOISE_SHARE\"]\" (code block 30 L4396).",
+        "parameter_selection": "\"rho_long  = trailing 42-day deaths/cases = 1404/2795\" (explanation L475); \"**`RHO_SHRINK_LONG = 0.30` is taken inside that cluster**\" (explanation L543); \"`r_fit` is a weighted mean of the quasi-Poisson fits\" (explanation L370); \"Every judgment call is a named entry in PARAMS with the evidence it rests on beside it.\" (code block 30 L3964); \"`RHO_SLOPE_SD` 0.012 → 0.036\" (explanation L868).",
+        "uncertainty_methods": "\"Every figure is a quantile of the simulated joint distribution, written by the generator.\" (explanation L127–L128); \"**`RHO_EPS_SD = 0.070` per-window noise with Student-t(4) tails\" (explanation L616); \"`GROWTH_SD` is kept generous\" (explanation L875); \"**The widths moved only where the backtest said they were wrong.**\" (explanation L868).",
+        "computation": "\"mean_d = rho_path * mean_d_base * dev ** P[\"DEATH_CASE_NOISE_SHARE\"]\" (code block 30 L4396); \"new_d = _nbinom(rng, np.maximum(mean_d, 1e-6), kd)\" (code block 30 L4398); \"v = np.percentile(col, nm.QPCT)\" (code block 18 L3058); \"Every figure is a quantile of the simulated joint distribution, written by the generator.\" (explanation L127–L128).",
+        "spatial_information": "\"It is the structural counterpart of the staggered provincial epidemics\" (explanation L592); \"are carried as spread, not as a median\" (explanation L700); \"The provincial composition shift toward Nord-Kivu\" (explanation L1026); \"is a reason to lean toward persistence, but it is *not* quantified into the parameter.\" (explanation L1027)."
+      },
+      "confidence": "high",
+      "notes": "All horizons convert the upstream count-extrapolated case intensity with an estimated death:case ratio, no lag; case-realisation dependence, ratio drift/noise and negative-binomial noise generate the submitted death medians and bands. Parameters combine upstream data-derived growth/backtest choices and locally calculated short/long ratios with judgemental blend/shrinkage, damping, drift and uncertainty/reporting assumptions. The final shrinkage is selected between conflicting empirical estimates, hence data_derived plus judgemental rather than a pure fit. The elevated provincial death ratio qualitatively supports persistence but is explicitly not inserted as a quantitative CFR. Shared provincial-heterogeneity random-walk uncertainty feeds deaths, establishing spatial_adjustment. Cumulative counts are pathwise sums. Named scenarios only inspect the completed distribution. Own prior-round scoring explicitly retains the death method (explanation L849–L858); September 29 misses justify retaining generous shared growth uncertainty (explanation L872–L875), establishing error_calibrated in addition to distributional, simulation and judgemental uncertainty. Reporting shocks, missed reports and reclassification hazard establish reporting_adjustment (explanation L596–L620). The medRxiv evaluation feeds upstream method choice and long-horizon uncertainty (explanation L994–L995), so numbers_forecast and external_model_reference apply; the other two cited modelling studies supply no November projection and are mentioned_only. Final revision/code blocks 19/24/30 resolve earlier block-6 constants in favour of shrinkage 0.30 and ratio slope/endpoint noise 0.036/0.070."
+    }
+  ]
+}

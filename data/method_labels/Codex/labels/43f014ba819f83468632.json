@@ -1,0 +1,91 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "43f014ba819f83468632",
+  "input_file": "results/forecast_methods/inputs/2026-11-24/Claude_all-data_offline_numbers_43f014ba819f83468632.md",
+  "labelled_by": "GPT-6",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "hand_in_text",
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment",
+          "spatial_prediction"
+        ],
+        "literature": []
+      },
+      "confidence": "high",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "evidence": {
+        "central_method": "\"b₀ = 444 cases/week = 63.4286/day** — the simple mean of the Friday-week (446) and the 14-day mean\" (explanation L489); \"| +1 | 21–29 Nov | **9** | **0.975** | 0.975000 | 61.8429 | 61.8429 × 9 = 556.59 → **557** |\" (explanation L513); \"Four-week geometric factor: 0.975 × 0.965 = 0.940875\" (explanation L518)",
+        "parameter_selection": "\"**Median of the eleven = 1.003; geometric mean = 0.999**\" (explanation L464); \"**+1 set to 0.975, below the ensemble median of 1.003 and well below the realised 1.018.**\" (explanation L526); \"**SD = 0.1499 per week**\" (explanation L691); \"I use **s_noise = 0.135**, between the two boundary choices.\" (explanation L693); \"I use **s_trend = 0.060**, just above the full ensemble SD\" (explanation L695)",
+        "uncertainty_methods": "\"`new_cases(+h) = median_cases(+h) × e^(σ_h z)` with `σ = 0.165, 0.230, 0.290, 0.340`,\" (explanation L674); \"**Delivered spreads: σ = 0.165, 0.230, 0.290, 0.340**\" (explanation L701); \"the last two +1 calls landed at **P43/P52 on cases and P54/P61 on deaths**\" (explanation L710)",
+        "computation": "\"All computed here, by hand, from in-repo data.\" (explanation L413); \"P05 at +1 = 556.586 × e^(0.165 × −1.6449)\" (explanation L765); \"All arithmetic in this file was done by hand; no code was run.\" (explanation L1044)",
+        "spatial_information": "\"**I take a point a little below flat**\" (explanation L535); \"the intra-week evidence and the response's own zone accounting now both point\" (explanation L536); \"**New qualitative gains carried as the direction of the fade:** 20 of 68 zones out of epidemic\" (explanation L923); \"status and 48 \"controlled\" with five provinces expected to leave the count\" (explanation L924)"
+      },
+      "notes": "Each weekly median extrapolates the recent own-count baseline with chosen horizon-specific multipliers. The eleven growth estimators, including fitted slopes and provincial decompositions, inform parameter selection; their predicted central paths are not numerically blended as separate method families. Data-derived numerical growth/noise estimates combine with explicit judgemental damping, growth-path selection and uncertainty inflation. Provincial information, the controlled-zone list and new Kibirizi focus explicitly change or limit the fade and widths (L525–L543, L711–L717); expected provincial exits also enter the stated direction of the fade (L923–L927). The per-province cross-check at L544–L552 informs chosen national factors rather than aggregating separate final geographic forecasts, so spatial_model is not assigned. Vaccine/response effects explicitly motivate stronger fading (L970–L980), and reporting-dump damping and reporting disruptions affect central multipliers/widths (L149–L156, L981–L985). Widths are reduced in part because own prior forecasts were well centered (L247–L251, L703–L710). Historical 2007 Uganda fitted Rt estimates are used as model comparisons (L559–L568), supporting external_model_reference without an identified scientific-publication citation. Scenario narratives at L725–L731 interpret analytic normal quantile paths; they do not supply a separate scenario interval construction. No random draws are performed."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "hand_in_text",
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment",
+          "spatial_prediction"
+        ],
+        "literature": []
+      },
+      "confidence": "high",
+      "metric": "deaths",
+      "central_method": "ratio_extrapolation",
+      "central_method_other": [
+        "count_extrapolation"
+      ],
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "cfr_based_deaths",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "evidence": {
+        "central_method": "\"**Central same-window ratio path 0.532, 0.528, 0.524, 0.520.**\" (explanation L627); \"+1: 0.532 × 556.586 = 296.104 → **296**\" (explanation L638); \"+4: 0.520 × 379.003 = 197.082 → **197**\" (explanation L641); \"**I take a point a little below flat**\" (explanation L535)",
+        "parameter_selection": "\"the realised **0.5448**\" (explanation L627); \"and the 28-day pooled **0.51538** average to **0.5301**\" (explanation L628); \"**0.532 at +1**\" (explanation L630); \"Then drift down **−0.004/week** as vaccination, burial coverage and the controlled-zone list\" (explanation L633); \"is **0.0807** — up from 0.0678 last run\" (explanation L813); \"I use ρ = **0.055, 0.062, 0.068, 0.075**\" (explanation L814)",
+        "uncertainty_methods": "\"**Delivered spreads: σ = 0.165, 0.230, 0.290, 0.340**\" (explanation L701); \"the last two +1 calls landed at **P43/P52 on cases and P54/P61 on deaths**\" (explanation L710); \"**Death increments and cumulatives (19 quantiles)**, each = median_deaths(+h) × e^((σ_h + ρ_h) z)\" (explanation L817); \"I therefore **cut R from 60 to 30**\" (explanation L796)",
+        "computation": "\"+1: 0.532 × 556.586 = 296.104 → **296**\" (explanation L638); \"P95 at +4 deaths = 197.082 × e^(0.415 × 1.6449) + 8\" (explanation L843); \"All arithmetic in this file was done by hand; no code was run.\" (explanation L1044)",
+        "spatial_information": "\"**I take a point a little below flat**\" (explanation L535); \"the intra-week evidence and the response's own zone accounting now both point\" (explanation L536); \"**New qualitative gains carried as the direction of the fade:** 20 of 68 zones out of epidemic\" (explanation L923); \"status and 48 \"controlled\" with five provinces expected to leave the count\" (explanation L924); \"**Mix now pushes the national ratio *up*.** North Kivu's share of new confirmations rose\" (explanation L606)"
+      },
+      "notes": "All four death medians use contemporaneous CFR conversion of the count-extrapolated case path. Observed pooled and province-weighted death/case ratios numerically inform the selected ratio path, while judgement sets the drift, extra ratio uncertainty and death-only upper-quartile reporting-reconciliation add-on. Upstream case parameters combine numerical data estimates and explicit judgement, and their spatial adjustment/prediction and intervention effects propagate into deaths; provincial case mix also directly sets the death ratio (L606–L613). Reporting_adjustment includes the +30 upper-tail allowance (L773–L807), case-finding changes and community-death confirmation. The ratio drift explicitly accounts for response improvements and capacity pressures (L614–L635). The death widths inherit own-forecast error calibration from case sigma and the cited death-percentile checks (L703–L710). The isolated rho=0.065 entry at L675 conflicts with the later explicit rho=0.068 at L814; the final combined +3 exponent is consistently 0.358 (L677, L815, L817) and the final quantile table follows that exponent, resolving the typo without changing these classifications. Quantile paths are analytically evaluated by hand, with no simulation or separate scenario-generated endpoint mechanism. No specifically identified scientific publication appears; historical outbreak and CDC parameter summaries lack a publication identity."
+    }
+  ]
+}

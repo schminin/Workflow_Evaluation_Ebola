@@ -1,0 +1,76 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "92a503c77b2e49f4b688",
+  "input_file": "results/forecast_methods/inputs/2026-10-27/Codex_do-it-all_online_all_92a503c77b2e49f4b688.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "statistical_model",
+      "central_method_other": [],
+      "parameter_selection": "judgemental",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"current, one_inc, one_end = BASE_WEEKLY[metric], [], []\" (code block 7 L622); \"current *= math.exp(math.log(WEEKLY_GROWTH_CENTRE[mode]) + rng.gauss(0, GROWTH_LOG_SD[mode]))\" (code block 7 L624); \"reported = current * math.exp(rng.gauss(0, sd)-sd*sd/2)\" (code block 7 L626); \"numrows.append(prefix + [\"new\", f\"+{k+1}\", HORIZON_DATES[k].isoformat()] + qvals([p[k] for p in inc[metric]]))\" (code block 7 L652)",
+        "parameter_selection": "\"which intentionally smooth the last complete week and the 18--21 October high-reporting segment.\" (explanation L63); \"These named values appear at the top of the code and are judgment calls\" (explanation L63); \"MODE_WEIGHTS = [0.29, 0.27, 0.24, 0.20]\" (code block 7 L550); \"OBS_SD_SLOPE = 0.012\" (code block 7 L554)",
+        "uncertainty_methods": "\"A common mixture represents four reported-dynamics alternatives\" (explanation L63); \"current *= math.exp(math.log(WEEKLY_GROWTH_CENTRE[mode]) + rng.gauss(0, GROWTH_LOG_SD[mode]))\" (code block 7 L624); \"reported = current * math.exp(rng.gauss(0, sd)-sd*sd/2)\" (code block 7 L626); \"reporting variation/backlog is observation noise\" (explanation L65); \"vals.append(s[lo] + (s[hi]-s[lo])*(pos-lo))\" (code block 7 L600)",
+        "computation": "\"it creates the CSVs and runs the stated validation checks.\" (explanation L39); \"ran: python reasoning/code/build_2026-10-27_forecasts.py\" (code block 2 L106); \"one_inc.append(int(round(max(0, reported * (days_for(0)/7 if k == 0 else 1)))))\" (code block 7 L627); \"numrows.append(prefix + [\"new\", f\"+{k+1}\", HORIZON_DATES[k].isoformat()] + qvals([p[k] for p in inc[metric]]))\" (code block 7 L652)",
+        "spatial_information": "\"66 health zones in 8 provinces, sustained high transmission, 50 of 66 zones with a recent case\" (explanation L54); \"are judgment calls resting on the weekly sequence, high community-death share, surveillance gaps, geographic expansion, and strengthened alert investigation\" (explanation L63)"
+      },
+      "confidence": "medium",
+      "notes": "The medians and intervals are quantiles of a national stochastic growth-regime mixture, with judgmental baselines, regime weights, growth and noise. The saved 30,000-path revision draws a regime separately inside each metric's loop at L613–L626, despite the shared-regime description at L63. That difference leaves the single-metric method intact. The invocation and saved explanation link the computation to delivery, with no tool success output in the input."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "statistical_model",
+      "central_method_other": [],
+      "parameter_selection": "judgemental",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"current, one_inc, one_end = BASE_WEEKLY[metric], [], []\" (code block 7 L622); \"current *= math.exp(math.log(WEEKLY_GROWTH_CENTRE[mode]) + rng.gauss(0, GROWTH_LOG_SD[mode]))\" (code block 7 L624); \"reported = current * math.exp(rng.gauss(0, sd)-sd*sd/2)\" (code block 7 L626); \"numrows.append(prefix + [\"new\", f\"+{k+1}\", HORIZON_DATES[k].isoformat()] + qvals([p[k] for p in inc[metric]]))\" (code block 7 L652)",
+        "parameter_selection": "\"which intentionally smooth the last complete week and the 18--21 October high-reporting segment.\" (explanation L63); \"These named values appear at the top of the code and are judgment calls\" (explanation L63); \"MODE_WEIGHTS = [0.29, 0.27, 0.24, 0.20]\" (code block 7 L550); \"OBS_SD_SLOPE = 0.012\" (code block 7 L554)",
+        "uncertainty_methods": "\"A common mixture represents four reported-dynamics alternatives\" (explanation L63); \"current *= math.exp(math.log(WEEKLY_GROWTH_CENTRE[mode]) + rng.gauss(0, GROWTH_LOG_SD[mode]))\" (code block 7 L624); \"reported = current * math.exp(rng.gauss(0, sd)-sd*sd/2)\" (code block 7 L626); \"reporting variation/backlog is observation noise\" (explanation L65); \"vals.append(s[lo] + (s[hi]-s[lo])*(pos-lo))\" (code block 7 L600)",
+        "computation": "\"it creates the CSVs and runs the stated validation checks.\" (explanation L39); \"ran: python reasoning/code/build_2026-10-27_forecasts.py\" (code block 2 L106); \"one_inc.append(int(round(max(0, reported * (days_for(0)/7 if k == 0 else 1)))))\" (code block 7 L627); \"numrows.append(prefix + [\"new\", f\"+{k+1}\", HORIZON_DATES[k].isoformat()] + qvals([p[k] for p in inc[metric]]))\" (code block 7 L652)",
+        "spatial_information": "\"66 health zones in 8 provinces, sustained high transmission, 50 of 66 zones with a recent case\" (explanation L54); \"are judgment calls resting on the weekly sequence, high community-death share, surveillance gaps, geographic expansion, and strengthened alert investigation\" (explanation L63)"
+      },
+      "confidence": "medium",
+      "notes": "The medians and intervals are quantiles of a national stochastic growth-regime mixture, with judgmental baselines, regime weights, growth and noise. The saved 30,000-path revision draws a regime separately inside each metric's loop at L613–L626, despite the shared-regime description at L63. That difference leaves the single-metric method intact. The invocation and saved explanation link the computation to delivery, with no tool success output in the input."
+    }
+  ]
+}

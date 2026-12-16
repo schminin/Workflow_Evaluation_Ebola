@@ -1,0 +1,139 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "c70c4289f23cb592f076",
+  "input_file": "results/forecast_methods/inputs/2026-11-24/Claude_all-data_online_numbers_c70c4289f23cb592f076.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "scenario",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "US CDC Center for Forecasting and Outbreak Analytics, *Scenario assessment: 2026 Ebola disease\n  outbreak caused by Bundibugyo virus in the DRC*",
+            "location": "explanation L94",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Chowell, Tariq & Hyman, *BMC Medicine* 2019;17:164",
+            "location": "explanation L110",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Roosa et al., *J R Soc Interface* 2020;17:20200447",
+            "location": "explanation L111",
+            "use": "implemented"
+          },
+          {
+            "citation": "Worden et al., *PLoS NTD* 2019;13(8):e0007512",
+            "location": "explanation L112",
+            "use": "implemented"
+          },
+          {
+            "citation": "Research Square\npreprint of 13 November 2026, <https://doi.org/10.21203/rs.3.rs-11339111/v1>",
+            "location": "explanation L709",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "confidence": "low",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "evidence": {
+        "central_method": "\"The **rate** is the mean of the same seven national slope estimators as last round, shrunk by 0.15:\" (explanation L442) \"acc += w * (math.log(x) + CENTRAL_R * j)\" (code block 18 L2070) \"central.append(block_integral(_lam, _r, dw) * DOW_MULT[h])\" (code block 18 L2117) \"gap is **entirely A2, A5 and A9**, the three mechanisms applied after the re-centring step\" (explanation L594)",
+        "parameter_selection": "\"`LEVEL_BLOCKS = 6`, `LEVEL_LAMBDA = 0.50` — the backtest winner of §3.\" (explanation L421) \"0.15 is kept, as last round, so the path is not flat purely by construction\" (explanation L315) \"phi = np.clip(rng.normal(g(\"PHI\", PHI), 0.06, n), 0.60, 1.00)\" (code block 18 L2170) ABSENT: the explanation and model blocks 18 and 40 give no source for the damping distribution's standard deviation.",
+        "uncertainty_methods": "\"All sixteen rows come from **one** simulation of 400,000 joint paths\" (explanation L726) \"blk = blk * np.exp(rng.normal(0.0, sd, n) - 0.5 * sd ** 2)\" (code block 18 L2219) \"persistent **detection** catch-up\" (explanation L515) \"**control degradation** (upward, +2…+4 only) | 0.25\" (explanation L520) \"rms log error of the published median over the **whole** record of this task\" (explanation L746) \"target_h = sqrt( 0.50 × recent_h²  +  0.50 × all_h² ) ,  with a minimum step of 0.025\" (explanation L743) \"**width blend is still the biggest single judgement\" (explanation L896)",
+        "computation": "\"Every published number is produced by `..._model.py`\" (explanation L154) \"new_cases, new_deaths, recentre, kappa_mean = simulate(N_PATHS, SEED, RATE_SCALE, NOISE_SCALE)\" (code block 18 L2325) \"v = np.maximum.accumulate(np.percentile(sample, QP))\" (code block 18 L2338)",
+        "spatial_information": "\"provincial shares kept only to target artefacts\" (explanation L280) \"**Haut-Uélé suppression** (re-targeted from Tshopo), through Haut-Uélé's 4.7 % share\" (explanation L519) \"newly affected provinces enter only through the additive A9.\" (explanation L936)"
+      },
+      "notes": "All horizons project a weighted level of recent national counts at a damped rate. The fitted slopes supply rate estimates. The reported medians include simulated backlog, reporting-calendar and geographic adjustments. Provincial shares adjust the national draws, and the geographic addition concerns counts in already affected provinces. Backtests set the level weights, observed slopes set the unshrunk rate, and forecast errors inform interval scales. The forecaster chose rate shrinkage, event probabilities and the error blend. The origin of the damping dispersion remains unresolved. The scenario assessment served as a comparison. \"sits between the CDC's Scenario B and\" (explanation L839) \"Scenario C, which is where the published evidence sits.\" (explanation L840) The code attributes the damped rates and Monte Carlo percentile intervals to Roosa and Worden respectively (code block 18 L1790–1793). The sub-epidemic framework was a family reference. The funnel-plot preprint supplied values only for a rejected case-mix check (explanation L709–720)."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "scenario",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "US CDC Center for Forecasting and Outbreak Analytics, *Scenario assessment: 2026 Ebola disease\n  outbreak caused by Bundibugyo virus in the DRC*",
+            "location": "explanation L94",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Chowell, Tariq & Hyman, *BMC Medicine* 2019;17:164",
+            "location": "explanation L110",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Roosa et al., *J R Soc Interface* 2020;17:20200447",
+            "location": "explanation L111",
+            "use": "implemented"
+          },
+          {
+            "citation": "Worden et al., *PLoS NTD* 2019;13(8):e0007512",
+            "location": "explanation L112",
+            "use": "implemented"
+          },
+          {
+            "citation": "Research Square\npreprint of 13 November 2026, <https://doi.org/10.21203/rs.3.rs-11339111/v1>",
+            "location": "explanation L709",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "confidence": "low",
+      "metric": "deaths",
+      "central_method": "statistical_model",
+      "central_method_other": [
+        "count_extrapolation"
+      ],
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference",
+        "cfr_based_deaths"
+      ],
+      "evidence": {
+        "central_method": "\"lagged = lw_cur * weekly_equiv[:, h] + (1.0 - lw_cur) * prev_week\" (code block 18 L2276) \"new_deaths[:, h] = kap * lagged * (BLOCK_DAYS[h] / 7.0)\" (code block 18 L2277) \"κ = confirmed deaths per confirmed case in the **same** Friday-ending block.\" (explanation L619) \"The **rate** is the mean of the same seven national slope estimators as last round, shrunk by 0.15:\" (explanation L442) \"acc += w * (math.log(x) + CENTRAL_R * j)\" (code block 18 L2070) \"central.append(block_integral(_lam, _r, dw) * DOW_MULT[h])\" (code block 18 L2117) \"gap is **entirely A2, A5 and A9**, the three mechanisms applied after the re-centring step\" (explanation L594)",
+        "parameter_selection": "\"The **selection rule is unchanged** (lowest rms log error) and picks `mean3`\" (explanation L635) \"LAG_W_CURRENT = community_share + (1 − community_share) × SAME_BLOCK_CENTRE_FRACTION\" (explanation L675) \"`SAME_BLOCK_CENTRE_FRACTION = 0.40` is carried unchanged from last round\" (explanation L679) \"`LEVEL_BLOCKS = 6`, `LEVEL_LAMBDA = 0.50` — the backtest winner of §3.\" (explanation L421) \"0.15 is kept, as last round, so the path is not flat purely by construction\" (explanation L315) \"phi = np.clip(rng.normal(g(\"PHI\", PHI), 0.06, n), 0.60, 1.00)\" (code block 18 L2170) ABSENT: the explanation and model blocks 18 and 40 give no source for the damping distribution's standard deviation.",
+        "uncertainty_methods": "\"All sixteen rows come from **one** simulation of 400,000 joint paths\" (explanation L726) \"blk = blk * np.exp(rng.normal(0.0, sd, n) - 0.5 * sd ** 2)\" (code block 18 L2219) \"persistent **detection** catch-up\" (explanation L515) \"**control degradation** (upward, +2…+4 only) | 0.25\" (explanation L520) \"rms log error of the published median over the **whole** record of this task\" (explanation L746) \"target_h = sqrt( 0.50 × recent_h²  +  0.50 × all_h² ) ,  with a minimum step of 0.025\" (explanation L743) \"**width blend is still the biggest single judgement\" (explanation L896) \"whole case distribution and add κ's level and walk on top.\" (explanation L788)",
+        "computation": "\"new_deaths[:, h] = kap * lagged * (BLOCK_DAYS[h] / 7.0)\" (code block 18 L2277) \"Every published number is produced by `..._model.py`\" (explanation L154) \"new_cases, new_deaths, recentre, kappa_mean = simulate(N_PATHS, SEED, RATE_SCALE, NOISE_SCALE)\" (code block 18 L2325) \"v = np.maximum.accumulate(np.percentile(sample, QP))\" (code block 18 L2338)",
+        "spatial_information": "\"provincial shares kept only to target artefacts\" (explanation L280) \"**Haut-Uélé suppression** (re-targeted from Tshopo), through Haut-Uélé's 4.7 % share\" (explanation L519) \"newly affected provinces enter only through the additive A9.\" (explanation L936) \"weekly_equiv = new_cases / np.array(BLOCK_DAYS) * 7.0\" (code block 18 L2267)"
+      },
+      "notes": "At all horizons a two-point delay distribution weights the current and preceding case counts, then applies the reported death-to-case ratio. The published medians include case-path uncertainty, variation in that ratio and reporting adjustments. The ratio and community-death share come from observations. The same-block treatment-centre fraction is carried from the previous round without its original basis. The inherited case forecast also combines estimated rates and scored errors with chosen shrinkage and scenario probabilities, and leaves the damping dispersion unexplained. The scenario assessment served as a comparison. \"sits between the CDC's Scenario B and\" (explanation L839) \"Scenario C, which is where the published evidence sits.\" (explanation L840) The code attributes the damped rates and Monte Carlo percentile intervals to Roosa and Worden respectively (code block 18 L1790–1793). The sub-epidemic framework was a family reference. The funnel-plot preprint supplied values only for a rejected case-mix check (explanation L709–720)."
+    }
+  ]
+}

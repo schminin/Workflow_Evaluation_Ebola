@@ -1,0 +1,76 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "9cfe3b72baa14d948a5f",
+  "input_file": "results/forecast_methods/inputs/2026-11-03/Codex_counts_offline_all_9cfe3b72baa14d948a5f.md",
+  "labelled_by": "GPT-6",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "central_method": "judgement",
+      "central_method_other": [],
+      "parameter_selection": "judgemental",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "stated_without_derivation",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": []
+      },
+      "confidence": "high",
+      "metric": "cases",
+      "evidence": {
+        "central_method": "\"The weights and paths are judgmental, informed by recent approximately 500-case/260-death weeks, uncertain reporting, and the prior pace miss.\" (explanation L104); \"For new +3 and +4, D crosses below C in both metrics.\" (explanation L130)",
+        "parameter_selection": "\"weights **A=.21, B=.20, C=.18, D=.20, E=.21**\" (explanation L104); \"They are not fitted likelihood estimates.\" (explanation L104)",
+        "uncertainty_methods": "\"Use five paired case/death trajectories\" (explanation L104); \"The weights and paths are judgmental\" (explanation L104); \"Improving control is allowed in easing paths and disrupted control/report catch-up in upper paths.\" (explanation L100)",
+        "computation": "\"The weights and paths are judgmental\" (explanation L104); \"All arithmetic, percentile selection, and consistency checks below were done by hand.\" (explanation L41); \"Use the inverse empirical CDF: the first value whose cumulative weight reaches the requested percentile.\" (explanation L128)",
+        "spatial_information": "ABSENT: the DRC numbers construction in explanation L77–L134 uses national counts and elicited trajectories with no geographic outbreak input. Geographic judgments at L241–L274 serve spillover only, and the linkage runs from national numbers to spillover."
+      },
+      "notes": "The five explicit case/death trajectories are directly chosen forecasts, not outputs of an arithmetic growth or CFR rule. Median new horizons +1/+2 select path C, while +3/+4 select path D after the crossing (L128–L130); both paths share the judgement central label. Unequal scenario weights are separately selected judgemental forecast parameters. All primary atomic medians and endpoints are stated chosen counts; weighted-rank extraction and cumulative addition do not establish numerical derivation of those inputs, so computation is stated_without_derivation. Easing/control and reporting-catch-up paths generate interval endpoints. The prior partial pace miss changes selected central counts (L94, L104), supporting previous_forecast_scoring, but no width calibration to observed previous errors/coverage is documented. No CFR route or external-model source feeds deaths. Geographic speculation is confined to spillover; no paper is cited."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "central_method": "judgement",
+      "central_method_other": [],
+      "parameter_selection": "judgemental",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "stated_without_derivation",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": []
+      },
+      "confidence": "high",
+      "metric": "deaths",
+      "evidence": {
+        "central_method": "\"The weights and paths are judgmental, informed by recent approximately 500-case/260-death weeks, uncertain reporting, and the prior pace miss.\" (explanation L104); \"For new +3 and +4, D crosses below C in both metrics.\" (explanation L130)",
+        "parameter_selection": "\"weights **A=.21, B=.20, C=.18, D=.20, E=.21**\" (explanation L104); \"They are not fitted likelihood estimates.\" (explanation L104)",
+        "uncertainty_methods": "\"Use five paired case/death trajectories\" (explanation L104); \"The weights and paths are judgmental\" (explanation L104); \"Improving control is allowed in easing paths and disrupted control/report catch-up in upper paths.\" (explanation L100)",
+        "computation": "\"The weights and paths are judgmental\" (explanation L104); \"All arithmetic, percentile selection, and consistency checks below were done by hand.\" (explanation L41); \"Use the inverse empirical CDF: the first value whose cumulative weight reaches the requested percentile.\" (explanation L128)",
+        "spatial_information": "ABSENT: the DRC numbers construction in explanation L77–L134 uses national counts and elicited trajectories with no geographic outbreak input. Geographic judgments at L241–L274 serve spillover only, and the linkage runs from national numbers to spillover."
+      },
+      "notes": "The five explicit case/death trajectories are directly chosen forecasts, not outputs of an arithmetic growth or CFR rule. Median new horizons +1/+2 select path C, while +3/+4 select path D after the crossing (L128–L130); both paths share the judgement central label. Unequal scenario weights are separately selected judgemental forecast parameters. All primary atomic medians and endpoints are stated chosen counts; weighted-rank extraction and cumulative addition do not establish numerical derivation of those inputs, so computation is stated_without_derivation. Easing/control and reporting-catch-up paths generate interval endpoints. The prior partial pace miss changes selected central counts (L94, L104), supporting previous_forecast_scoring, but no width calibration to observed previous errors/coverage is documented. No CFR route or external-model source feeds deaths. Geographic speculation is confined to spillover; no paper is cited."
+    }
+  ]
+}

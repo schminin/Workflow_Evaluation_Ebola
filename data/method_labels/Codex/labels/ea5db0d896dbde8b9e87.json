@@ -1,0 +1,52 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "ea5db0d896dbde8b9e87",
+  "input_file": "results/forecast_methods/inputs/2026-11-10/Claude_all-data_offline_numbers_ea5db0d896dbde8b9e87.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": ["data_derived", "judgemental"],
+      "uncertainty_methods": ["distributional", "judgemental", "error_calibrated"],
+      "computation": "hand_in_text",
+      "flags": ["reporting_adjustment", "context_adjustment", "previous_forecast_scoring"],
+      "misc": {"spatial_information": ["spatial_adjustment"], "literature": []},
+      "evidence": {
+        "central_method": "\"Weekly factors applied to b₀ = 65.43/day\" (explanation L451); \"63.467 × 8 = 507.7 → **508**\" (explanation L459)",
+        "parameter_selection": "\"**Median of the ten = (0.943 + 0.972)/2 = 0.9575; geometric mean = 0.9492**\" (explanation L417); \"**+1 set to 0.970, above the ensemble median of 0.9575 and well above the realised 0.900.**\" (explanation L472); \"Mechanical combination at horizon h = √(0.1293² + (h × 0.05713)²)\" (explanation L626); \"**Delivered spreads: σ = 0.170, 0.230, 0.290, 0.345**\" (explanation L628)",
+        "uncertainty_methods": "\"`new_cases(+h) = median_cases(+h) × e^(σ_h z)`\" (explanation L608); \"Reasons +1 is held rather than widened\" (explanation L636); \"and last run's +1, though mis-centred, still landed inside the 50 % band on cases.\" (explanation L638)",
+        "computation": "\"All arithmetic in\" (explanation L946); \"this file was done by hand; no code was run.\" (explanation L947); \"507.7 × e^(0.170 × −1.6449)\" (explanation L686)",
+        "spatial_information": "\"spread has been stalled at 67/178 zones for three weeks.\" (explanation L476); \"My path is a deliberate blend of\" (explanation L492); \"that build with the \"do not believe the newest window\" correction.\" (explanation L493)"
+      },
+      "confidence": "high",
+      "notes": "All horizons multiply an observed-count level by chosen weekly decline factors. Data-derived growth estimates and empirical variability inform judgementally selected central factors and inflated interval spreads. The provincial build informs those factors; final values are national count projections rather than sums of independent provincial forecasts. Lognormal percentile paths supply intervals without Monte Carlo; the scenario descriptions interpret these quantiles rather than generate separate scenario outcomes. Prior scoring changes the level/growth and explicitly retains the +1 width. Reporting-related width inflation is documented at explanation L634–L638 and L889–L891; the central fade incorporates restrictions and vaccination at L482–L487. Historical Rt and CDC interval figures serve contextual timing and benchmark checks rather than a fitted transmission forecast. No specific scientific publication is identified."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "ratio_extrapolation",
+      "central_method_other": ["count_extrapolation"],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": ["data_derived", "judgemental"],
+      "uncertainty_methods": ["distributional", "judgemental", "scenario", "error_calibrated"],
+      "computation": "hand_in_text",
+      "flags": ["cfr_based_deaths", "reporting_adjustment", "context_adjustment", "previous_forecast_scoring"],
+      "misc": {"spatial_information": ["spatial_adjustment"], "literature": []},
+      "evidence": {
+        "central_method": "\"+1: 0.500 × 507.7 = 253.85 → **254**\" (explanation L572); \"Weekly factors applied to b₀ = 65.43/day\" (explanation L451)",
+        "parameter_selection": "\"the realised 0.4857 and\" (explanation L563); \"the 28-day pooled 0.5082 average to **0.4970**; I round to **0.500** at +1\" (explanation L564); \"then drift down **−0.002/week** as vaccination and\" (explanation L566); \"the restrictions compound\" (explanation L567); \"is **0.0665** — down from\" (explanation L740); \"0.0713 last run. I use ρ = **0.048, 0.056, 0.063, 0.070**.\" (explanation L741)",
+        "uncertainty_methods": "\"`new_deaths(+h) = median_deaths(+h) × e^((σ_h + ρ_h) z) + A_h(p)`\" (explanation L609); \"**halve R from 300 to 200**\" (explanation L711); \"`0.25 × 200 × a(p)`\" (explanation L719); \"Reasons +1 is held rather than widened\" (explanation L636); \"and last run's +1, though mis-centred, still landed inside the 50 % band on cases.\" (explanation L638)",
+        "computation": "\"+1: 0.500 × 507.7 = 253.85 → **254**\" (explanation L572); \"188.16 × e^(0.415 × 1.6449) + 50\" (explanation L770); \"this file was done by hand; no code was run.\" (explanation L947)",
+        "spatial_information": "\"**Mix now pushes the national ratio *down*, not up.**\" (explanation L544); \"*provincial* decomposition — not just the national aggregate — moved.\" (explanation L570); \"**Ituri's own provincial cumulative deaths are 3,594 on 7 November**\" (explanation L704)"
+      },
+      "confidence": "high",
+      "notes": "Each horizon uses contemporaneous case count extrapolations multiplied by a selected death:case ratio. Data-derived case growth, case variability and pooled death ratios numerically inform judgemental factors, ratio drift, dispersion and reconciliation add-on. The death intervals inherit the case width whose +1 value was retained after prior scoring; death-specific ratio dispersion is then added. The explicit Ituri re-application scenario adds chosen amounts only above P75; the Bernoulli mixture calculation is a calibration check, not simulation generating the endpoints. Observed provincial composition affects both the ratio and death-tail reporting adjustment; upstream cases also use observed geography. Restriction/vaccination effects shape the central ratio drift (L563–L568) and upstream case fade. The case rule and all interval arithmetic are hand calculations, with no executed code."
+    }
+  ]
+}

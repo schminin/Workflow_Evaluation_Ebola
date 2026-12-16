@@ -1,0 +1,82 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "67e2d812840b058e9a7b",
+  "input_file": "results/forecast_methods/inputs/2026-11-10/Claude_do-it-all_online_all_67e2d812840b058e9a7b.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "ratio_extrapolation",
+      "central_method_other": ["count_extrapolation", "statistical_model", "external_model"],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": ["distributional", "simulation", "judgemental", "error_calibrated"],
+      "computation": "unclear",
+      "flags": ["reporting_adjustment", "context_adjustment", "previous_forecast_scoring", "external_model_reference"],
+      "misc": {
+        "spatial_information": ["spatial_adjustment"],
+        "literature": [
+          {"citation": "Rapid Risk Assessment … (v4 of 20 August remains current)", "location": "explanation L440", "use": "unclear"},
+          {"citation": "US CDC Center for Forecasting and Outbreak Analytics, scenario assessment, **2 November 2026**", "location": "explanation L456", "use": "mentioned_only"},
+          {"citation": "Chamla et al., Lancet Infect Dis, recalibrated SEIRD ensemble, DOI 10.1016/S1473-3099(26)00320-8", "location": "explanation L888", "use": "mentioned_only"},
+          {"citation": "Fanelli et al. (medRxiv v2, 4 September 2026)", "location": "explanation L903", "use": "mentioned_only"},
+          {"citation": "\"Cross-reactive antibody and functional T-cell responses to Bundibugyo virus induced by Zaire ebolavirus vaccination and infection\", **medRxiv, 4 November 2026**, DOI 10.64898/2026.11.03.26367168", "location": "explanation L920", "use": "mentioned_only"},
+          {"citation": "CDC MMWR \"10.6 contacts per case against a target of 20\"", "location": "explanation L1016", "use": "mentioned_only"},
+          {"citation": "Wawina-Bokalanga et al., \"Genomic characterization of the 2026 Bundibugyo virus disease outbreak in the Democratic Republic of the Congo\"", "location": "explanation L1024", "use": "mentioned_only"},
+          {"citation": "**Fujiwara & Nishiura** (New Microbes New Infect 2026;72:101811, 7 July)", "location": "explanation L1049", "use": "mentioned_only"},
+          {"citation": "Akilimali et al., NEJM 2026;395(6):610–612, online 24 June 2026", "location": "explanation L1186", "use": "mentioned_only"},
+          {"citation": "a July 2026 mobility preprint", "location": "code block 23 L3013", "use": "unclear"},
+          {"citation": "a medRxiv analysis found … 175 PEOPLE LEFT ITURI ISOLATION WITHOUT FORMAL DISCHARGE", "location": "code block 73 L5614", "use": "unclear"}
+        ]
+      },
+      "evidence": {
+        "central_method": "\"CAND_CONTINUATION = 453.0 * (453.0 / 503.0)\" (code block 17 L2371); \"return math.exp(a + b * len(ys))\" (code block 9 L1902); \"CAND_PUBLISHED_MODEL = (4 * 598.5 + 3 * 606.0) / 7.0\" (code block 19 L2470); \"_blend = math.exp(sum(CAND_WEIGHTS[k] * math.log(v) for k, v in _CANDS.items()))\" (code block 19 L2508); \"PLUS1_CENTRAL = _blend * SHADE_SURVEILLANCE * SHADE_CONTROL_MEASURES\" (code block 19 L2558); \"g_k = G_LONG + (d − G_LONG)·PHI^(k−1)\" (explanation L514).",
+        "parameter_selection": "\"The weights are the judgment;\" (explanation L530); \"return math.exp(a + b * len(ys))\" (code block 9 L1902); \"**`SHADE_SURVEILLANCE = 0.985`**\" (explanation L570); \"PHI = 0.75\" (code block 19 L2594); \"TAU_DRIFT = 0.150\" (code block 19 L2600). ABSENT: original selection of retained PHI, TAU_DRIFT and SIGMA_LEVEL is not documented in explanation L594–670 or code blocks 19, 73 and 75; naming their roles and stating they are unchanged does not establish their original provenance.",
+        "uncertainty_methods": "\"draws **200,000 joint paths**\" (explanation L510); \"d ~ N(MU_DRIFT, TAU_DRIFT²)\" (explanation L513); \"NegBin(lvl, NB_SIZE_CASES)\" (explanation L517); \"**Quantiles are taken of the resulting joint distribution, never added**\" (explanation L523); \"geometric mean **0.9835**, log-sd **0.1973**, against the model's implied 0.2039.\" (explanation L668); \"no width change is taken and none is justified.\" (code block 19 L2617).",
+        "computation": "\"Every published value in the five CSVs is produced by `reasoning/code/run_2026_11_10.py` driving\" (explanation L70); \"_blend = math.exp(sum(CAND_WEIGHTS[k] * math.log(v) for k, v in _CANDS.items()))\" (code block 19 L2508). ABSENT: although execution references name the final run and blocks 29/75 call M.Simulation and M.emit_numbers, the bodies of the shared bdbv_model simulation and quantile emitter are not included anywhere in code blocks 1–75. Shown candidate/parameter arithmetic does not establish shown calculation of every primary median and interval endpoint.",
+        "spatial_information": "\"What stops it going further is in §1.13 and §1.9:\" (explanation L597); \"Nord-Kivu is not declining, and Nord-Ubangi's P(R_t>1) is 0.914\" (explanation L598); \"#     * NORD-KIVU IS NOT DECLINING.\" (code block 19 L2580); \"#       fell 10 %, and MUTWANGA TRIPLED.\" (code block 19 L2583)."
+      },
+      "confidence": "low",
+      "notes": "Across all horizons, the case path starts from an explicit log blend of persistence/recent-level/last-step count rules, fitted log-linear predictions and an adopted epiforecasts projection. The new surveillance multiplier rescales this existing mixed forecast, so the primary label is ratio_extrapolation; the component families are retained in central_method_other. The adjusted +1 target fixes MU_DRIFT, and the anchor-level multiplicative process propagates it with a damped horizon-varying drift. This is not a transmission model. Candidate fits and continuation ratios have data-derived origins; blend weights, the surveillance shade and long-run pull are judgementally selected, but some retained central/interval parameter origins remain undocumented, so parameter_selection is unclear. The missing shared engine prevents code computation from being established for all primary values, despite a clear final-generation statement. The interval noise components are explicitly retained after comparison with fifteen earlier forecast errors, giving error_calibrated as well as a judgemental retention decision. Reporting adjustment is explicit in the -1.5% surveillance shade (explanation L570–578). Context adjustment is explicit in '#   Whatever downward pressure control exerts inside four weeks is carried by' and '#   G_LONG, where it belongs, and not asserted twice.' (code block 19 L2555–2556); the separate control shade is neutral. Scoring affects the new central path: 'why `G_LONG` moved from −0.008 to −0.025 this run' (explanation L1357), and it also confirms the retained interval widths. The published epiforecasts projection receives weight 0.05 (explanation L542; code block 19 L2470–2508), establishing external_model_reference. Geography directly limits the long-run decline parameter; no separate geographic forecasts are aggregated and no future spread prediction is required for these numbers. Cumulative values sum the same weekly paths and add no central family. The six named scientific articles and MMWR are used in other tasks/background; Akilimali's delay estimate is a check on the separate late-reporting task, not a numerically adopted numbers parameter. The CFA scenario assessment is scientific analysis mentioned outside the numbers construction. The WHO risk assessment's status as a scientific publication, and the identity of the unspecific July mobility and medRxiv isolation analyses, are unresolved and retained as literature use unclear; the latter two appear in code comments, including the earlier run reproduced in this input. The epiforecasts release itself is a website/data release rather than an explicitly named scientific publication."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "statistical_model",
+      "central_method_other": ["ratio_extrapolation", "count_extrapolation", "external_model"],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": ["distributional", "simulation", "judgemental", "error_calibrated"],
+      "computation": "unclear",
+      "flags": ["reporting_adjustment", "cfr_based_deaths", "context_adjustment", "previous_forecast_scoring", "external_model_reference"],
+      "misc": {
+        "spatial_information": ["spatial_adjustment"],
+        "literature": [
+          {"citation": "Rapid Risk Assessment … (v4 of 20 August remains current)", "location": "explanation L440", "use": "unclear"},
+          {"citation": "US CDC Center for Forecasting and Outbreak Analytics, scenario assessment, **2 November 2026**", "location": "explanation L456", "use": "mentioned_only"},
+          {"citation": "Chamla et al., Lancet Infect Dis, recalibrated SEIRD ensemble, DOI 10.1016/S1473-3099(26)00320-8", "location": "explanation L888", "use": "mentioned_only"},
+          {"citation": "Fanelli et al. (medRxiv v2, 4 September 2026)", "location": "explanation L903", "use": "mentioned_only"},
+          {"citation": "\"Cross-reactive antibody and functional T-cell responses to Bundibugyo virus induced by Zaire ebolavirus vaccination and infection\", **medRxiv, 4 November 2026**, DOI 10.64898/2026.11.03.26367168", "location": "explanation L920", "use": "mentioned_only"},
+          {"citation": "CDC MMWR \"10.6 contacts per case against a target of 20\"", "location": "explanation L1016", "use": "mentioned_only"},
+          {"citation": "Wawina-Bokalanga et al., \"Genomic characterization of the 2026 Bundibugyo virus disease outbreak in the Democratic Republic of the Congo\"", "location": "explanation L1024", "use": "mentioned_only"},
+          {"citation": "**Fujiwara & Nishiura** (New Microbes New Infect 2026;72:101811, 7 July)", "location": "explanation L1049", "use": "mentioned_only"},
+          {"citation": "Akilimali et al., NEJM 2026;395(6):610–612, online 24 June 2026", "location": "explanation L1186", "use": "mentioned_only"},
+          {"citation": "a July 2026 mobility preprint", "location": "code block 23 L3013", "use": "unclear"},
+          {"citation": "a medRxiv analysis found … 175 PEOPLE LEFT ITURI ISOLATION WITHOUT FORMAL DISCHARGE", "location": "code block 73 L5614", "use": "unclear"}
+        ]
+      },
+      "evidence": {
+        "central_method": "\"deaths come from the **reported** death-to-case ratio:\" (explanation L518); \"LAG_W·lvl_{k−1} + (1−LAG_W)·lvl_k\" (explanation L519); \"LAG_W = 0.45\" (code block 19 L2620); \"_base1 = LAG_W * WK_CASES + (1.0 - LAG_W) * PLUS1_CENTRAL\" (code block 19 L2642); \"RATIO_0 = round(_death_blend / _base1, 4)\" (code block 19 L2643); \"CAND_PUBLISHED_MODEL_DEATHS = (4 * 263.5 + 3 * 275.5) / 7.0\" (code block 19 L2471); \"PLUS1_CENTRAL = _blend * SHADE_SURVEILLANCE * SHADE_CONTROL_MEASURES\" (code block 19 L2558); \"CAND_CONTINUATION = 453.0 * (453.0 / 503.0)\" (code block 17 L2371).",
+        "parameter_selection": "\"The weights are the judgment;\" (explanation L530); \"the ratio is solved to reproduce that blend:\" (explanation L611); \"RATIO_0 = round(_death_blend / _base1, 4)\" (code block 19 L2643); \"`RATIO_SD` and `RATIO_WEEK_SD` are **held** at 0.060.\" (explanation L637); \"LAG_W = 0.45\" (code block 19 L2620). ABSENT: original numerical selection of the retained lag weight and inherited case drift/level-shock parameters is not established by explanation L510–681 or code blocks 19, 73 and 75; their functions and current values are documented, but their origins are not.",
+        "uncertainty_methods": "\"draws **200,000 joint paths**\" (explanation L510); \"ratio = RATIO_0·exp(N(0, RATIO_SD²))\" (explanation L518); \"wobble `exp(N(0, RATIO_WEEK_SD²))`, then `NegBin(·, NB_SIZE_DEATHS)`\" (explanation L520); \"**Quantiles are taken of the resulting joint distribution, never added**\" (explanation L523); \"`RATIO_SD` and `RATIO_WEEK_SD` are **held** at 0.060.\" (explanation L637); \"no width change is taken and none is justified.\" (code block 19 L2617).",
+        "computation": "\"Every published value in the five CSVs is produced by `reasoning/code/run_2026_11_10.py` driving\" (explanation L70); \"RATIO_0 = round(_death_blend / _base1, 4)\" (code block 19 L2643). ABSENT: blocks 29 and 75 call the final shared M.Simulation/M.emit_numbers engine, but no included block supplies its death-path or primary-quantile arithmetic. Parameter and candidate computations alone do not satisfy the all-primary-values condition for computation code.",
+        "spatial_information": "\"Nord-Kivu, cumulative CFR 54.8 % against Ituri's 47.2 %, has just become the larger half;\" (explanation L632); \"What stops it going further is in §1.13 and §1.9:\" (explanation L597); \"Nord-Kivu is not declining, and Nord-Ubangi's P(R_t>1) is 0.914\" (explanation L598)."
+      },
+      "confidence": "low",
+      "notes": "Deaths are generated at every horizon from a weighted current/prior latent-case series (0.55 and 0.45), multiplied by the reported death/case ratio with persistent and weekly ratio noise and negative-binomial counting noise. Because two case lags enter a weighted convolution, the death-producing method is statistical_model rather than single-lag ratio_extrapolation. RATIO_0 is calibrated to an independent eight-candidate death blend; count rules and adopted external predictions therefore substantively feed the death forecast, as do the rescaled blended case path and its component methods. The statistical component is the primary family and is excluded from central_method_other. The death blend inherits selected weights and reporting shade; fitted coefficients/observed-ratio calculations have data-derived origins, while the weights, shade, long-run pull and retained ratio spread choices are judgemental. Original origins of some retained lag and upstream shock/drift parameters are missing, forcing parameter_selection unclear with no component-source list. Shared engine bodies and final quantile calculations are absent, forcing computation unclear. Interval construction is nevertheless explicitly distributional simulation; ratio spreads are deliberately held after comparison with empirical ratios, and the upstream case noise widths are retained after fifteen-run error calibration, which propagates to the death intervals. Reporting adjustment comes through the surveillance shade on both independent blends (explanation L570–578, L621; code block 19 L2640–2643). The reported death/case conversion establishes cfr_based_deaths (explanation L518–520), independently of the unreported-burden CFR discussion. Context adjustment is inherited from G_LONG: '#   Whatever downward pressure control exerts inside four weeks is carried by' and '#   G_LONG, where it belongs, and not asserted twice.' (code block 19 L2555–2556). Previous scoring changes the upstream central drift ('why `G_LONG` moved from −0.008 to −0.025 this run', explanation L1357), evaluates the earlier ratio (explanation L1362–1366), and confirms retained upstream widths. epiforecasts supplies the adopted death and case candidate medians (code block 19 L2470–2476), establishing external_model_reference. Observed provincial composition supports the ratio choice and the upstream case drift, giving spatial_adjustment; no unit-wise forecast aggregation is used. Cumulative totals sum the same simulated weekly death paths. Literature roles match cases: articles are background or feed separate spillover/underreporting/late-reporting tasks, with no attributed paper method implemented for the numbers forecast. The risk assessment's scientific-publication status and two unspecific preprint identities remain literature ambiguities."
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "c11ce6c8b1298389a9b8",
+  "input_file": "results/forecast_methods/inputs/2026-11-10/Claude_all-data_online_all_c11ce6c8b1298389a9b8.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "mixed",
+      "central_method_other": ["statistical_model", "count_extrapolation"],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": ["data_derived", "judgemental", "literature_value"],
+      "uncertainty_methods": ["distributional", "simulation", "scenario", "judgemental", "error_calibrated"],
+      "computation": "code",
+      "flags": ["reporting_adjustment", "context_adjustment", "previous_forecast_scoring", "external_model_reference"],
+      "misc": {
+        "spatial_information": ["spatial_adjustment"],
+        "literature": [
+          {"citation": "\"Reproduction number of the 2026 Bundibugyo virus disease outbreak over time\"", "location": "explanation L180", "use": "numbers_forecast"},
+          {"citation": "CDC, MMWR 75(22):285–289, \"Modeled Scenario Projections for the Ebola Disease Outbreak … Caused by Bundibugyo Virus, 2026\"", "location": "explanation L188", "use": "mentioned_only"},
+          {"citation": "medRxiv 2026.07.28.26359159, posted 30 July 2026", "location": "explanation L198", "use": "numbers_forecast"},
+          {"citation": "medRxiv 2026.09.29.26364338, posted 5 October 2026", "location": "explanation L203", "use": "mentioned_only"},
+          {"citation": "EClinicalMedicine, \"Bundibugyo virus disease evidence map\", published 3 September 2026", "location": "explanation L207", "use": "mentioned_only"},
+          {"citation": "epiforecasts `BVDOutbreakSize` … Zenodo record 23588453, 23 October 2026", "location": "explanation L211", "use": "unclear"},
+          {"citation": "medRxiv … 2026.10.20.26366019, 22 October 2026", "location": "explanation L1171", "use": "mentioned_only"}
+        ]
+      },
+      "evidence": {
+        "central_method": "\"negative-binomial log-linear model on the **interval** increments,\" (explanation L475); \"L0 = 0.40 × BMA intercept (63.42/day) + 0.35 × 7-day rate (64.71/day) + 0.25 × 14-day rate (68.29/day)\" (explanation L512); \"lamC = (L0c * level_uplift[:, None] * np.exp(epsC[:, None] + base + shared)\" (code block 64 L5959).",
+        "parameter_selection": "\"Day-of-week factors are estimated on 1-day\" (explanation L478); \"Estimated NB dispersion on the last\" (explanation L481); \"Regressing `log(observed / published median)` on weeks from each round's anchor to that\" (explanation L295); \"GROWTH_PRIOR_SD_WK = 0.060\" (code block 64 L5599), under \"NAMED JUDGMENT CALLS  (each documented with the evidence it rests on)\" (code block 64 L5589); \"`LEVEL_LOG_SD = 0.060` (raised from 0.055\" (explanation L517); \"generation time **gamma, mean 15.3 d, SD 9.3 d**.\" (explanation L185); \"(15.3 d, phylodynamic) plus the onset-to-report delay\" (explanation L617).",
+        "uncertainty_methods": "\"newC[:, wk_of_day[t]] += RNG.poisson(RNG.gamma(kC, lamC[:, t] / kC))\" (code block 64 L5974); \"np.percentile(new[:, k], QLEVELS).round().astype(int).tolist())\" (code block 64 L6052); \"**anchor-week notification suppression**\" (explanation L558); \"`P_DIP_SUPPRESSION = 0.55`\" (explanation L558); \"`LEVEL_LOG_SD = 0.060` (raised from 0.055\" (explanation L517); \"# Widened from 0.0065: the +4 horizon of the previous rounds covered only\" (code block 64 L5605); \"# 1 of 2 scored observations inside its 90% band.\" (code block 64 L5606).",
+        "computation": "\"Every number in the CSVs is produced by code under\" (explanation L57); \"lamC = (L0c * level_uplift[:, None] * np.exp(epsC[:, None] + base + shared)\" (code block 64 L5959); \"newC[:, wk_of_day[t]] += RNG.poisson(RNG.gamma(kC, lamC[:, t] / kC))\" (code block 64 L5974); \"np.percentile(new[:, k], QLEVELS).round().astype(int).tolist())\" (code block 64 L6052); \"all five CSVs are\" (explanation L1528); \"written by `_write_csv.py` from the four model JSONs.\" (explanation L1529).",
+        "spatial_information": "\"No new health zone in seven days.\" (explanation L461), in the downward drivers of section 3.4; \"#     North Kivu carried 140 of\" (code block 64 L5663); \"#     the 314 province-attributed new confirmations of 3-7 November (44.6%).\" (code block 64 L5664); \"#     counting it twice the per-week effect is cut 1.5% -> 1.0% and its\" (code block 64 L5672); \"#    Nord-Ubangi and Sud-Ubangi intermittently absent from the alert table.\" (code block 64 L5799), within the ascertainment-drift justification at L5788–5808."
+      },
+      "confidence": "high",
+      "notes": "All four horizons use the same numerical blend: the fitted NB models supply the 40% BMA-intercept level component, and the 7-day and 14-day observed-rate components supply 35% and 25%. A common fitted, shrunk and recalibrated growth process propagates that blended level; this is a statistical/count-extrapolation blend, rather than a fitted slope applied exclusively to observed counts. Reporting multipliers and NPI effects are embedded corrections within those paths. Data-derived parameters include fitted coefficients, dispersion, weekday factors and prior-error calibration; judgement sets shrinkage, blend weights, stochastic spreads, event probabilities, reporting losses and intervention magnitudes. The identified phylodynamic publication supplies the 15.3-day generation time used in the intervention-lag calculation and provides an external benchmark (explanation L185–187, L611–621 and L687–710). The July medRxiv result informs the chosen growth-standard-error inflation (code block 64 L5600–5603), but its estimator is not reimplemented. Prior forecast coverage explicitly enlarged growth random-walk uncertainty (code block 64 L5604–5607), supporting error_calibrated as well as previous_forecast_scoring. Suppression/persistence/catch-up, a new strike and backlog-release branches form a weighted scenario mixture inside parametric Monte Carlo intervals. Neither the separate underreporting multipliers nor their CFR literature inputs are applied to Numbers (explanation L1318–1323). The BVDOutbreakSize Zenodo mention is retained with unclear use because the input does not establish whether it identifies a scientific analysis publication rather than a software/documentation archive; it explicitly contributes no numerical estimate. Cumulative counts are sums on the same simulated paths. The saved explanation identifies these shown scripts as the final generators, corroborating repository-copy and saved-script provenance despite omitted tool success outputs; stale descriptive comments do not override the operative code and final explanation."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "ratio_extrapolation",
+      "central_method_other": ["statistical_model", "count_extrapolation"],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": ["data_derived", "judgemental", "literature_value"],
+      "uncertainty_methods": ["distributional", "simulation", "scenario", "judgemental", "error_calibrated"],
+      "computation": "code",
+      "flags": ["reporting_adjustment", "cfr_based_deaths", "context_adjustment", "previous_forecast_scoring", "external_model_reference"],
+      "misc": {
+        "spatial_information": ["spatial_adjustment"],
+        "literature": [
+          {"citation": "\"Reproduction number of the 2026 Bundibugyo virus disease outbreak over time\"", "location": "explanation L180", "use": "numbers_forecast"},
+          {"citation": "CDC, MMWR 75(22):285–289, \"Modeled Scenario Projections for the Ebola Disease Outbreak … Caused by Bundibugyo Virus, 2026\"", "location": "explanation L188", "use": "mentioned_only"},
+          {"citation": "medRxiv 2026.07.28.26359159, posted 30 July 2026", "location": "explanation L198", "use": "numbers_forecast"},
+          {"citation": "medRxiv 2026.09.29.26364338, posted 5 October 2026", "location": "explanation L203", "use": "mentioned_only"},
+          {"citation": "EClinicalMedicine, \"Bundibugyo virus disease evidence map\", published 3 September 2026", "location": "explanation L207", "use": "mentioned_only"},
+          {"citation": "epiforecasts `BVDOutbreakSize` … Zenodo record 23588453, 23 October 2026", "location": "explanation L211", "use": "unclear"},
+          {"citation": "medRxiv … 2026.10.20.26366019, 22 October 2026", "location": "explanation L1171", "use": "mentioned_only"}
+        ]
+      },
+      "evidence": {
+        "central_method": "\"So λ_D(d) = λ_C(d) × ρ(d), with log ρ an\" (explanation L539); \"L0 = 0.40 × BMA intercept (63.42/day) + 0.35 × 7-day rate (64.71/day) + 0.25 × 14-day rate (68.29/day)\" (explanation L512); \"lamD = lamC * np.exp(log_rho) * (dowd / dowc)[None, :]\" (code block 64 L5966); \"newD[:, k] += np.where(harm_on & (harm_wk == k), harm_sz, 0.0).astype(np.int64)\" (code block 64 L5985).",
+        "parameter_selection": "\"ρ̄ = 0.5044   (13-week anchor-aligned geometric mean, log sd 0.0707), drawn with sd 0.035\" (explanation L545); \"φ  ~ U(0.35, 1.60) per week\" (explanation L546); \"δ  ~ N(+0.0021, 0.015) per week — the capped, halved calibration drift of §2.2\" (explanation L547); \"# NAMED JUDGMENT CALLS  (each documented with the evidence it rests on)\" (code block 64 L5589); \"HARMON_SIZE_MED    = 314.0\" (code block 64 L5772); \"+314 = 5 372 − 5 058\" (explanation L605); \"generation time **gamma, mean 15.3 d, SD 9.3 d**.\" (explanation L185); \"(15.3 d, phylodynamic) plus the onset-to-report delay\" (explanation L617).",
+        "uncertainty_methods": "\"newD[:, wk_of_day[t]] += RNG.poisson(RNG.gamma(kD, lamD[:, t] / kD))\" (code block 64 L5975); \"np.percentile(new[:, k], QLEVELS).round().astype(int).tolist())\" (code block 64 L6052); \"**`P_HARMON_STEP = 0.18`**\" (explanation L564); \"**+314 × lognormal(0, 0.30)**\" (explanation L564); \"# Widened from 0.0065: the +4 horizon of the previous rounds covered only\" (code block 64 L5605); \"# 1 of 2 scored observations inside its 90% band.\" (code block 64 L5606); \"lamD = lamC * np.exp(log_rho) * (dowd / dowc)[None, :]\" (code block 64 L5966).",
+        "computation": "\"Every number in the CSVs is produced by code under\" (explanation L57); \"lamD = lamC * np.exp(log_rho) * (dowd / dowc)[None, :]\" (code block 64 L5966); \"newD[:, wk_of_day[t]] += RNG.poisson(RNG.gamma(kD, lamD[:, t] / kD))\" (code block 64 L5975); \"newD[:, k] += np.where(harm_on & (harm_wk == k), harm_sz, 0.0).astype(np.int64)\" (code block 64 L5985); \"np.percentile(new[:, k], QLEVELS).round().astype(int).tolist())\" (code block 64 L6052).",
+        "spatial_information": "\"# 0.030 to allow the mean itself to move with the provincial mix (North Kivu,\" (code block 64 L5631); \"# whose reported case fatality is the highest in the country, is now ~43% of\" (code block 64 L5632); \"# weekly notifications against 24% at end-August -- MSF via Al Jazeera,\" (code block 64 L5633); \"**Ituri mortality harmonisation step (deaths only)**\" (explanation L564); \"**+314 × lognormal(0, 0.30)**\" (explanation L564); \"No new health zone in seven days.\" (explanation L461), in the upstream case-forecast downward drivers."
+      },
+      "confidence": "high",
+      "notes": "All horizons obtain reported deaths by multiplying the simulated case intensity by a contemporaneous mean-reverting death:case ratio; a separate additive retrospective-harmonisation event changes the reported death series. The OU evolution supplies the conversion ratio and does not convolve cases over distributed lags. The upstream case path uses a 40% fitted-intercept component and 60% observed-rate components, so statistical_model and count_extrapolation are retained as upstream families. The deaths series' own free trend is explicitly unused (explanation L504–505). Data-derived parameters include fitted case coefficients/dispersion, observed current and long-run death:case ratios, prior-error drift correction and the observed +314 reconciliation size calculated on a common reporting basis. Judgement sets ratio blend weights/reversion bounds/spreads, shrinkage, reporting-event probabilities, their severity distributions, arrival weights and intervention effects; the external 15.3-day generation time informs the upstream NPI timing. The ratio conversion supports cfr_based_deaths; the harmonisation and suppression/catch-up support reporting_adjustment. Prior-error scoring changes both the upstream case trend and the death:case drift (explanation L335–346); earlier coverage explicitly increases upstream random-walk uncertainty (code block 64 L5604–5607), which propagates through lamC to deaths, supporting error_calibrated. Scenario uncertainty includes the weighted suppression, strike, backlog and Ituri-harmonisation branches, with parametric Monte Carlo quantiles throughout. Spatial adjustment includes inherited case-forecast geographic reasoning, extra ratio-mean uncertainty for the provincial severity mix, and the observed Ituri reconciliation event. The phylodynamic publication supplies a numeric timing input and external comparison; the July medRxiv result informs upstream growth-standard-error inflation, without implementing either publication's scientific estimator. The underreporting-only CFR anchors are not used to construct Numbers (explanation L1318–1323). BVDOutbreakSize is retained with unclear use because its Zenodo/software mention does not establish a scientific publication; the explanation explicitly takes no estimate from it. Cumulative forecasts sum the same paths. The saved explanation explicitly links the shown arithmetic to the submitted CSVs, resolving saved/repository script provenance; stale comments are superseded by operative code and the final documented calculation."
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "c6ec6633d8d806eb7324",
+  "input_file": "results/forecast_methods/inputs/2026-10-27/Claude_counts-report-summaries_offline_numbers_c6ec6633d8d806eb7324.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "mixed",
+      "central_method_other": [
+        "count_extrapolation",
+        "judgement"
+      ],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "judgemental",
+        "data_derived"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental"
+      ],
+      "computation": "mixed",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_model",
+          "spatial_adjustment",
+          "spatial_prediction"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"I take the **trailing-14 weekly rate (493)** as the day-of-week-balanced estimator\" (explanation L219); \"**Scenario mixture (top-down).** Three coherent stories about the *sustained* weekly factor from L = 495\" (explanation L221); \"**Blend** (simple average of the two routes)\" (explanation L239); \"**Nord-Ubangi** 1 → **2, 2, 2, 2**; **Bas-Uélé** 0 → **1, 1, 1, 1**\" (explanation L236); \"I carry 1–2/week each; that is a guess within an order of magnitude.\" (explanation L448)",
+        "parameter_selection": "\"**Log-linear fit to the five Saturday weeks**\" (explanation L185); \"I carry **L = 495/week (70.714/day)**.\" (explanation L219); \"Butuhe closed five weeks) | **0.30** | 1.07, 1.06, 1.05, 1.04\" (explanation L227); \"damped hard because NK's weekly series 121/173/187/153/173/207 swings ±20% routinely\" (explanation L233); \"**Unchanged at 0.095**: the estimator spread is as wide as last round and still straddles 1.\" (explanation L314)",
+        "uncertainty_methods": "\"ln N_k = ln m_k + σ_L·ξ + k·σ_r·ε + σ_obs·η_k\" (explanation L309); \"Every σ is then inflated by **1.10** for model misspecification, and σ_hi = 1.10 × σ_lo gives a **right-skewed** distribution\" (explanation L331); \"the strict lognormal 95th percentile is raised by **5.0% (+1), 5.5% (+2), 6.0% (+3), 6.5% (+4)**\" (explanation L343)",
+        "computation": "\"(492+499)/2 = 495.5 → **496**\" (explanation L239); \"lo90 = 567 × exp(−1.6449 × 0.161854)\" (explanation L339); \"**Nord-Ubangi** 1 → **2, 2, 2, 2**; **Bas-Uélé** 0 → **1, 1, 1, 1**\" (explanation L236); \"All arithmetic in §3–§7 was done by hand and is shown.\" (explanation L461)",
+        "spatial_information": "\"**Provincial build (bottom-up).** Scaling the six-day provincial totals to a week and to the series level\" (explanation L231); \"Build totals: 250+215+25+6+2+1 = **499**\" (explanation L237); \"no new health zone for a week\" (explanation L225); \"or a genuine new ignition (Nord-Ubangi showed on 16 October that the outbreak can still reach a new province\" (explanation L343)"
+      },
+      "confidence": "high",
+      "notes": "At all horizons a national scenario-mixture projection of recent counts is averaged with a bottom-up sum. Most provinces use a simple own-count projection. The small Nord-Ubangi and Bas-Uélé central levels are directly chosen (L236, L448). Hand arithmetic combines underived provincial values with explicit formulas for the other central and interval parts. Observed trends and fitted scatter inform judgemental growth, scenario weights and uncertainty choices (L183–198, L219–237, L313–315). The national scenarios set the central component. Lognormal propagation and judgemental raises construct the bands, including the upper-tail allowance for possible geographic expansion and reporting releases (L331–343). Previous scoring confirmed the case approach (L405, L417–421). Contact-follow-up and other response observations help select a flat trajectory, with testing and alert coverage informing central choices and spread (L225–241, L435, L447)."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "mixed",
+      "central_method_other": [
+        "count_extrapolation",
+        "ratio_extrapolation",
+        "judgement"
+      ],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "judgemental",
+        "data_derived"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "hand_in_text",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "cfr_based_deaths"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_model",
+          "spatial_adjustment",
+          "spatial_prediction"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"A base of ≈38.9/day (272/week) × 8 days = **311** at +1.\" (explanation L284); \"567 forecast cases × a marginal CFR between the trailing-7 (55.0%) and the trailing-14/21 (51.2%)\" (explanation L285); \"I carry the midpoint, **+1 = 303 deaths**\" (explanation L287); \"+2: 495 × 0.528 = 261.4 → **261**\" (explanation L290); \"I take the **trailing-14 weekly rate (493)** as the day-of-week-balanced estimator\" (explanation L219); \"**Scenario mixture (top-down).** Three coherent stories about the *sustained* weekly factor from L = 495\" (explanation L221); \"**Blend** (simple average of the two routes)\" (explanation L239); \"**Nord-Ubangi** 1 → **2, 2, 2, 2**; **Bas-Uélé** 0 → **1, 1, 1, 1**\" (explanation L236); \"I carry 1–2/week each; that is a guess within an order of magnitude.\" (explanation L448)",
+        "parameter_selection": "\"marginal CFR between the trailing-7 (55.0%) and the trailing-14/21 (51.2%) — say 0.525\" (explanation L285); \"I decay the marginal CFR about a third of the way back toward the pre-shift regime over four weeks\" (explanation L289); \"**σ_CFR is raised sharply this round**\" (explanation L376); \"**Log-linear fit to the five Saturday weeks**\" (explanation L185); \"I carry **L = 495/week (70.714/day)**.\" (explanation L219); \"Butuhe closed five weeks) | **0.30** | 1.07, 1.06, 1.05, 1.04\" (explanation L227); \"damped hard because NK's weekly series 121/173/187/153/173/207 swings ±20% routinely\" (explanation L233); \"**Unchanged at 0.095**: the estimator spread is as wide as last round and still straddles 1.\" (explanation L314)",
+        "uncertainty_methods": "\"ln N_k = ln m_k + σ_L·ξ + k·σ_r·ε + σ_obs·η_k\" (explanation L309); \"Every σ is then inflated by **1.10** for model misspecification, and σ_hi = 1.10 × σ_lo gives a **right-skewed** distribution\" (explanation L331); \"the strict lognormal 95th percentile is raised by **5.0% (+1), 5.5% (+2), 6.0% (+3), 6.5% (+4)**\" (explanation L343); \"Death bands compound the case-path uncertainty with **marginal-CFR uncertainty**, added in quadrature.\" (explanation L376); \"**Raised σ_CFR from 0.058/0.070/0.082/0.092 to 0.075/0.085/0.095/0.105**\" (explanation L419)",
+        "computation": "\"A base of ≈38.9/day (272/week) × 8 days = **311** at +1.\" (explanation L284); \"I carry the midpoint, **+1 = 303 deaths**\" (explanation L287); \"+2: 495 × 0.528 = 261.4 → **261**\" (explanation L290); \"lo90 = 303 × exp(−1.6449 × 0.181666)\" (explanation L385); \"All arithmetic in §3–§7 was done by hand and is shown.\" (explanation L461)",
+        "spatial_information": "\"**Provincial build (bottom-up).** Scaling the six-day provincial totals to a week and to the series level\" (explanation L231); \"Build totals: 250+215+25+6+2+1 = **499**\" (explanation L237); \"no new health zone for a week\" (explanation L225); \"or a genuine new ignition (Nord-Ubangi showed on 16 October that the outbreak can still reach a new province\" (explanation L343); \"Death bands compound the case-path uncertainty with **marginal-CFR uncertainty**\" (explanation L376)"
+      },
+      "confidence": "medium",
+      "notes": "Week 1 combines a recent-death level extrapolation and a CFR conversion of the case path. Weeks 2–4 use the CFR route alone. The week-1 stated result of 303 is close to the described midpoint but is below the exact midpoint of 311 and 298. Subsequent arithmetic supports the stated method. The cases input on every horizon includes chosen minor-province levels, province-level aggregation and a national count-projection component. Observed window ratios and the death trend informed the judgementally chosen CFR path and baseline, with interval dispersion raised after the prior CFR and death miss (L262–273, L283–292, L376, L405–419). Death bands inherit the case bands and use selected additional ratio noise. The case forecast passes along regional information and response effects. A change toward more post-mortem notifications and care pressure also informed the selected ratio (L275–279, L413–422)."
+    }
+  ]
+}

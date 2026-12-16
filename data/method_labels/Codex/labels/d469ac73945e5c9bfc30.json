@@ -1,0 +1,140 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "d469ac73945e5c9bfc30",
+  "input_file": "results/forecast_methods/inputs/2026-11-24/Claude_all-data_offline_all_d469ac73945e5c9bfc30.md",
+  "labelled_by": "GPT-6",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "scenario",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "hand_in_text",
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment",
+          "spatial_prediction"
+        ],
+        "literature": [
+          {
+            "citation": "the US CDC scenario assessment (2 Nov; Scenario C most likely",
+            "location": "explanation L68",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "WHO's June SEIRD 12-week importation probabilities",
+            "location": "explanation L68",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "the funnel-plot preprint",
+            "location": "explanation L68",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "the Infectious Diseases of Poverty scoping review",
+            "location": "explanation L68",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Imperial MRC GIDA report of 18 May 2026",
+            "location": "explanation L73",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "confidence": "low",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "evidence": {
+        "central_method": "\"Weekly new reported confirmed cases at a point m weeks ahead of the baseline midpoint = **b · r^m · exp(ε)**\" (explanation L172); \"450 × 1.285714 × e^(1.142857 × −0.017462)\" (explanation L199)",
+        "parameter_selection": "\"Baseline b = 450** for cases (0.50 × 446 + 0.30 × 442 + 0.20 × 471.5\" (explanation L157); \"I **hold σ_obs = 0.090 for cases** and **cut deaths from 0.112 to 0.100**\" (explanation L121); \"baseline uncertainty σ_b = 0.042\" (explanation L206); ABSENT: origins of baseline-uncertainty parameters 0.042 (L206) and 0.046 (L258) are not established in the complete explanation L37–L476.",
+        "uncertainty_methods": "\"r a scenario-level weekly ratio drawn from a seven-point grid\" (explanation L172); \"Log-sd of a single window: s_k = √(m_k²·0.00732078 + σ_obs² + σ_b²)\" (explanation L206); \"Right skew as a two-piece lognormal: σ_down = 0.92·s_k, σ_up = 1.15·s_k\" (explanation L208); \"Two consecutive well-calibrated rounds\" (explanation L153); \"**Changes made this week as a result.**\" (explanation L155); \"**Observation noise: cases held at 0.090; deaths cut 0.112 → 0.100.**\" (explanation L159)",
+        "computation": "\"All arithmetic below was done by hand; no code was executed.\" (explanation L54); \"450 × 1.285714 × e^(1.142857 × −0.017462)\" (explanation L199); \"lo90 = 567.14 · e^(−1.645 × 0.128227)\" (explanation L210)",
+        "spatial_information": "\"20 of 68 health zones no longer in epidemic and five of eight provinces expected to leave the count soon\" (explanation L192); \"The grid is tilted down but only modestly\" (explanation L192)"
+      },
+      "notes": "All four weekly case medians project a weighted recent own-count baseline with the median scenario growth ratio. Known parameter origins include data-derived growth/residual summaries and judgemental scenario rates, weights, skew and noise retention. The origins of sigma_b=0.042 and several retained numerical uncertainty constants are not established, so parameter_selection is unclear despite these known parts. Geographic contraction already observed and explicitly expected provincial exits set the scenario grid (L192); there is no per-area forecast aggregation. Reporting disruption and a backlog-flush scenario affect the grid (L185, L192); transmission disruption is explicitly expressed through E/F/G weights and widened noise (L194). epiforecasts’ posterior is explicitly used to temper the fitted decline (L113), establishing external_model_reference, but no complete external projection is adopted. Previous forecast evaluation explicitly confirms/changes observation noise in L153–L159, supporting error_calibrated. All uncertainty evaluation is analytic hand arithmetic, not simulation. Five scientific analysis references are named across tasks; none supplies an implemented model or an adopted numeric parameter for these numbers records. The external epiforecasts and REACH outputs are dashboards/model outputs rather than named publications."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "scenario",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "hand_in_text",
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment",
+          "spatial_prediction"
+        ],
+        "literature": [
+          {
+            "citation": "the US CDC scenario assessment (2 Nov; Scenario C most likely",
+            "location": "explanation L68",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "WHO's June SEIRD 12-week importation probabilities",
+            "location": "explanation L68",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "the funnel-plot preprint",
+            "location": "explanation L68",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "the Infectious Diseases of Poverty scoping review",
+            "location": "explanation L68",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Imperial MRC GIDA report of 18 May 2026",
+            "location": "explanation L73",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "confidence": "low",
+      "metric": "deaths",
+      "central_method": "mixed",
+      "central_method_other": [
+        "count_extrapolation",
+        "ratio_extrapolation"
+      ],
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "cfr_based_deaths",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "evidence": {
+        "central_method": "\"**Organic medians** are the average of two reads\" (explanation L252); \"*From the deaths series:* d = 241, times r^m\" (explanation L253); \"*From cases × forward ratio 0.522:*\" (explanation L254); \"**The revision mixture.**\" (explanation L261)",
+        "parameter_selection": "\"Baseline b = 450** for cases (0.50 × 446 + 0.30 × 442 + 0.20 × 471.5\" (explanation L157); \"I **hold σ_obs = 0.090 for cases** and **cut deaths from 0.112 to 0.100**\" (explanation L121); \"baseline uncertainty σ_b = 0.042\" (explanation L206); ABSENT: origins of baseline-uncertainty parameters 0.042 (L206) and 0.046 (L258) are not established in the complete explanation L37–L476.; \"**Forward ratio set at 0.522**, the midpoint of the six-week (0.5126) and three-week (0.5319) pooled values.\" (explanation L123); \"incremental probabilities **0.020, 0.018, 0.015, 0.012**\" (explanation L261)",
+        "uncertainty_methods": "\"Deaths carry one extra uncertainty term — the death:case ratio (log-sd **0.072, 0.082, 0.092, 0.102**\" (explanation L258); \"Quantiles solve F(x) = (1−p)·F_org(x) + p·F_org(x−314) = q\" (explanation L261); \"**Changes made this week as a result.**\" (explanation L155); \"**Observation noise: cases held at 0.090; deaths cut 0.112 → 0.100.**\" (explanation L159)",
+        "computation": "\"All arithmetic below was done by hand; no code was executed.\" (explanation L54); \"Averages: **299.89, 228.64, 224.68, 220.79**\" (explanation L256); \"median: F_org = 0.510204 → z = +0.02558 → x = 299.89 · e^(0.004821) = 301.3 → **301**\" (explanation L265)",
+        "spatial_information": "\"20 of 68 health zones no longer in epidemic and five of eight provinces expected to leave the count soon\" (explanation L192); \"The grid is tilted down but only modestly\" (explanation L192)"
+      },
+      "notes": "Each horizon blends direct own-death extrapolation and a CFR conversion of count-extrapolated cases, then evaluates an analytic mixture with a possible +314 reporting revision; the mixture shifts final medians as well as intervals. The common scenario grid and both observed and predicted geographic contraction feed deaths directly and through cases. Data-derived death/case ratios and residuals combine with judgemental scenario weights, ratio widths, skew and revision probabilities; sigma_b=0.046 and some retained constants lack stated original provenance, requiring parameter_selection unclear. Error calibration is the documented noise retention/change after the prior forecast evaluation at L153–L159, not just fitting residuals. The +314 reporting-correction branch (L261) and the strike/backlog weights (L192, L194) support reporting_adjustment; L194 also explicitly adjusts transmission risk for disruptions. The epiforecasts comparison shapes the common growth grid (L113) and supports death CFR coherence (L284), establishing external_model_reference. Cumulative death mixture quantiles are separately evaluated, but the organic central path is the same blend; no additional central family is introduced. All five named analysis publications concern contextual comparison or other tasks and are mentioned_only for these metrics."
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "acbb1aaf194259392aa7",
+  "input_file": "results/forecast_methods/inputs/2026-10-27/Claude_Numbers-Base_offline_numbers_acbb1aaf194259392aa7.md",
+  "labelled_by": "GPT-6",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "hand_in_text",
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"0.35 × 68.63 (8-day) + 0.30 × 70.43 (14-day) + 0.20 × 67.62 (21-day) + 0.15 × 67.75 (28-day)\" (explanation L221); \"window ratios 1.00 (+1), 1.00 (+2), 0.995 (+3), 0.990 (+4) applied cumulatively to the mean daily rate of each window.\" (explanation L265)",
+        "parameter_selection": "\"**The central ratio is the midpoint of the structural mean and the long trend, which lands on 1.00.**\" (explanation L247); \"Easing to 0.995 then 0.99 moves the path ~1.5% below flat by +4\" (explanation L248); \"I publish **cases base σ = 0.172 / 0.186 / 0.202 / 0.222**\" (explanation L431); \"Retained judgements.\" (explanation L132)",
+        "uncertainty_methods": "\"Each `new` increment is distributed about its median as median × exp(±φ(|z|) · σ · |z|), with σ = σ_L below the median and σ_R above.\" (explanation L422); \"**Case widths trimmed ~9%**\" … \"on the strength of the much lower measured noise this round and twelve consecutive 90% hits\" (explanation L131); \"because three of the anchor's days are parser output and the curated feed was not re-downloaded.\" (explanation L131)",
+        "computation": "\"69.0 × 0.995 = 68.655/day × 7 = 480.59 → **481**\" (explanation L269); \"422.5 → **423**\" … \"Every other `new` cell in the CSV is the same operation with that horizon's own median and sds.\" (explanation L454); \"All arithmetic above was done by hand; no script was written or executed.\" (explanation L508)",
+        "spatial_information": "ABSENT: no sub-national outbreak information in the case or death forecast arithmetic (L197–L475). The narrative explicitly excludes the static mobility layers: \"so no mobility figure enters the forecast\" (explanation L55)."
+      },
+      "confidence": "high",
+      "notes": "Observed block ratios and regression slopes set the growth reference. The forecaster chose weights for the observed level and damped the late growth ratios. Observed residuals, innovations and forecast errors informed the intervals, with judgemental adjustments to dispersion, shape and dependence. The reported timing shift was reallocated before calculating growth inputs (L174–L184). Prior scores changed the baseline rate and narrowed the intervals (L119–L131). The scenario bracket provides a comparison for the central forecast, with interval endpoints calculated separately."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "mixed",
+      "central_method_other": [
+        "count_extrapolation",
+        "ratio_extrapolation",
+        "statistical_model"
+      ],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "hand_in_text",
+      "flags": [
+        "reporting_adjustment",
+        "cfr_based_deaths",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"*(A) Same-window ratio, drifting 0.535 → 0.544, applied to the case medians.*\" (explanation L372); \"*(B) Direct death-series extrapolation* from λ_D = 37.5/day with the shared ratio path.\" (explanation L373); \"*(C) Lagged ratio 0.520 on the case path shifted back one window.*\" (explanation L374); \"Blend with weights **1 / 1 / 0.5**\" (explanation L376); \"damped once toward the regression-implied current level (36.72) → 37.5.\" (explanation L482)",
+        "parameter_selection": "\"Forward point estimate: 0.512 (14-day) + 0.70 × (0.550 − 0.512) = 0.512 + 0.0266 = **0.5386**\" … \"I set the drifting ratio at **0.535 / 0.538 / 0.541 / 0.544**\" (explanation L364); \"Use **0.520** and down-weight it\" (explanation L366); \"Blend with weights **1 / 1 / 0.5**\" (explanation L376); \"**Base σ for deaths = 1.10 × cases: 0.189 / 0.205 / 0.222 / 0.244.**\" (explanation L433)",
+        "uncertainty_methods": "\"Each `new` increment is distributed about its median as median × exp(±φ(|z|) · σ · |z|), with σ = σ_L below the median and σ_R above.\" (explanation L422); \"I take route 2 essentially as-is, i.e. the upper of the two, because:\" (explanation L433); \"the realised death level error last round was **+0.219 in logs**\" (explanation L435); \"**Death σ scaling flipped again: deaths σ 0.95 × cases → 1.10 × cases.**\" (explanation L130)",
+        "computation": "\"+1 = (295.3 + 300.0 + 142.75)/2.5 = 738.05/2.5 = **295.2**\" (explanation L378); \"Every other `new` cell in the CSV is the same operation with that horizon's own median and sds.\" (explanation L454); \"All arithmetic above was done by hand; no script was written or executed.\" (explanation L508)",
+        "spatial_information": "ABSENT: no sub-national outbreak information in the case or death forecast arithmetic (L197–L475). The narrative explicitly excludes the static mobility layers: \"so no mobility figure enters the forecast\" (explanation L55)."
+      },
+      "confidence": "high",
+      "notes": "Across all four horizons the forecast blends the own-series extrapolation and two case-ratio paths, one with a fixed lag. The fitted death-series level was used to damp the direct component and remains a supporting estimate. Recent reported counts and fits informed the death level and ratios. Judgement set the damping, ratios and blend weights, the growth path inherited from the case extrapolation, and the dispersion and shape adjustments informed by observed variation and earlier forecast errors. Potential reporting reconciliation explicitly damped the latest observed death step (L125, L334, L484). Prior scores raised the death rate and supported wider intervals (L119–L131, L433–L437). Persistence and reversion served as checks on interval coverage."
+    }
+  ]
+}

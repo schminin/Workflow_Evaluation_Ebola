@@ -1,0 +1,91 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "4204c4f0c024fe7216c4",
+  "input_file": "results/forecast_methods/inputs/2026-11-03/Claude_counts-report-summaries_offline_numbers_4204c4f0c024fe7216c4.md",
+  "labelled_by": "GPT-6",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "computation": "hand_in_text",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_model",
+          "spatial_adjustment",
+          "spatial_prediction"
+        ],
+        "literature": []
+      },
+      "confidence": "high",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental"
+      ],
+      "evidence": {
+        "central_method": "\"Arithmetic of the scenario paths: A: 507×0.95 = 481.65; ×0.93 = 447.93\" (explanation L236); \"**Blend** (simple average of the two routes): (502+503)/2 = 502.5 → **503**\" (explanation L248)",
+        "parameter_selection": "\"Last step 506.0/493.0 = **1.0264/week**\" (explanation L192); \"I take the **trailing-14 weekly rate (506)**\" (explanation L226); \"Every σ is then inflated by **1.10** for model misspecification\" (explanation L337); \"I therefore damp Ituri to r = 0.98–0.95 rather than extrapolating 0.91.\" (explanation L463)",
+        "uncertainty_methods": "\"ln N_k = ln m_k + σ_L·ξ + k·σ_r·ε + σ_obs·η_k\" (explanation L315); \"three independent standard-normal shocks\" (explanation L317); \"strict lognormal 95th percentile is raised by **5.0% (+1), 5.5% (+2), 6.0% (+3), 6.5% (+4)**\" (explanation L349)",
+        "computation": "\"503 × 8/7 = 574.86 → **575**\" (explanation L252); \"lo90 = 575 × exp(−1.6449 × 0.149008)\" (explanation L345); \"All arithmetic in §3–§7 was done by hand and is shown.\" (explanation L482)",
+        "spatial_information": "\"Build totals: 229+238+24+10+2 = **503**\" (explanation L246); \"a genuine new ignition (one new health zone appeared on 28 October\" (explanation L349); \"**Sub-national forecasts.** The provincial decomposition builds the national path\" (explanation L470)"
+      },
+      "notes": "Each horizon blends two count-based constructions: weighted national count-growth scenarios (with a chosen mean-to-median correction) and summed provincial own-count projections (L228–L248). All components remain count_extrapolation. Parameters combine observed growth/block/noise estimates with selected scenario rates/weights, provincial damping, mean-to-median factors and interval cushions/skew/hi90 bumps. The fit supplies rate/noise summaries, not its own future central predictions. Spatial_model applies to the actual provincial sum; observed provincial response/spread information adjusts rates, and possible new ignition explicitly raises the upper endpoint (L349). Reporting/testing and NPI context affect growth, observation noise and tails (L234, L321, L456). Prior outcome comparisons confirm the method and re-level inputs (L435–L441); width changes are attributed to observed estimator/residual/reporting evidence, not calibrated prior errors. Normal-shock uncertainty is evaluated analytically by hand, not simulated. Top-down growth scenarios generate a central path rather than interval endpoints, so no case scenario-uncertainty label is added. WHO AFRO growth is arithmetic on surveillance counts in a situation report, not an external model or scientific-publication citation."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "computation": "hand_in_text",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "cfr_based_deaths"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_model",
+          "spatial_adjustment",
+          "spatial_prediction"
+        ],
+        "literature": []
+      },
+      "confidence": "high",
+      "metric": "deaths",
+      "central_method": "mixed",
+      "central_method_other": [
+        "count_extrapolation",
+        "ratio_extrapolation"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "scenario",
+        "judgemental"
+      ],
+      "evidence": {
+        "central_method": "\"A base of ≈38.0/day (266/week) × 8 days = **304** at +1.\" (explanation L289); \"575 forecast cases × a marginal CFR of 0.520\" (explanation L290); \"I carry the midpoint, **+1 = 301 deaths**\" (explanation L292); \"501 × 0.518 = 259.5 → **260**\" (explanation L295)",
+        "parameter_selection": "\"262/7 = **37.43/day**\" (explanation L289); \"**53.56%**\" (explanation L276); \"the marginal CFR drift down toward the 28-day pooled value (51.4%) and slightly below\" (explanation L294); \"I assign a **total probability of 0.22** across the window\" (explanation L395)",
+        "uncertainty_methods": "\"Death bands compound the case-path uncertainty with **marginal-CFR uncertainty**, added in quadrature.\" (explanation L384); \"I mix in a discrete jump of **+280 confirmed deaths**\" (explanation L395); \"**p₁ = 0.07 (8-day window), p₂ = 0.06, p₃ = 0.05, p₄ = 0.04**\" (explanation L395)",
+        "computation": "\"I carry the midpoint, **+1 = 301 deaths**\" (explanation L292); \"lo90 = 301 × exp(−1.6449 × 0.163875)\" (explanation L393); \"0.93·P(L>x) + 0.07·P(L>x−280) = 0.05\" (explanation L398); \"All arithmetic in §3–§7 was done by hand and is shown.\" (explanation L482)",
+        "spatial_information": "\"The provincial decomposition builds the national path\" (explanation L470); \"Care-pipeline pressure moved from Ituri\" (explanation L284); \"representing re-application of the Ituri data-harmonisation of 29 October\" (explanation L395)"
+      },
+      "notes": "Horizon +1 averages a direct death-count level projection with case forecast × CFR; +2–+4 use only CFR conversions of the count-extrapolated case path. This horizon mapping requires mixed with count_extrapolation and ratio_extrapolation. Observed death rates, pooled CFRs and data-derived case/noise estimates combine with chosen CFR drift, revision size/probabilities, interval dispersions and upstream case choices. The +280 reporting-revision scenario changes only the stated 95th-percentile endpoints; remaining quantiles and medians follow the explicit lognormal convention (L397), regardless of whether a full mixture would affect other quantiles. The provincial case-sum construction feeds deaths, and observed spatial response/CFR/reporting information also changes death inputs; upstream new-ignition tail prediction propagates. Prior scoring confirms/re-levels both routes, but no observed-error interval calibration is established. WHO situation-report numbers are surveillance observations, and no scientific publication is named."
+    }
+  ]
+}

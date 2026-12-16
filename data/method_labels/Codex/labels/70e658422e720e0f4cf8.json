@@ -1,0 +1,58 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "70e658422e720e0f4cf8",
+  "input_file": "results/forecast_methods/inputs/2026-11-03/Claude_all-data_online_numbers_70e658422e720e0f4cf8.md",
+  "labelled_by": "GPT-6",
+  "records": [
+    {
+      "task": "numbers", "country": "DRC", "metric": "cases",
+      "central_method": "count_extrapolation", "central_method_other": [],
+      "parameter_selection": "mixed", "parameter_selection_other": ["data_derived", "judgemental"],
+      "uncertainty_methods": ["distributional", "simulation", "judgemental", "error_calibrated"],
+      "computation": "code", "flags": ["reporting_adjustment", "previous_forecast_scoring"],
+      "misc": {
+        "spatial_information": ["spatial_model", "spatial_adjustment"],
+        "literature": [
+          {"citation": "a June 2026 WHO geographic-risk study", "location": "explanation L109", "use": "unclear"},
+          {"citation": "Chowell, Tariq & Hyman, *BMC Medicine* 2019;17:164", "location": "explanation L435", "use": "numbers_forecast"},
+          {"citation": "Roosa et al., *J R Soc Interface* 2020;17:20200447", "location": "explanation L436", "use": "implemented"},
+          {"citation": "Worden et al., *PLoS NTD* 2019;13(8):e0007512", "location": "explanation L437", "use": "implemented"}
+        ]
+      },
+      "evidence": {
+        "central_method": "\"ln L_p = 0.08·(ln b0 + 3·r_p) + 0.15·(ln b1 + 2·r_p) + 0.27·(ln b2 + 1·r_p) + 0.50·(ln b3)\" (explanation L512); \"cc = {p: block_integral(lam[p], rr[p], dw) * DOW_MULT[h] for p in PROVS}\" (code block 29 L2114); \"central.append(sum(cc.values()))\" (code block 29 L2116).",
+        "parameter_selection": "\"r_hat_p = (1/3)·(2-block log slope) + (1/3)·(4-block OLS log slope) + (1/3)·(alignment-free rate)\" (explanation L463); \"Each `SHRINK` is a judgement call with a stated in-repo basis\" (explanation L481); \"`SIGMA_COMMON_RATE` is trimmed 0.078 → **0.074**\" (explanation L528); \"sd of logs 0.041\" (explanation L530).",
+        "uncertainty_methods": "\"400,000 sample paths\" (explanation L704); \"The CSV reports that distribution's **marginal quantiles**.\" (explanation L705); \"v = np.maximum.accumulate(np.percentile(sample, QP))\" (code block 29 L2257); \"The bands were therefore **not widened**\" (explanation L749); \"NAMED JUDGEMENT CALLS\" (code block 29 L1873).",
+        "computation": "\"**Scripts — every CSV value is produced by these; none is typed in**\" (explanation L65); \"comp_blk[p] = lam_p[p] * (np.exp(safe * dw) - 1.0) / safe * DOW_MULT[h]\" (code block 29 L2161); \"blk = sum(comp_blk.values()) * a3_live * a4_live\" (code block 29 L2199); \"v = np.maximum.accumulate(np.percentile(sample, QP))\" (code block 29 L2257).",
+        "spatial_information": "\"**mixture of five provincial sub-epidemics**\" (explanation L433); \"**Ituri 0.55 (raised from 0.30).**\" (explanation L483); \"active case search covered only 15 of 28 affected health zones (53.6 %)\" (explanation L488); \"The floor is kept because the geographic frontier has not closed.\" (explanation L505)."
+      },
+      "confidence": "high",
+      "notes": "All horizons sum province-specific projections from a nonrecursive weighted geometric summary of observed weekly counts, detrended to the anchor, and damped growth factors estimated from observed ratios/fitted slopes. The fitted regression's own intercept/predictions do not supply the level; this remains count_extrapolation rather than a fitted statistical-model path. Provincial aggregation is spatial_model; observed zone coverage, province-specific notification constraints and the open frontier alter shrinkage, floors or simulated reporting effects, so spatial_adjustment also applies. No explicit prediction of expansion to new areas sets values. Parameters combine data-derived slopes/ratios/day-of-week estimates and estimator spread with explicitly judgemental shrinkage, damping, level weights, dispersion and reporting-event assumptions. Previous same-run forecasts are scored and directly justify retained level construction and widths (explanation L214–L219, L528–L531, L748–L751), giving previous_forecast_scoring and error_calibrated. Reporting_adjustment covers day-of-week correction and A1–A7 notification/ascertainment/backlog effects (L395–L425); the strikes/laboratory constraints are explicitly notification effects, while intervention transmission effects are excluded (L376–L384). Prefer the shown generating code over the overbroad claim that every median equals the artefact-free central path: block 29 recentres at L2204–L2209, then adds backlog at L2211–L2215 and calendar slippage at L2235–L2242, explaining later median departures. This does not obscure the generating method. Cumulative values are pathwise sums. Chowell supplies an adapted subepidemic framework, not the cited growth-model algorithm, so numbers_forecast. Roosa's damped growth and Worden's Monte Carlo percentile procedures are explicitly attributed in the used model (code block 29 L1844–L1847) and implemented at L2161–L2163 and L2133–L2257; both also feed deaths. The June WHO study is ambiguously identified and unused as a live forecast (explanation L107–L111), retained with literature use unclear; the unspecified inaccessible preprint has no identifying publication information."
+    },
+    {
+      "task": "numbers", "country": "DRC", "metric": "deaths",
+      "central_method": "statistical_model", "central_method_other": ["count_extrapolation"],
+      "parameter_selection": "mixed", "parameter_selection_other": ["data_derived", "judgemental"],
+      "uncertainty_methods": ["distributional", "simulation", "judgemental", "error_calibrated"],
+      "computation": "code", "flags": ["reporting_adjustment", "cfr_based_deaths", "previous_forecast_scoring"],
+      "misc": {
+        "spatial_information": ["spatial_model", "spatial_adjustment"],
+        "literature": [
+          {"citation": "a June 2026 WHO geographic-risk study", "location": "explanation L109", "use": "unclear"},
+          {"citation": "Chowell, Tariq & Hyman, *BMC Medicine* 2019;17:164", "location": "explanation L435", "use": "numbers_forecast"},
+          {"citation": "Roosa et al., *J R Soc Interface* 2020;17:20200447", "location": "explanation L436", "use": "implemented"},
+          {"citation": "Worden et al., *PLoS NTD* 2019;13(8):e0007512", "location": "explanation L437", "use": "implemented"}
+        ]
+      },
+      "evidence": {
+        "central_method": "\"new_deaths(h) = κ(h) × [ 0.80 · weekly_equiv_cases(h) + 0.20 · weekly_equiv_cases(h−1) ] × days(h)/7\" (explanation L619); \"Each component's level is an EWMA over its four blocks\" (explanation L507); \"block_p(Δ) = λ_p · (exp(r_p·Δ) − 1) / r_p\" (explanation L539).",
+        "parameter_selection": "\"κ = 0.50 × 0.53557 + 0.50 × 0.51095 = 0.52326\" (explanation L657); \"Each `SHRINK` is a judgement call with a stated in-repo basis\" (explanation L481); \"read off that table, not chosen freely\" (explanation L629); \"κ is then given a common shock (sd 0.075 in logs) and a per-block random walk (sd 0.048 per week)\" (explanation L691).",
+        "uncertainty_methods": "\"400,000 sample paths\" (explanation L704); \"The CSV reports that distribution's **marginal quantiles**.\" (explanation L705); \"The bands were therefore **not widened**\" (explanation L749); \"NAMED JUDGEMENT CALLS\" (code block 29 L1873); \"kap = KAPPA_BASE * np.exp(rng.normal(0.0, KAPPA_COMMON_SD, N))\" (code block 29 L2220).",
+        "computation": "\"**Scripts — every CSV value is produced by these; none is typed in**\" (explanation L65); \"lagged = LAG_W_CURRENT * weekly_equiv[:, h] + LAG_W_PREV * prev_week\" (code block 29 L2229); \"new_deaths[:, h] = kap * lagged * (BLOCK_DAYS[h] / 7.0)\" (code block 29 L2230); \"v = np.maximum.accumulate(np.percentile(sample, QP))\" (code block 29 L2257).",
+        "spatial_information": "\"Deaths are derived **from the same case paths**, on every path\" (explanation L615); \"**mixture of five provincial sub-epidemics**\" (explanation L433); \"active case search covered only 15 of 28 affected health zones (53.6 %)\" (explanation L488); \"The floor is kept because the geographic frontier has not closed.\" (explanation L505)."
+      },
+      "confidence": "high",
+      "notes": "All death horizons use a two-lag weighted case series (current block 0.80 plus previous block 0.20), scaled by κ; the explicit multi-lag rule is statistical_model rather than ratio_extrapolation. Its upstream provincial case paths are count_extrapolation, listed in other. Locally calculated ratios and a walk-forward comparison supply κ candidates; choosing a 50/50 hedge among close estimates, the lag weights, κ shock/random-walk widths and upstream shrinkage/dispersion/reporting choices introduce judgemental parameters. No publication numerical parameter is adopted. The provincial case structure and observed geographic adjustments propagate into deaths, giving spatial_model plus spatial_adjustment; the proposed provincial-CFR case-mix term is assessed and rejected (explanation L671–L676), not counted as another method. Reporting_adjustment includes inherited notification effects, the additive backlog with its observed death share, and calendar slippage (code block 29 L2232–L2242); cfr_based_deaths records the material κ route. Previous forecast scoring confirms the death level and retains/trims shared widths (explanation L214–L219, L748–L751), establishing previous_forecast_scoring and error_calibrated. The code, explicitly stated to generate the submitted values, governs where the simplified artefact-free-median summary overstates re-centring: additive backlog and slippage follow it. Cumulative counts are pathwise sums. Chowell's framework is adapted guidance, while Roosa damping and Worden Monte Carlo percentiles have direct used-code attribution (code block 29 L1844–L1847, L2161–L2163, L2257), including upstream influence. The June WHO item is ambiguously identified and supplies no November projection, so literature use unclear without reducing the metric's confidence."
+    }
+  ]
+}

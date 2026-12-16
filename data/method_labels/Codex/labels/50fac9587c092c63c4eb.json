@@ -1,0 +1,86 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "50fac9587c092c63c4eb",
+  "input_file": "results/forecast_methods/inputs/2026-11-24/Claude_counts_offline_numbers_50fac9587c092c63c4eb.md",
+  "labelled_by": "GPT-6",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "hand_in_text",
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": []
+      },
+      "confidence": "high",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "evidence": {
+        "central_method": "\"λ₀ = **63.6 cases/day** at 11-20. Weekly ratios **0.987 / 0.990 / 0.993 / 0.996**\" (explanation L335); \"Segment integral from boundary rate R over length L: `R × (e^(aL) − 1)/a`.\" (explanation L340)",
+        "parameter_selection": "\"simple mean = **0.9817**; sd of the six = √(0.0052155/5) = **0.0323**\" (explanation L292); \"Four judgement calls, each named:\" (explanation L294); \"Trend uncertainty **0.036/week**\" (explanation L470); \"**≈5% above the blend**\" (explanation L473)",
+        "uncertainty_methods": "\"Each `new` increment is distributed about its median as median × exp(±φ(|z|) · σ · |z|)\" (explanation L464); \"I cut the discretionary width cushion from 12% to 5%\" (explanation L171); \"I therefore again let it widen the right tail (§7.2) rather than lift the median\" (explanation L325)",
+        "computation": "\"Worked check of the +2 factor: 7a₂ = g₂, so e^(7a₂) = 0.990 exactly\" (explanation L352); \"All arithmetic above was done by hand; no script was written or executed.\" (explanation L561)",
+        "spatial_information": "ABSENT: no sub-national counts, affected-area information or geographic spread reasoning in the full numbers explanation (L37–L561); no code blocks."
+      },
+      "notes": "All horizons project this metric’s observed rate by selected weekly ratios and piecewise exponential integration; the growth slopes inform parameters rather than supply fitted predictions. Data-derived rates, fitted slopes and variance estimates combine with judgemental trend shrinkage, weights, dispersion cushions, tail shape and correlation. Earlier forecast scoring explicitly changes central settings and interval widths. Reporting/backlog risk widens the upper tail and motivates excluding the July dump from forward rates. The hypothetical path table is a comparison rather than the numerical interval generator; intervals use the documented analytic distribution, with no Monte Carlo. The shared-factor description is implemented by hand through analytic marginal quantiles and correlation-adjusted cumulative deviations."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "central_method_other": [
+        "count_extrapolation",
+        "ratio_extrapolation"
+      ],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "hand_in_text",
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring",
+        "cfr_based_deaths"
+      ],
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": []
+      },
+      "confidence": "high",
+      "metric": "deaths",
+      "central_method": "mixed",
+      "evidence": {
+        "central_method": "\"Same-window ratio, 0.530 → 0.528 → 0.526 → 0.524, applied to the unrounded case medians\" (explanation L419); \"Direct death-series extrapolation\" (explanation L420); \"Lagged ratio 0.510 on the case path shifted back one window.\" (explanation L421); \"Blend with weights **1 / 1 / 0.5**\" (explanation L423)",
+        "parameter_selection": "\"Mean of six = 3.0582/6 = **0.5097** → use **0.510**.\" (explanation L413); \"**Point estimate 0.530, working band [0.48, 0.58].**\" (explanation L411); \"Trend uncertainty **0.036/week**\" (explanation L470); \"a **floor of 1.10× the published case σ** at each horizon\" (explanation L482)",
+        "uncertainty_methods": "\"Each `new` increment is distributed about its median as median × exp(±φ(|z|) · σ · |z|)\" (explanation L464); \"a **floor of 1.10× the published case σ** at each horizon\" (explanation L482); \"The scored death outturns also average 43.9 across eight finals\" (explanation L484)",
+        "computation": "\"+1 = (300.83 + 307.11 + 0.5 × 288.15)/2.5 = 752.015/2.5 = **300.81**\" (explanation L425); \"All arithmetic above was done by hand; no script was written or executed.\" (explanation L561)",
+        "spatial_information": "ABSENT: no sub-national counts, affected-area information or geographic spread reasoning in the full numbers explanation (L37–L561), including upstream case construction; no code blocks."
+      },
+      "notes": "At every horizon the central death forecast blends own-count exponential extrapolation with contemporaneous and one-window-lag CFR conversions of the count-extrapolated case path. Data-derived CFR estimates, fitted slopes and variance inputs combine with judgemental ratio drift, growth adjustments, blend weights and dispersion floors; upstream case parameter sources are included. Death widths inherit the case calibration through the binding 1.10× floor, and scored death outturns additionally argue against adding width (L484), hence error_calibrated. Reporting delays shape the own-death trend: \"the unresolved pool is still growing (+32), the residual signature of outcome-reporting lag\" (explanation L420). The July dump is excluded from forward rates (L196), and inherited case intervals include backlog risk. Analytic distributional endpoints and cumulative dependence adjustments are calculated by hand, not sampled."
+    }
+  ]
+}

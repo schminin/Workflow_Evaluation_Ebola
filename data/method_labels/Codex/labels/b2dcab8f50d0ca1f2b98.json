@@ -1,0 +1,98 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "b2dcab8f50d0ca1f2b98",
+  "input_file": "results/forecast_methods/inputs/2026-10-27/Claude_Numbers-Base_online_numbers_b2dcab8f50d0ca1f2b98.md",
+  "labelled_by": "GPT-6",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "statistical_model",
+      "central_method_other": [
+        "count_extrapolation"
+      ],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "[medRxiv 10.64898/2026.07.28.26359159v1](https://www.medrxiv.org/content/10.64898/2026.07.28.26359159v1.full)",
+            "location": "explanation L96",
+            "use": "numbers_forecast"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"Each anchor-aligned window's mean daily rate is re-centred from its own midpoint\" (explanation L401); \"mu_day = np.exp(np.clip(log_mu, -20, 20))\" (code block 35 L5135); \"log_mu = np.log(L0) + np.log(level)[:, None] + drift + rw\" (code block 35 L5134); \"new_c = _nbinom(rng, np.maximum(mean_c, 1e-6), kc)\" (code block 35 L5166); \"q = enforce(qrow(sim[key][:, i]))\" (code block 34 L4697)",
+        "parameter_selection": "\"`r_fit` is a weighted mean of the quasi-Poisson fits of §3.2 across seven windows.\" (explanation L328); \"`GROWTH_PERSISTENCE_WEIGHT = 0.55` was **chosen by backtest**\" (explanation L348); \"**0.025 / 0.140** was taken.\" (explanation L658); \"The blend is kept for robustness\" (explanation L432); ABSENT: L504–L550 and code block 35 L4888–L4916 give values for the growth degrees of freedom, conditional two-day-miss fraction and reclassification size dispersion without establishing each value’s numerical origin.",
+        "uncertainty_methods": "\"**Level** multiplier `lognormal(0, LEVEL_LOGSD = 0.075)`\" (explanation L508); \"**Growth** `r ~ r0 + GROWTH_SD · t₅`\" (explanation L513); \"the backtest raised it above what the window spread alone implies because +2…+4 were otherwise\" … \"under-covered\" (explanation L517–L518); \"**0.025 / 0.140** was taken.\" (explanation L658); \"return [int(round(x)) for x in np.percentile(arr, M.QPCT)]\" (code block 34 L4681)",
+        "computation": "\"sim = M.simulate(est, anchor_date, hz, P)\" (code block 34 L4661); \"return [int(round(x)) for x in np.percentile(arr, M.QPCT)]\" (code block 34 L4681); \"q = enforce(qrow(sim[key][:, i]))\" (code block 34 L4697); \"**The generator.** Writes the shipped CSV and the params JSON.\" (explanation L121)",
+        "spatial_information": "\"It is the structural counterpart of the staggered provincial epidemics\" (explanation L520); \"is represented only crudely, through the random walk and the\" … \"persistence shrinkage.\" (explanation L972–L973)"
+      },
+      "confidence": "low",
+      "notes": "The statistical count simulator supplies the medians and intervals at every horizon. Its daily reference intensity extrapolates a weighted recent count level with fitted, damped growth. The independent deterministic calculation only traces that component. Regression estimates, dispersion diagnostics and retrospective backtests supply data-derived inputs, while weights and widths also reflect explicit judgement. Several required stochastic parameter origins are missing. Reporting gaps and bulk reclassification alter the simulated counts (L295–L308 and L531–L550). Prior case scores confirm the method, and a scored period helps retain larger growth spread (L743–L752 and L774–L777). The external evaluation influenced the level weighting and the wider fourth-horizon band (L415–L418, L898–L902). Named scenarios are comparisons to the simulated distribution."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "statistical_model",
+      "central_method_other": [
+        "ratio_extrapolation",
+        "count_extrapolation"
+      ],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring",
+        "cfr_based_deaths",
+        "external_model_reference"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "[medRxiv 10.64898/2026.07.28.26359159v1](https://www.medrxiv.org/content/10.64898/2026.07.28.26359159v1.full)",
+            "location": "explanation L96",
+            "use": "numbers_forecast"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"central death level = rho * L0\" (explanation L449); \"Each anchor-aligned window's mean daily rate is re-centred from its own midpoint\" (explanation L401); \"mean_d = rho_path * mean_d_base * dev ** P[\"DEATH_CASE_NOISE_SHARE\"]\" (code block 35 L5177); \"new_d = _nbinom(rng, np.maximum(mean_d, 1e-6), kd)\" (code block 35 L5179); \"q = enforce(qrow(sim[key][:, i]))\" (code block 34 L4697)",
+        "parameter_selection": "\"rho_short = trailing  7-day deaths/cases\" (explanation L444); \"rho_long  = trailing 42-day deaths/cases\" (explanation L445); \"**`RHO_SHRINK_LONG = 0.50` is taken as the midpoint of the two direct estimates.**\" (explanation L475); \"`GROWTH_PERSISTENCE_WEIGHT = 0.55` was **chosen by backtest**\" (explanation L348); \"**0.025 / 0.140** was taken.\" (explanation L658); ABSENT: L504–L550 and code block 35 L4870–L4916 describe the roles of the death-ratio drift, slope spread and bounds, with no established source for the selected values or for some shared stochastic inputs.",
+        "uncertainty_methods": "\"**`RHO_EPS_SD = 0.060`\" … \"per-window noise with Student-t(4) tails\" (explanation L542–L543); \"The fat tail is the targeted repair for the death PIT histogram's decile-10 bulge\" (explanation L544); \"**0.025 / 0.140** was taken.\" (explanation L658); \"return [int(round(x)) for x in np.percentile(arr, M.QPCT)]\" (code block 34 L4681)",
+        "computation": "\"sim = M.simulate(est, anchor_date, hz, P)\" (code block 34 L4661); \"return [int(round(x)) for x in np.percentile(arr, M.QPCT)]\" (code block 34 L4681); \"q = enforce(qrow(sim[key][:, i]))\" (code block 34 L4697); \"**The generator.** Writes the shipped CSV and the params JSON.\" (explanation L121)",
+        "spatial_information": "\"It is the structural counterpart of the staggered provincial epidemics\" (explanation L520); \"is represented only crudely, through the random walk and the\" … \"persistence shrinkage.\" (explanation L972–L973) The same modeled intensity enters deaths: \"mu_day_d = (np.concatenate([np.full((N, lag), L0), mu_day[:, :T - lag]], axis=1)\" … \"if lag else mu_day)\" (code block 35 L5138–L5139)."
+      },
+      "confidence": "low",
+      "notes": "The secondary ratio route scales each path’s zero-lag case intensity with a drifting, noisy deaths-to-cases ratio. The submitted medians are from the resulting conditional count model, including case-count deviations, death-count noise and reporting events, across all four horizons. The case intensity inherits the count extrapolation. Observed ratios and historical persistence inform the data-derived inputs, with judgement deciding how strongly to shrink the most recent ratio. Backtests and prior underprediction prompted changes to ratio dispersion and tails (L753–L767). The origin of the ratio drift, its spread and bounds, and some shared interval inputs is undocumented. Case-side spatial information and the external paper’s guidance about longer-horizon widths feed through the shared intensity and spread (L519–L522 and L898–L904). The model simulates missed reports and reclassification for both metrics (L531–L550)."
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "7387d2157978dd7e6974",
+  "input_file": "results/forecast_methods/inputs/2026-11-10/Claude_counts_offline_all_7387d2157978dd7e6974.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "central_method_other": [
+        "statistical_model"
+      ],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "hand_in_text",
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": []
+      },
+      "confidence": "medium",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "evidence": {
+        "central_method": "\"Base = 0.5 × 460 (current-week level) + 0.25 × 475.9 (fit-mean) + 0.25 × 453 (rolling-7 at the anchor)\" (explanation L304); \"462 × 0.983 = 454.1\" (explanation L315); \"fit intercept + slope × last x\" (explanation L301)",
+        "parameter_selection": "\"Three defensible weighting rules, all stated so the choice is traceable:\" (explanation L228); \"**Adopted: cases 1.12, deaths 1.00**\" (explanation L236); \"Weekly ratios **0.983, 0.985, 0.987, 0.989**\" (explanation L306); \"sd of the last eight weekly log ratios is **0.1396**\" (explanation L367); \"Cases held unchanged — the Sunday-factor miss argues against narrowing\" (explanation L378)",
+        "uncertainty_methods": "\"quantile = median × exp(σ·z)\" (explanation L361); \"Cases held unchanged — the Sunday-factor miss argues against narrowing even though the empirical sd\" (explanation L378); \"its rule is made explicit\" (explanation L72)",
+        "computation": "\"Every current-outbreak figure is derived by hand\" (explanation L39); \"462 × 0.983 = 454.1\" (explanation L315); \"lo90 = 526 × exp(−1.645 × 0.170)\" (explanation L381)",
+        "spatial_information": "ABSENT: no spatial input to the Numbers procedure in explanation L191–417 or its cross-task reconciliation L864–926. The mobility/corridor geography at L569–656 and L927–945 is used for spillover probabilities only."
+      },
+      "notes": "The central path is an arithmetic projection of a weighted current level; fitted values at the current date inform that level, rather than fitted future predictions providing the path. statistical_model records this substantive upstream fit. Central parameters combine fitted levels/observed Sunday factors with selected base weights, Sunday shrinkage and growth ratios; interval dispersion combines observed log-ratio variability with chosen asymmetric widths. Prior forecast errors explicitly retain case widths (error_calibrated) and change Sunday completion/base/path (previous_forecast_scoring; explanation L53–84). Reporting artefacts and suspect release shape growth and tails (L272–291, L361–363, L914–926). Context adjustment applies to the lower tail: \"the possibility that one materially bends the curve further is carried in the **lower tail**\" (explanation L186–187). Geography used only by the spread task does not enter this metric. Medium confidence reflects the partly judgemental base construction and width calibration."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "central_method_other": [
+        "count_extrapolation",
+        "ratio_extrapolation",
+        "statistical_model"
+      ],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "hand_in_text",
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": []
+      },
+      "confidence": "medium",
+      "metric": "deaths",
+      "central_method": "mixed",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "cfr_based_deaths"
+      ],
+      "evidence": {
+        "central_method": "\"**Deaths — two routes, weighting unchanged (0.40 A / 0.60 B).**\" (explanation L326); \"*Route A (marginal CFR on the case path).*\" (explanation L327); \"**base 231**; same weekly ratios\" (explanation L335); \"*Adopted = 0.40 A + 0.60 B*\" (explanation L336); \"*Route B (direct death trend).* Fitted values at w/e 11-08\" (explanation L332)",
+        "parameter_selection": "\"four-week robust 975/1926 = **0.5062**; eight-week 1846/3734 = **0.4944**\" (explanation L328); \"Adopted CFR path **0.505, 0.503, 0.501, 0.499**\" (explanation L329); \"Base = 0.5 × 230 + 0.25 × 245.0 + 0.25 × 220\" (explanation L334); \"Deaths narrowed by 0.005 at every cell on the resolved data corruption and the tighter sd.\" (explanation L379)",
+        "uncertainty_methods": "\"quantile = median × exp(σ·z)\" (explanation L361); \"Deaths narrowed by 0.005 at every cell on the resolved data corruption and the tighter sd.\" (explanation L379); \"because that estimate was the proven failure mode of\" (explanation L403)",
+        "computation": "\"Every current-outbreak figure is derived by hand\" (explanation L39); \"+1 91.72 + 136.26 = 227.98 → **228**\" (explanation L338); \"lo90 = 706 × exp(−1.645 × 0.270)\" (explanation L387)",
+        "spatial_information": "ABSENT: no spatial input to the death blend, upstream case path or intervals in explanation L191–417 and L864–926. The shared geography at L569–656 and L927–945 constructs spillover probabilities only."
+      },
+      "notes": "All horizons blend an own-death count extrapolation (60%) and case forecasts multiplied by selected CFRs (40%); statistical_model records fitted current levels used in both bases and upstream cases. The first bridge adds a hand-estimated Sunday death count. Parameters combine observed/fitted quantities and selected CFR, shrinkage, base/blend weights, growth ratios and asymmetric dispersion. The prior numerical errors change the base/Sunday treatment (L53–84); retaining broad first-bridge uncertainty in view of the previous failure also supports error_calibrated (L402–404). Reporting-delay/release risks affect intervals and the path (L399–404, L914–926). The lower tail allows an intervention bending the curve: \"the possibility that one materially bends the curve further is carried in the **lower tail**\" (explanation L186–187), so context_adjustment applies. Medium confidence reflects partial documentation of the retained blend weights and dispersion choices, without an unresolved substantive source."
+    }
+  ]
+}

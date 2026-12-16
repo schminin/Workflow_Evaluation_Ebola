@@ -1,0 +1,91 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "ac490f29ee077245f3f4",
+  "input_file": "results/forecast_methods/inputs/2026-11-03/Claude_counts_offline_all_ac490f29ee077245f3f4.md",
+  "labelled_by": "GPT-6",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "hand_in_text",
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": []
+      },
+      "confidence": "high",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [
+        "statistical_model"
+      ],
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "evidence": {
+        "central_method": "\"Trend-fitted values at w/e 11-01 (fit intercept + slope × last x)\" (explanation L287); \"Blend 0.6 × 499 + 0.4 × 498.4 = 299.4 + 199.4 = 498.8 → **base 499**\" (explanation L290); \"499 × 0.996 = 497.0\" (explanation L300)",
+        "parameter_selection": "\"cases 0.75 × 1.434 + 0.25 × 1.081 = 1.0755 + 0.2704 = 1.3459 → 1.35\" (explanation L226); \"Structural prior: 25%\" (explanation L227); \"Weekly ratios **1.000, 0.996, 0.991, 0.986**\" (explanation L291); \"sd of the last eight weekly log ratios is **0.1430**\" (explanation L353)",
+        "uncertainty_methods": "\"quantile = median × exp(σ·z) with **σ_up > σ_dn**\" (explanation L347); \"six of the last eight rounds landed above the median\" (explanation L349); \"the right tail stays the wider one\" (explanation L272); \"the space left for an intervention or chain-depletion\" (explanation L391)",
+        "computation": "\"**+1 `new` (8 days, 11-01 → 11-08) = 92 + 499 = 591.**\" (explanation L304); \"lo90 = 591 × exp(−1.645 × 0.170)\" (explanation L365); \"Every current-outbreak figure is derived by hand\" (explanation L39)",
+        "spatial_information": "ABSENT: no geographic outbreak observations or geographic-spread predictions enter the numbers method in explanation L181–L400. Geography and mobility in the shared explanation serve spillover (L560–L648, L911–L929), with no reverse link to DRC numbers."
+      },
+      "notes": "The future case path is a count-level projection using chosen horizon growth multipliers. Its initial level combines 60% observed/weekday-completed current counts with 40% fitted CURRENT regression levels (L287–L290), hence statistical_model is a substantively used supporting family in central_method_other, not the primary future path. Observed Sunday factors, fitted current levels and empirical noise estimates are data-derived; recency/blend/shrinkage weights, growth ladder, interval cushions/skew and implicit response assumptions are judgemental. Backlog/publication risk and selected weekday reporting factors materially shape values or intervals (L226–L232, L269–L277, L346–L349). Prior scoring raises the Sunday factor and eases decline (L70–L84), and prior above-median outcomes explicitly set interval asymmetry (L346–L349), supporting error_calibrated. Potential intervention/chain depletion is explicitly allocated lower-tail room (L181–L188, L390–L394). Cumulative medians are sums; no simulation or separate scenario-generated endpoints are established."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "hand_in_text",
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": []
+      },
+      "confidence": "high",
+      "metric": "deaths",
+      "central_method": "mixed",
+      "central_method_other": [
+        "count_extrapolation",
+        "ratio_extrapolation",
+        "statistical_model"
+      ],
+      "flags": [
+        "reporting_adjustment",
+        "cfr_based_deaths",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "evidence": {
+        "central_method": "\"*Route A (marginal CFR on the case path).*\" (explanation L311); \"0.520 × 499 = **259.5**\" (explanation L315); \"Fitted values at w/e 11-01\" (explanation L316); \"*Adopted = 0.40 A + 0.60 B*, then a uniform **−0.5% calibration haircut**\" (explanation L320)",
+        "parameter_selection": "\"four-week robust 1000/1956 = **0.5112**\" (explanation L312); \"Adopted CFR path **0.520, 0.518, 0.515, 0.512**\" (explanation L313); \"Blend 0.6 × 261 + 0.4 × 262.2\" (explanation L318); \"**0.1615** (deaths; mean −0.0070)\" (explanation L354)",
+        "uncertainty_methods": "\"quantile = median × exp(σ·z) with **σ_up > σ_dn**\" (explanation L347); \"six of the last eight rounds landed above the median\" (explanation L349); \"deaths narrowed by 0.005 at every cell\" (explanation L363); \"a lumpier retrospective-confirmation arrival process\" (explanation L384)",
+        "computation": "\"103.8 + 156.6 = 260.4 → ×0.995 = 259.1 → **259**\" (explanation L322); \"**+1 `new` (8 days) = 45 + 259 = 304.**\" (explanation L327); \"lo90 = 817 × exp(−1.645 × 0.275)\" (explanation L371); \"Every current-outbreak figure is derived by hand\" (explanation L39)",
+        "spatial_information": "ABSENT: neither the death blend nor its upstream case path uses geographic outbreak information in explanation L181–L400. The shared geographic/mobility discussion is tied to spillover (L560–L648, L911–L929), not to generating DRC numbers."
+      },
+      "notes": "All horizons blend 40% CFR × case forecast with 60% direct death-count projection, followed by a uniform 0.5% calibration haircut; +1 additionally includes the estimated Sunday bridge. Both the case anchor and direct-death anchor incorporate fitted current regression levels, so statistical_model is also listed as a supporting family (L287–L290, L316–L319); future regression predictions do not supply the path. Parameters combine observed CFR/weekday/noise estimates and fitted levels with selected recency/blend weights, CFR/growth ladders, calibration haircut and interval choices; upstream case choices propagate into route A. Prior death overshoot explicitly motivates the central haircut (L320–L321), while prior above-median outcomes help set shared right-skew intervals (L346–L349), supporting error_calibrated. Backlog/reporting irregularity shapes width; potential intervention/chain depletion is assigned lower-tail room. The underreporting/delay-task reporting rates do not scale the numbers forecast (L864–L876)."
+    }
+  ]
+}

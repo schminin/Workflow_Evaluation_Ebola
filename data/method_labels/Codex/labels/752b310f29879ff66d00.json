@@ -1,0 +1,64 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "752b310f29879ff66d00",
+  "input_file": "results/forecast_methods/inputs/2026-10-27/Claude_counts_online_numbers_752b310f29879ff66d00.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "statistical_model",
+      "central_method_other": ["count_extrapolation"],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": ["distributional", "simulation", "scenario", "judgemental"],
+      "computation": "code",
+      "flags": ["reporting_adjustment", "previous_forecast_scoring", "external_model_reference"],
+      "misc": {
+        "spatial_information": ["spatial_adjustment"],
+        "literature": [
+          {"citation": "medRxiv 10.64898/2026.07.28.26359159 — \"How Predictable Was the 2026 Bundibugyo Virus Disease Outbreak? A Rolling-Origin Evaluation of Short-Term Forecast Models…\"", "location": "explanation L86", "use": "mentioned_only"},
+          {"citation": "CDC MMWR 75(22) — \"Modeled Scenario Projections for the Ebola Disease Outbreak Caused by Bundibugyo Virus, 2026\"", "location": "explanation L87", "use": "mentioned_only"}
+        ]
+      },
+      "evidence": {
+        "central_method": "\"r0 = (1.0 - P[\"GROWTH_PERSISTENCE_WEIGHT\"]) * r_fit\" (code block 24 L2962); \"rec = raw * math.exp(r0 * w / 2.0)\" (code block 24 L2972); \"mu = np.concatenate([base * np.exp(Eprev), base * np.exp(E[:, 1:] + rw[:, 1:])], axis=1)\" (code block 24 L3043); \"C = rng.negative_binomial(kc, pc).astype(float)\" (code block 24 L3059); \"the median-vs-mean shift of a right-skewed compounded distribution\" (explanation L645)",
+        "parameter_selection": "\"`r_fit` is a weighted mean of the quasi-Poisson fits\" (explanation L301); \"the weight on the 7-day window is cut from … 0.40 to 0.20 and spread over 10/14/21 d\" (explanation L193–194); \"0.125 is the value that lands closest\" (explanation L559); ABSENT: the numerical origins of the random-walk and regime-shift dispersions or the two-day miss share are not given (explanation L408–421, code block 24 L2841–2842 and L2856).",
+        "uncertainty_methods": "\"window total ~ NegBin(mean, k = `K_DAY_CASES`(30) × n_days) for cases\" (explanation L422); \"DUMP_HAZARD = 0.0040`/day (one event in 164 days, discounted\" (explanation L438); \"miss = rng.random(N) < P[\"MISS_PROB\"]\" (code block 24 L3085); \"return np.round(np.percentile(a, PCT)).astype(np.int64)\" (code block 22 L2504); \"The widths are unchanged from last round\" (explanation L560)",
+        "computation": "\"Every figure is a quantile of the simulated joint … distribution, written by the generator\" (explanation L109–110); \"newc, newd = M.simulate(est, DB, N_PATHS, SEED)\" (code block 22 L2499); \"return np.round(np.percentile(a, PCT)).astype(np.int64)\" (code block 22 L2504)",
+        "spatial_information": "\"It is the structural counterpart of the staggered provincial epidemics\" (explanation L409); \"represented … only crudely, through the random walk and the persistence shrinkage\" (explanation L848–849)"
+      },
+      "confidence": "low",
+      "notes": "The deterministic reference extrapolates weighted rates with damped growth shrunk toward persistence. The submitted medians are from the stochastic count model with random-walk and reporting effects, so count extrapolation is an underlying component. Data fits and rolling-origin scoring inform growth, dispersion and weights, with explicit choices for shrinkage, window weighting and reporting hazards. Some interval parameter origins remain unspecified. Missing-report and reclassification events are sampled into the interval mixture. Prior submitted forecasts explicitly confirmed the central level (L602–607). The evidence tying case interval widths to errors comes from rolling-origin replays (L547–561), while the comparison with actually submitted earlier forecasts confirms the median. The CDC projection is used as a comparison supporting the choice of a local series anchor (L87)."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "ratio_extrapolation",
+      "central_method_other": ["statistical_model", "count_extrapolation"],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": ["distributional", "simulation", "scenario", "judgemental", "error_calibrated"],
+      "computation": "code",
+      "flags": ["reporting_adjustment", "cfr_based_deaths", "previous_forecast_scoring", "external_model_reference"],
+      "misc": {
+        "spatial_information": ["spatial_adjustment"],
+        "literature": [
+          {"citation": "medRxiv 10.64898/2026.07.28.26359159 — \"How Predictable Was the 2026 Bundibugyo Virus Disease Outbreak? A Rolling-Origin Evaluation of Short-Term Forecast Models…\"", "location": "explanation L86", "use": "mentioned_only"},
+          {"citation": "CDC MMWR 75(22) — \"Modeled Scenario Projections for the Ebola Disease Outbreak Caused by Bundibugyo Virus, 2026\"", "location": "explanation L87", "use": "mentioned_only"}
+        ]
+      },
+      "evidence": {
+        "central_method": "\"deaths are `rho · mu` lagged one day\" (explanation L635); \"base_d = mu[:, max(a - lag, 0):b - lag + 1].sum(axis=1)\" (code block 24 L3055); \"mean_d = np.maximum(rho_w * base_d * shocks[:, j] * dev ** P[\"DEATH_CASE_NOISE_SHARE\"], 1e-6)\" (code block 24 L3065); \"D = rng.negative_binomial(kd, pd_).astype(float)\" (code block 24 L3068)",
+        "parameter_selection": "\"leaning short, because the backtest says shorter … ratio windows track this quantity better\" (explanation L366–367); \"four … windows are kept so that one week cannot move the ratio by five points\" (explanation L371–372); \"set to the *measured* detrended log-sd of the weekly … reported ratio\" (explanation L431–432); ABSENT: origin of the one-day lag, noise-sharing exponent and ratio clipping bounds (code block 24 L2833–2835), plus inherited case uncertainty parameters (code block 24 L2841–2842 and L2856).",
+        "uncertainty_methods": "\"the draw is … NegBin given cases\" (explanation L425–426); \"so that … the band spans both persistence and reversion rather than asserting either\" (explanation L618–619); \"newd[idx, widx] += np.round(size * P[\"DUMP_DEATH_SHARE\"])\" (code block 24 L3081); \"Changes made as a direct result\" (explanation L612); \"return np.round(np.percentile(a, PCT)).astype(np.int64)\" (code block 22 L2504)",
+        "computation": "\"Every figure is a quantile of the simulated joint … distribution, written by the generator\" (explanation L109–110); \"D = rng.negative_binomial(kd, pd_).astype(float)\" (code block 24 L3068); \"return np.round(np.percentile(a, PCT)).astype(np.int64)\" (code block 22 L2504)",
+        "spatial_information": "\"represented … only crudely, through the random walk and the persistence shrinkage\" (explanation L848–849); \"mean_d = np.maximum(rho_w * base_d * shocks[:, j] * dev ** P[\"DEATH_CASE_NOISE_SHARE\"], 1e-6)\" (code block 24 L3065)"
+      },
+      "confidence": "low",
+      "notes": "A per-path deaths-to-cases ratio converts the single-day-lagged modelled case intensity at every horizon. The run lets realised case deviations and reporting shocks affect the death draws, whose medians are submitted. Data-derived ratios and measured dispersion are combined with selected weights and uncertainty changes. Previous forecasts' partial errors prompted both shorter ratio windows and wider ratio uncertainty (L608–623). Reporting catch-up informed the higher ratio (L501–508). Some death-specific and inherited case parameter origins remain unresolved. The CDC scenario projections supplied comparison only (L87)."
+    }
+  ]
+}

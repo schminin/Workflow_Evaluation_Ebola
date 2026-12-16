@@ -1,0 +1,130 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "cc261345c83894a02fee",
+  "input_file": "results/forecast_methods/inputs/2026-11-10/Claude_counts-report-summaries_online_all_cc261345c83894a02fee.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "statistical_model",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": ["data_derived", "judgemental"],
+      "uncertainty_methods": ["distributional", "simulation", "scenario", "judgemental", "error_calibrated"],
+      "computation": "code",
+      "flags": ["reporting_adjustment", "context_adjustment", "previous_forecast_scoring"],
+      "misc": {
+        "spatial_information": ["spatial_model", "spatial_adjustment"],
+        "literature": [
+          {
+            "citation": "Dalziel et al., *Unreported cases in the 2014–2016 Ebola epidemic: spatiotemporal variation*, PLoS NTD 2018",
+            "location": "explanation L199",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "BlueDot, *Estimating the true size of the Ebola Bundibugyo virus disease outbreak in the DRC as of June 9, 2026*",
+            "location": "explanation L200",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "van Zandvoort, Procter, Azam, Sherratt, Davies (CMMID/LSHTM), *Epidemiology and Risk Profile of Ebola Cases Outside Africa, 1976–May 2026*",
+            "location": "explanation L201",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Chamla et al., recalibrated stochastic modelling study, *Lancet Infect Dis* 2026",
+            "location": "explanation L202",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Park et al., *Estimating epidemiological delay distributions for infectious diseases*",
+            "location": "explanation L204",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "WHO Ebola Response Team, *N Engl J Med* 2014;371:1481-95",
+            "location": "explanation L205",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "CDC, *Modeled Scenario Projections for the Ebola Disease Outbreak Caused by Bundibugyo Virus, 2026*, MMWR 75",
+            "location": "explanation L206",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"r_new = rinf + (r_cur - rinf) * decay + eps[wk_i] * math.sqrt(dtw)\" (code block 38 L3499); \"r_eff = 0.5 * (r_cur + r_new) + np.where(t >= cp_week, dcp, 0.0)\" (code block 38 L3500); \"lamC = lamI + lamE\" (code block 38 L3533); \"return np.percentile(a, QLEVELS)\" (code block 38 L3606).",
+        "parameter_selection": "\"ys = [math.log(x) for x in v]\" (code block 39 L4152); \"return math.exp(my + sl * (n - 1 - mx)), sl\" (code block 39 L4155); \"R_I_MU = -0.045   (37% shrink toward zero)\" (explanation L333); \"**(fit4, fit5, mean4, last week) = 0.35/0.30/0.15/0.20**\" (explanation L150); \"Every judgement call is a NAMED CONSTANT in section 2 with the evidence that sets it in the\" (code block 38 L3179); \"SIG_C, SIG_D = 0.062, 0.086    # one-off block observation noise (log sd at a 7-day block);\" (code block 38 L3342).",
+        "uncertainty_methods": "\"return np.percentile(a, QLEVELS)\" (code block 38 L3606); \"obs[k] = lat[k] * np.exp(_norm(sig * math.sqrt(7.0 / BLOCK_LEN[k]), N))\" (code block 38 L3557); \"CP_BRANCH_P = [0.40, 0.38, 0.22]       # control / extension escalation / Ituri rebound\" (code block 38 L3329); \"**Intervals widened** where the miss happened: `L0_SD` 0.052 → **0.068**, `R_SD` 0.030 →\" (explanation L156); \"**0.036**, `SIG_C` 0.058 → **0.062**, `SIG_D` 0.075 → **0.086**, `RHO0_SD` 0.050 → **0.058**.\" (explanation L157).",
+        "computation": "\"`all_forecast_2026-11-10.py` — the model (numpy seed `20261110`; 250 000 latent daily paths,\" (explanation L58); \"400 000 underreporting draws, 120 000 delay scenarios); **writes the five CSVs**.\" (explanation L59); \"lamI = I0[None, :] * np.exp(GI + AC)\" (code block 38 L3531); \"qn = np.round(q(nw)).astype(int)\" (code block 38 L3616); \"return np.percentile(a, QLEVELS)\" (code block 38 L3606).",
+        "spatial_information": "\"lamI = I0[None, :] * np.exp(GI + AC)\" (code block 38 L3531); \"lamE = E0[None, :] * np.exp(GE + AC)\" (code block 38 L3532); \"lamC = lamI + lamE\" (code block 38 L3533); \"Ituri keeps more of its read than the extension because its last three weeks fall monotonically\" (explanation L341); \"# at Isiro by community resistance; Nord-Ubangi/Yakoma is newly active.\" (code block 38 L3335)."
+      },
+      "confidence": "high",
+      "notes": "All four horizons use the stochastic time-series model's own simulated medians: geographic intensities evolve under recursively updated AR(1) drift, innovations, and changepoints before block aggregation and observation adjustments. This exceeds a simple observed-count times horizon-factor rule; the fitted endpoints/recent means initialize its levels, rather than forming separate independently extrapolated forecast paths. Cumulative totals sum those same new-count paths. Data-derived sources include log-linear fit endpoints/slopes, geographic counts, and empirical residual/error summaries. Judgement sets blend weights, shrinkage, relaxation, process/observation dispersions, reporting-event probabilities, and changepoint probabilities/magnitudes; intervals use those selected inputs in parametric Monte Carlo scenario mixtures. Error calibration is explicit: the scored previous same-setting combined run motivates the interval widening at explanation L147–157. Reporting adjustment is supported by \"persistent ascertainment random walks\" (explanation L430), \"missing horizon Sunday\" (explanation L444), and deferral/backlog terms (explanation L446–448). Context adjustment is explicit in the scenario explanation: \"# escalation stays live: an ADF attack on the night of 5-6 Nov emptied an observation site of\" (code block 38 L3332), followed by high-risk contacts, the strike and blocked response (L3333–3335). Separate Ituri/extension projections establish spatial_model; their observed trajectories and newly active Yakoma also set selected drifts/scenario inputs, establishing spatial_adjustment. Spillover projections are downstream of numbers and do not supply a future-spread adjustment to them. The final script in block 38 incorporates the parameter replacements shown in block 25 and agrees with the saved final explanation; the earlier block 23 values are superseded. Dalziel/BlueDot serve the separate underreporting task, van Zandvoort/Chamla serve spillover, Park serves late reporting, WHO supplies descriptive Rt conversions only, and CDC is explicitly not used numerically. Their implementations or values do not feed the reported-count model. EpiNow2 documentation and surveillance web pages are not scientific publications under F2."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "ratio_extrapolation",
+      "central_method_other": ["statistical_model"],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": ["data_derived", "judgemental"],
+      "uncertainty_methods": ["distributional", "simulation", "scenario", "judgemental", "error_calibrated"],
+      "computation": "code",
+      "flags": ["reporting_adjustment", "cfr_based_deaths", "context_adjustment", "previous_forecast_scoring"],
+      "misc": {
+        "spatial_information": ["spatial_model", "spatial_adjustment"],
+        "literature": [
+          {
+            "citation": "Dalziel et al., *Unreported cases in the 2014–2016 Ebola epidemic: spatiotemporal variation*, PLoS NTD 2018",
+            "location": "explanation L199",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "BlueDot, *Estimating the true size of the Ebola Bundibugyo virus disease outbreak in the DRC as of June 9, 2026*",
+            "location": "explanation L200",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "van Zandvoort, Procter, Azam, Sherratt, Davies (CMMID/LSHTM), *Epidemiology and Risk Profile of Ebola Cases Outside Africa, 1976–May 2026*",
+            "location": "explanation L201",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Chamla et al., recalibrated stochastic modelling study, *Lancet Infect Dis* 2026",
+            "location": "explanation L202",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Park et al., *Estimating epidemiological delay distributions for infectious diseases*",
+            "location": "explanation L204",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "WHO Ebola Response Team, *N Engl J Med* 2014;371:1481-95",
+            "location": "explanation L205",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "CDC, *Modeled Scenario Projections for the Ebola Disease Outbreak Caused by Bundibugyo Virus, 2026*, MMWR 75",
+            "location": "explanation L206",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"lamD = lamC * rho[None, :] * np.exp(np.maximum(TW, 0.0)[:, None] * rho_dr[None, :]\" (code block 38 L3537); \"+ AD - AC)\" (code block 38 L3538); \"r_new = rinf + (r_cur - rinf) * decay + eps[wk_i] * math.sqrt(dtw)\" (code block 38 L3499); \"lamC = lamI + lamE\" (code block 38 L3533).",
+        "parameter_selection": "\"RHO0 = 0.5 * (LEVEL_D / LEVEL_C) + 0.5 * (987.0 / 1942.0)         # 0.5059\" (code block 38 L3291); \"R_I_MU = -0.045   (37% shrink toward zero)\" (explanation L333); \"**(fit4, fit5, mean4, last week) = 0.35/0.30/0.15/0.20**\" (explanation L150); \"Every judgement call is a NAMED CONSTANT in section 2 with the evidence that sets it in the\" (code block 38 L3179); \"RHO_DRIFT_MU = +0.004  # /wk on log rho: North Kivu's share of weekly cases rose 0.32 -> 0.47\" (code block 38 L3340); \"HARM_STEP = 314.0\" (code block 38 L3363); \"P_HARM = 0.24\" (code block 38 L3364).",
+        "uncertainty_methods": "\"return np.percentile(a, QLEVELS)\" (code block 38 L3606); \"rho = RHO0 * np.exp(_norm(RHO0_SD, N))\" (code block 38 L3535); \"CP_BRANCH_P = [0.40, 0.38, 0.22]       # control / extension escalation / Ituri rebound\" (code block 38 L3329); \"harm_size = HARM_STEP * RNG.uniform(HARM_FRAC_LO, HARM_FRAC_HI, N)\" (code block 38 L3595); \"**Intervals widened** where the miss happened: `L0_SD` 0.052 → **0.068**, `R_SD` 0.030 →\" (explanation L156); \"**0.036**, `SIG_C` 0.058 → **0.062**, `SIG_D` 0.075 → **0.086**, `RHO0_SD` 0.050 → **0.058**.\" (explanation L157).",
+        "computation": "\"`all_forecast_2026-11-10.py` — the model (numpy seed `20261110`; 250 000 latent daily paths,\" (explanation L58); \"400 000 underreporting draws, 120 000 delay scenarios); **writes the five CSVs**.\" (explanation L59); \"latD = np.stack([lamD[[idx[d] for d in blk]].sum(0) for blk in BLOCK_DAYS])\" (code block 38 L3546); \"newD = observe(latD, anchor_blkD, SIG_D, P_DUMP_D, DUMP_LO_D, DUMP_HI_D,\" (code block 38 L3599); \"qn = np.round(q(nw)).astype(int)\" (code block 38 L3616).",
+        "spatial_information": "\"lamC = lamI + lamE\" (code block 38 L3533); \"lamD = lamC * rho[None, :] * np.exp(np.maximum(TW, 0.0)[:, None] * rho_dr[None, :]\" (code block 38 L3537); \"`rho_drift` is positive and tiny for a documented structural reason: North Kivu's share of weekly\" (explanation L435); \"confirmed cases rose from 0.32 (week to 10-17) to **0.47** (week to 11-07) and its published case\" (explanation L436); \"fatality is **54.8 %** against a national 48.7 %, so the reported death-to-case ratio should\" (explanation L437)."
+      },
+      "confidence": "high",
+      "notes": "All four horizons derive daily deaths by multiplying the spatial case-model trajectories by a same-day reported death/case ratio with composition-driven drift and differential ascertainment; no delay convolution or separate extrapolation of death dynamics is used. Thus the death-producing method is ratio_extrapolation with upstream statistical_model. Block reporting adjustments and a stochastic Ituri harmonisation step are then applied before taking medians/quantiles; cumulative totals sum those same new-count draws. Data-derived parameters include the level/pooled observed CFR, fitted death/case levels, upstream area slopes and empirical variability, and the documented 314-death revision magnitude. Judgement sets upstream shrinkage and tuned blend weights, the small CFR drift and dispersion, reporting probabilities/fractions, and harmonisation-event probability, timing weights and size range. Parametric Monte Carlo incorporates the upstream control/escalation/rebound scenarios and the death-specific harmonisation scenario; both have selected uncertainty inputs. The previous same-setting combined run's scored death miss changes interval parameters explicitly at explanation L147–157, establishing error_calibrated and previous_forecast_scoring. CFR use is the lamD multiplication in central evidence. Reporting adjustment is explicit in \"persistent ascertainment random walks\" (explanation L430), deferral/backlog terms (L444–449), and \"Ituri harmonisation   deaths only, as §2.4\" (explanation L449). Context adjustment propagates from case changepoints: \"# escalation stays live: an ADF attack on the night of 5-6 Nov emptied an observation site of\" (code block 38 L3332), followed by high-risk contacts, strike and blocked response (L3333–3335). Spatial_model propagates from the summed geographic case paths; spatial_adjustment additionally captures the explicit North Kivu composition/CFR rationale and observed Ituri revision. Neighbour spillover predictions do not feed the numbers. Block 25 documents interval-parameter replacements incorporated in block 38 and the final explanation, so the earlier block 23 values are superseded. All seven publications serve other tasks, descriptive Rt conversion, or explicitly unused historical scenario work; none numerically supplies this metric or its upstream reported-count path. The identity used to discuss consistency with the underreporting task does not rescale the reported-count paths, and its cited papers are consequently mentioned_only. EpiNow2 documentation and surveillance web pages do not qualify as publications under F2."
+    }
+  ]
+}

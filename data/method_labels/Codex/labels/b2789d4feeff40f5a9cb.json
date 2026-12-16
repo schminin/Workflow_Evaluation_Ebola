@@ -1,0 +1,106 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "b2789d4feeff40f5a9cb",
+  "input_file": "results/forecast_methods/inputs/2026-11-17/Codex_counts_online_numbers_b2789d4feeff40f5a9cb.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": [
+          {
+            "citation": "[Hyndman & Athanasopoulos, Forecasting: Principles and Practice, 3rd edition (2021)](https://otexts.com/fpp3/exponential-smoothing.html)",
+            "location": "explanation L70",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "[Bracher et al., Evaluating epidemic forecasts in an interval format (2021-02-12)](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1008618)",
+            "location": "explanation L71",
+            "use": "implemented"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"rate = inc[-1] / P['weekly_window_days']\" (code block 3 L429); \"growth = P['trend_shrinkage'] * math.log(inc[-1]/inc[0]) / (len(inc)-1)\" (code block 3 L430); \"M[h] = sum over days t in interval h of r*exp(g*A(t) + delta*t/7 + bias)\" (explanation L108)",
+        "parameter_selection": "\"growth = P['trend_shrinkage'] * math.log(inc[-1]/inc[0]) / (len(inc)-1)\" (code block 3 L430); \"The specific damping and uncertainty parameters are judgments documented below, not estimates from the book.\" (explanation L70); \"For each metric, select minimum mean normalized WIS among grid scales meeting pooled 50%, 80%, and 90% coverage floors.\" (explanation L140)",
+        "uncertainty_methods": "\"This is a rounded continuous lognormal model for large aggregate reported counts;\" (explanation L120); \"120,000 joint paths are simulated.\" (explanation L127); \"The specific damping and uncertainty parameters are judgments documented below, not estimates from the book.\" (explanation L70); \"For each metric, select minimum mean normalized WIS among grid scales meeting pooled 50%, 80%, and 90% coverage floors.\" (explanation L140)",
+        "computation": "\"v = math.floor(means[m][h]*math.exp(logshock)+0.5)\" (code block 3 L497); \"samples,guards=simulate(fits,anchors,offsets,calibration['selected'],noise)\" (code block 3 L820); \"row.update(zip(QCOLS,qs[m][kind][h]))\" (code block 3 L828); \"120,000 joint paths are simulated.\" (explanation L127)",
+        "spatial_information": "ABSENT: no sub-national locations, affected-area counts, domestic/cross-border spread or geographic forecast inputs in the explanation L37–L269 or code blocks 1–3 L277–L879."
+      },
+      "confidence": "high",
+      "notes": "Each metric projects its own latest observed weekly rate with a data-derived log-growth contrast, shrinkage and horizon-dependent damping; it does not extrapolate a fitted regression intercept. Deaths are independent of a case/CFR conversion. Data-derived central growth and selected error scale combine with explicitly judgemental shrinkage, damping, reporting/level/trend/process uncertainty and dependence. The active WIS-plus-coverage grid chooses scale 1.25 for each metric (explanation L124–L125); hence error_calibrated and previous_forecast_scoring. Reporting adjustment is supported by \"Retained floor for aggregate reporting instability; calibrated with overall scale.\" (explanation L239). The reported daily-variation SD is floor-bound; other error calibration remains active. Hyndman is qualitative damping support for the custom extrapolation, without an attributed ETS implementation. Bracher is implemented: the cited WIS/coverage method is coded and selects the uncertainty scale (code block 3 L551–L580). The saved explanation states \"The code independently implements the prior statistical specification, refits it, and recalibrates uncertainty;\" (code block 3 L652), and the shown main routine creates and writes all quantiles from those simulations. Intervention/bias extras remain zero; incomplete mounted-prior endpoints are not treated as final errors."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": [
+          {
+            "citation": "[Hyndman & Athanasopoulos, Forecasting: Principles and Practice, 3rd edition (2021)](https://otexts.com/fpp3/exponential-smoothing.html)",
+            "location": "explanation L70",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "[Bracher et al., Evaluating epidemic forecasts in an interval format (2021-02-12)](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1008618)",
+            "location": "explanation L71",
+            "use": "implemented"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"rate = inc[-1] / P['weekly_window_days']\" (code block 3 L429); \"growth = P['trend_shrinkage'] * math.log(inc[-1]/inc[0]) / (len(inc)-1)\" (code block 3 L430); \"M[h] = sum over days t in interval h of r*exp(g*A(t) + delta*t/7 + bias)\" (explanation L108)",
+        "parameter_selection": "\"growth = P['trend_shrinkage'] * math.log(inc[-1]/inc[0]) / (len(inc)-1)\" (code block 3 L430); \"The specific damping and uncertainty parameters are judgments documented below, not estimates from the book.\" (explanation L70); \"For each metric, select minimum mean normalized WIS among grid scales meeting pooled 50%, 80%, and 90% coverage floors.\" (explanation L140)",
+        "uncertainty_methods": "\"This is a rounded continuous lognormal model for large aggregate reported counts;\" (explanation L120); \"120,000 joint paths are simulated.\" (explanation L127); \"The specific damping and uncertainty parameters are judgments documented below, not estimates from the book.\" (explanation L70); \"For each metric, select minimum mean normalized WIS among grid scales meeting pooled 50%, 80%, and 90% coverage floors.\" (explanation L140)",
+        "computation": "\"v = math.floor(means[m][h]*math.exp(logshock)+0.5)\" (code block 3 L497); \"samples,guards=simulate(fits,anchors,offsets,calibration['selected'],noise)\" (code block 3 L820); \"row.update(zip(QCOLS,qs[m][kind][h]))\" (code block 3 L828); \"120,000 joint paths are simulated.\" (explanation L127)",
+        "spatial_information": "ABSENT: no sub-national locations, affected-area counts, domestic/cross-border spread or geographic forecast inputs in the explanation L37–L269 or code blocks 1–3 L277–L879."
+      },
+      "confidence": "high",
+      "notes": "Each metric projects its own latest observed weekly rate with a data-derived log-growth contrast, shrinkage and horizon-dependent damping; it does not extrapolate a fitted regression intercept. Deaths are independent of a case/CFR conversion. Data-derived central growth and selected error scale combine with explicitly judgemental shrinkage, damping, reporting/level/trend/process uncertainty and dependence. The active WIS-plus-coverage grid chooses scale 1.25 for each metric (explanation L124–L125); hence error_calibrated and previous_forecast_scoring. Reporting adjustment is supported by \"Retained floor for aggregate reporting instability; calibrated with overall scale.\" (explanation L239). The reported daily-variation SD is floor-bound; other error calibration remains active. Hyndman is qualitative damping support for the custom extrapolation, without an attributed ETS implementation. Bracher is implemented: the cited WIS/coverage method is coded and selects the uncertainty scale (code block 3 L551–L580). The saved explanation states \"The code independently implements the prior statistical specification, refits it, and recalibrates uncertainty;\" (code block 3 L652), and the shown main routine creates and writes all quantiles from those simulations. Intervention/bias extras remain zero; incomplete mounted-prior endpoints are not treated as final errors."
+    }
+  ]
+}

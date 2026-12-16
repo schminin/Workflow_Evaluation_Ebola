@@ -1,0 +1,90 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "101f089256cfcebcab42",
+  "input_file": "results/forecast_methods/inputs/2026-11-03/Codex_counts_online_all_101f089256cfcebcab42.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "statistical_model",
+      "central_method_other": [],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": ["distributional", "simulation"],
+      "computation": "code",
+      "flags": ["reporting_adjustment", "previous_forecast_scoring"],
+      "misc": {
+        "spatial_information": ["none"],
+        "literature": [
+          {
+            "citation": "WHO rapid risk assessment, 26 May 2026",
+            "location": "explanation L48",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "medRxiv nowcasting validation, posted 5 September 2026",
+            "location": "explanation L50",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "global Ebola CFR meta-analysis, 2023",
+            "location": "explanation L51",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"Each future path has a shared activity multiplier, metric-specific correlated lognormal shocks, and an integer count draw using a continuity-corrected Poisson approximation.\" (explanation L66). \"base = 0.65 * prior_median + 0.35 * current\" (code block 14 L1362). \"newq = qvector([row[k] for row in paths], integer=True)\" (code block 14 L1403).",
+        "parameter_selection": "\"slope = statistics.linear_regression(range(len(hist)), hist).slope\" (code block 14 L1363). \"The trend is deliberately damped\" (code block 9 L449). ABSENT: explanation L61–70 and code block 14 L1356–1379 specify the blend weights, shock scales and serial dependence coefficient without identifying their numerical origins.",
+        "uncertainty_methods": "\"Each future path has a shared activity multiplier, metric-specific correlated lognormal shocks, and an integer count draw using a continuity-corrected Poisson approximation.\" (explanation L66). \"CSV quantiles are taken from those path arrays\" (explanation L68).",
+        "computation": "\"row.append(mean_poisson_approx(lam, rng))\" (code block 14 L1379). \"newq = qvector([row[k] for row in paths], integer=True)\" (code block 14 L1403). \"generates one joint path set for each reported metric, and writes all five deliverables\" (explanation L55).",
+        "spatial_information": "ABSENT: the shared count model and Numbers explanation (L57–76) and count generator (code block 14 L1349–1410) contain no geographic inputs or spread assumptions for case counts. The geographic hazard model consumes the already generated case paths (explanation L105 and code block 14 L1531)."
+      },
+      "confidence": "low",
+      "notes": "The submitted medians for all horizons are quantiles of the model with serial shocks and count draws. Its conditional mean starts with a weighted recent level and a damped regression slope estimated from prior weekly increments. The numerical provenance of the weights and shock terms is unclear. The model handles incomplete reporting by using the \"latest non-missing snapshot on each side of a seven-day interval\" (explanation L41). The observed gains were \"compared with the earlier prior forecast's +2 medians\" (explanation L76 and code block 7 L318–323) and motivated a lower central rate. The population-response discussion (explanation L70) gives context for the generic damping and uncertainty. The cited nowcasting method is discussed at a high level, with no attributed implementation in the case-count model."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "statistical_model",
+      "central_method_other": [],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": ["distributional", "simulation"],
+      "computation": "code",
+      "flags": ["reporting_adjustment", "previous_forecast_scoring"],
+      "misc": {
+        "spatial_information": ["none"],
+        "literature": [
+          {
+            "citation": "WHO rapid risk assessment, 26 May 2026",
+            "location": "explanation L48",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "medRxiv nowcasting validation, posted 5 September 2026",
+            "location": "explanation L50",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "global Ebola CFR meta-analysis, 2023",
+            "location": "explanation L51",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"Each future path has a shared activity multiplier, metric-specific correlated lognormal shocks, and an integer count draw using a continuity-corrected Poisson approximation.\" (explanation L66). \"base = 0.65 * prior_median + 0.35 * current\" (code block 14 L1362). \"newq = qvector([row[k] for row in paths], integer=True)\" (code block 14 L1403).",
+        "parameter_selection": "\"slope = statistics.linear_regression(range(len(hist)), hist).slope\" (code block 14 L1363). \"The trend is deliberately damped\" (code block 9 L449). ABSENT: explanation L61–70 and code block 14 L1356–1379 specify the blend weights, shock scales and serial dependence coefficient without identifying their numerical origins.",
+        "uncertainty_methods": "\"Each future path has a shared activity multiplier, metric-specific correlated lognormal shocks, and an integer count draw using a continuity-corrected Poisson approximation.\" (explanation L66). \"CSV quantiles are taken from those path arrays\" (explanation L68).",
+        "computation": "\"row.append(mean_poisson_approx(lam, rng))\" (code block 14 L1379). \"newq = qvector([row[k] for row in paths], integer=True)\" (code block 14 L1403). \"generates one joint path set for each reported metric, and writes all five deliverables\" (explanation L55).",
+        "spatial_information": "ABSENT: the shared count model and Numbers explanation (L57–76) and count generator (code block 14 L1349–1410) contain no geographic inputs or spread assumptions for death counts. The separate geographic model uses case paths (explanation L105 and code block 14 L1531)."
+      },
+      "confidence": "low",
+      "notes": "The reported death series supplies its own smoothed baseline and data-derived regression slope. Count draws and correlated shocks shape the final medians at all horizons. The numerical origins of the blend weights and dispersion and correlation terms are unclear. The explanation treats the \"latest death jump\" as \"a gap/backfill warning\" and gives a resulting lower baseline (explanation L138). Lower recent medians reflect observations \"compared with the earlier prior forecast's +2 medians\" (explanation L76 and code block 7 L318–323). The cited CFR calibrates the separate underreporting output (explanation L113–117 and code block 14 L1451–1456)."
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "90d9d8ba91dcbf322b33",
+  "input_file": "results/forecast_methods/inputs/2026-11-03/Claude_counts-report-summaries_offline_all_90d9d8ba91dcbf322b33.md",
+  "labelled_by": "GPT-6",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "unclear",
+      "central_method_other": ["count_extrapolation"],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": ["distributional", "judgemental"],
+      "computation": "hand_in_text",
+      "flags": ["reporting_adjustment", "context_adjustment", "previous_forecast_scoring"],
+      "misc": {
+        "spatial_information": ["spatial_model", "spatial_adjustment"],
+        "literature": [
+          {"citation": "Wallinga–Lipsitch", "location": "explanation L255", "use": "mentioned_only"}
+        ]
+      },
+      "evidence": {
+        "central_method": "\"249 (×1.015) | 252 (×1.015) | 255 (×1.012) | 258 (×1.010)\" (explanation L336); \"216 (×1.040) | 223 (×1.030) | 229 (×1.025) | 234 (×1.020)\" (explanation L337); ABSENT: explicit generation rule or positive direct-selection statement for the complete small-province trajectories in the table (explanation L338–L340) and their qualitative explanations (L362–L373).",
+        "parameter_selection": "\"0.75 × 1.434 + 0.25 × 1.081 = 1.0755 + 0.2703 = **1.3458**, trimmed\" (explanation L184); \"to **1.33**\" (explanation L185); \"About a third is assumed to be recovered inside the horizon window\" (explanation L376–L377); \"sample sd = √(0.143075/6) = **0.1544**\" (explanation L435); ABSENT: a complete procedure establishing whether the small-province paths (explanation L338–L340, L362–L373) use additional parameters and their origins.",
+        "uncertainty_methods": "\"Each leg ladder is M × exp(zσ) on the standard-normal z-ladder\" (explanation L429); \"with explicit tail inflation at the 80% and 90% levels.\" (explanation L431); \"**Adopted σ** — cases **0.160/0.155** (down/up) at `+1`\" (explanation L441); \"×1.03 on the `+1` and `+2` upper tails and ×0.98 on their lower tails\" (explanation L470).",
+        "computation": "\"no code execution; every current-outbreak figure traces to a file\" (explanation L41); \"`+1` = 90 (Sunday) + 527 = **617**\" (explanation L389); \"Each leg ladder is M × exp(zσ) on the standard-normal z-ladder\" (explanation L429); \"lo90 = 10 467 + (455+344+312+291) = 10 467 + 1 402 = **11 869**\" (explanation L485).",
+        "spatial_information": "\"**Provincial decomposition (7-day, series basis).**\" (explanation L194); \"Ituri ≈+1.5%/week decaying to +1.0%.\" (explanation L346); \"per-test signal **reversed from −17.6% to +5.8%**\" (explanation L347); \"**Yakoma entered the cumulative table on 28 October with 3 confirmed cases**\" (explanation L369–L370)."
+      },
+      "confidence": "low",
+      "notes": "The national cases forecast sums per-province projections plus a backlog allowance; +1 also includes a Sunday nowcast derived from this metric's recent observed counts and a modified Sunday multiplier. Ituri and North Kivu explicitly use count extrapolation across all horizons. The three smaller components supply numerical paths but do not establish a complete arithmetic rule or explicitly identify direct selection of the component outputs; e.g. Haut-Uélé is described as flat while its table changes from 30 to 31. Do not invent multipliers or judgemental origins for those numbers: central_method is unclear, with count_extrapolation the known family. Known parameters combine calculated Sunday ratios/volatility/backlog size with judgemental trimmed multipliers, recovery fraction, growth choices and uncertainty inflation, but required origins for any parameters behind the small-province paths are unresolved, so B is unclear and its other list empty. National primary values are arithmetically derived in the explanation from per-area inputs and analytic lognormal ladders; this establishes hand_in_text despite unresolved component-method origins. Cumulative values are running sums. Reporting_adjustment follows the explicit +15/+10 backlog recovery (explanation L375–L380) and testing/reporting tail adjustments (L455–L470). Context_adjustment follows the provincial multiplier justifications using contact follow-up and infection-prevention constraints (L354–L368); these also feed the death forecast. Previous-forecast scoring changes the Sunday multiplier (L290–L294). No error_calibrated label: the numbers widths are based on observed weekly volatility and current reporting hazards; scoring-related turning-point transfers are out of scope. Provincial projections are summed (spatial_model), and provincial surveillance/geographic evidence changes their assumed paths (spatial_adjustment); the separate neighbour-spread probabilities are not used in numbers. The named Wallinga–Lipsitch Rt conversion is calculated by hand as a descriptive proxy and a check on the chosen path (L255–L265, L382–L387), not as a transmission model generating it; no identified publication value feeds the numbers forecast."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "mixed",
+      "central_method_other": ["count_extrapolation", "ratio_extrapolation"],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": ["distributional", "judgemental"],
+      "computation": "hand_in_text",
+      "flags": ["reporting_adjustment", "cfr_based_deaths", "context_adjustment", "previous_forecast_scoring"],
+      "misc": {
+        "spatial_information": ["spatial_model", "spatial_adjustment"],
+        "literature": [
+          {"citation": "Wallinga–Lipsitch", "location": "explanation L255", "use": "mentioned_only"}
+        ]
+      },
+      "evidence": {
+        "central_method": "\"Sunday deaths = 36.000 × 1.25 = **45**.\" (explanation L188–L189); \"`+1` = 45 (Sunday) + 527 × 0.520 = 45 + 274.0 = **319**\" (explanation L415); \"`+3` = 534 × 0.512 = 273.4 = **273**; `+4` = 543 × 0.510 = 276.9 = **277**.\" (explanation L416); \"249 (×1.015)\" (explanation L336).",
+        "parameter_selection": "\"Two-week mean (285+261)/(508+497) = 546/1 005 = **0.54328**\" (explanation L397); \"**Path adopted: 0.520, 0.515, 0.512, 0.510.**\" (explanation L408); \"sample sd = √(0.181251/6) = **0.1738**\" (explanation L437); ABSENT: complete origins of any parameters producing the upstream small-province case trajectories (explanation L338–L340, L362–L373), which feed the CFR-derived death path.",
+        "uncertainty_methods": "\"Each leg ladder is M × exp(zσ) on the standard-normal z-ladder\" (explanation L429); \"deaths **0.185/0.190**, **0.260/0.275**, **0.315/0.335**, **0.355/0.380**.\" (explanation L442); \"the **withheld +314 Ituri harmonisation**\" (explanation L446); \"hi80/hi90 are inflated ×1.06–1.08 and\" (explanation L460); \"×1.17–1.22\" (explanation L461).",
+        "computation": "\"no code execution; every current-outbreak figure traces to a file\" (explanation L41); \"`+1` = 45 (Sunday) + 527 × 0.520 = 45 + 274.0 = **319**\" (explanation L415); \"Each leg ladder is M × exp(zσ) on the standard-normal z-ladder\" (explanation L429); \"cumulative quantiles are formed by **running sums of the leg quantiles**\" (explanation L426–L427).",
+        "spatial_information": "\"**Provincial decomposition (7-day, series basis).**\" (explanation L194); \"the two provinces have converged so there is no compositional reason for a faster fall\" (explanation L410–L411); \"**withheld +314 Ituri harmonisation**\" (explanation L446); \"the withheld **+314** harmonisation, rather than by a scoring record\" (explanation L964)."
+      },
+      "confidence": "low",
+      "notes": "The death-producing method is known: +1 is a numerical sum of a Sunday nowcast extrapolated from recent death counts (mean×1.25) and week-45 case forecasts×0.520; +2–+4 use the case forecasts×0.515/0.512/0.510. Thus mixed combines count_extrapolation and ratio_extrapolation, with count_extrapolation also an established upstream family in the case forecast. Unknown upstream case families cannot be listed in central_method_other. The unknown generation of small-province case inputs does not obscure the documented downstream death arithmetic, but it does leave required upstream parameter origins unresolved: parameter_selection is unclear and confidence low. Known sources include calculated observed CFRs, Sunday ratios and volatility, plus judgemental CFR path/trimmed Sunday multiplier and dispersion/tail inflation; B must include the incompletely documented upstream case procedure too. National primary medians and analytic intervals are derived by hand; per-area inputs do not make national computation mixed. Cumulative counts and quantiles are running sums. CFR use materially sets deaths. Provincial projections and evidence feed cases and therefore deaths, giving spatial_model plus spatial_adjustment; provincial CFR convergence additionally restrains the death-ratio decline (explanation L404–L413). Reporting_adjustment includes the inherited case backlog allowance and the explicitly withheld +314 death reconciliation shaping upper tails (L455–L470). Context_adjustment is supported by blood supply, capacity and strike conditions restraining CFR decline (L411–L413), plus upstream case multiplier justifications (L345–L373). Previous-forecast scoring changes the death ratio (L295–L301); the death skew is explicitly re-justified by current harmonisation evidence rather than the scoring record, so error_calibrated is not assigned. The separate late-reporting scenario distribution and spillover outputs do not construct the numbers bands. Wallinga–Lipsitch is a descriptive hand-calculated Rt proxy used outside the death-generating arithmetic, so mentioned_only."
+    }
+  ]
+}

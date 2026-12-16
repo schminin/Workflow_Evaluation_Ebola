@@ -1,0 +1,76 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "b0b5c798793e9df1042a",
+  "input_file": "results/forecast_methods/inputs/2026-11-03/Codex_counts_offline_numbers_b0b5c798793e9df1042a.md",
+  "labelled_by": "GPT-6",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "judgemental",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "hand_in_text",
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"(477 + 509 + 503)/3 = (986 + 503)/3 = 1,489/3 = 496 1/3\" (explanation L95); \"Later marginal new medians remain **495 cases / 255 deaths**.\" (explanation L100)",
+        "parameter_selection": "\"These coefficients are modeling judgments, not estimated biological parameters.\" (explanation L117); \"This continuation of the prior scale is explicit judgment, not newly fitted calibration.\" (explanation L119)",
+        "uncertainty_methods": "\"Choose integer **k uniformly from −9, −8, …, 10**, giving twenty scenarios of **1/20 = 5%** each.\" (explanation L110); \"The interval calibration is judgmental\" (explanation L106); \"They allow sustained changes and reporting shifts not measurable from three smooth weekly totals.\" (explanation L119)",
+        "computation": "\"All calculations and ordering were done by hand\" (explanation L54); \"565 + 25k + 50e\" (explanation L114); \"505 − 270 − 50 = 185\" (explanation L145)",
+        "spatial_information": "ABSENT: no sub-national outbreak geography, affected-area counts, spread or cross-border information in the complete explanation L37–L200; no code blocks."
+      },
+      "confidence": "high",
+      "notes": "Weekly medians carry forward the observed three-week mean, with only rounding and eight-day bridge adjustment. These anchors and equal-mean weights do not add data-derived forecast parameters. Judgemental uncertainty coefficients generate the explicitly enumerated discrete-uniform scenario distribution; no Monte Carlo sampling occurred. The partial prior rate comparison supports a level increase and retention of broad dependence/uncertainty (L87–L89), satisfying previous_forecast_scoring without completed endpoint coverage calibration. Reporting uncertainty enters the interval formulas (L117–L119, L184). All primary values have shown hand formulas and sorted ledgers; cumulative arithmetic adds no central method."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "judgemental",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "hand_in_text",
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "central_method": "\"(225 + 280 + 262)/3 = (505 + 262)/3 = 767/3 = 255 2/3\" (explanation L96); \"I do not multiply case forecasts by a fatality fraction.\" (explanation L102)",
+        "parameter_selection": "\"These coefficients are modeling judgments, not estimated biological parameters.\" (explanation L117); \"This continuation of the prior scale is explicit judgment, not newly fitted calibration.\" (explanation L119)",
+        "uncertainty_methods": "\"Choose integer **k uniformly from −9, −8, …, 10**, giving twenty scenarios of **1/20 = 5%** each.\" (explanation L110); \"The interval calibration is judgmental\" (explanation L106); \"They allow sustained changes and reporting shifts not measurable from three smooth weekly totals.\" (explanation L119)",
+        "computation": "\"All calculations and ordering were done by hand\" (explanation L54); \"290 + 12k + 24e\" (explanation L115); \"259 − 108 − 20 = 131\" (explanation L147)",
+        "spatial_information": "ABSENT: no sub-national outbreak geography, affected-area counts, spread or cross-border information in the complete explanation L37–L200; no code blocks."
+      },
+      "confidence": "high",
+      "notes": "Death medians independently carry forward the observed three-week death mean; no CFR conversion is used. Raw observed mean anchors and ordinary rounding do not add data-derived parameters. Judgemental interval/timing coefficients generate the enumerated discrete-uniform scenarios; there is no simulation. Partial prior rate comparison supports higher levels and retention of broad dependence/uncertainty (L87–L89), so previous_forecast_scoring applies without completed endpoint calibration. Reporting timing variation changes intervals (L117–L119, L184). All primary values follow the displayed hand formulas and ledgers."
+    }
+  ]
+}

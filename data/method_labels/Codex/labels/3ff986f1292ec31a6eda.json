@@ -1,0 +1,92 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "3ff986f1292ec31a6eda",
+  "input_file": "results/forecast_methods/inputs/2026-11-17/Claude_counts_offline_all_3ff986f1292ec31a6eda.md",
+  "labelled_by": "Codex",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "hand_in_text",
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": []
+      },
+      "confidence": "medium",
+      "metric": "cases",
+      "central_method": "mixed",
+      "central_method_other": [
+        "count_extrapolation",
+        "statistical_model"
+      ],
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "evidence": {
+        "central_method": "\"**Cases.** Trend-fitted values at w/e 11-15 (fit intercept + slope × last x)\" (explanation L311); \"Base = 0.5 × 457 (current-week level) + 0.25 × 465.1 (fit-mean) + 0.25 × 456 (rolling-7 at the anchor)\" (explanation L314); \"Weekly ratios **0.990, 0.991, 0.992, 0.993**\" (explanation L316)",
+        "parameter_selection": "\"Σx² = 17.5 → −0.0090495 → exp − 1 = **−0.90%/wk**.\" (explanation L270); \"**Adopted: cases 1.10, deaths 0.96**\" (explanation L238); \"~3%. Justification: the adopted factor has now exceeded the realised one in each of the last two rounds\" (explanation L239); \"sd of the last eight weekly log ratios is **0.1293** (cases; mean −0.0048)\" (explanation L379)",
+        "uncertainty_methods": "\"path: quantile = median × exp(σ·z) with **σ_up > σ_dn**\" (explanation L373); \"(σ_dn narrowed by 0.005 at every cell for both metrics on the tighter empirical sd, the dead-on +1 case\" (explanation L390); \"score and the zero INSP-only days; **σ_up held unchanged** for both\" (explanation L391)",
+        "computation": "\"459 × 0.990 = 454.4\" (explanation L325); \"lo90 = 525 × exp(−1.645 × 0.165)\" (explanation L395); \"Every current-outbreak figure is derived by hand\" (explanation L39)",
+        "spatial_information": "ABSENT: no sub-national counts or geographic spread affect the DRC case construction in explanation L193–L433. Geographic corridor reasoning in L585–L671 serves the separate spillover forecast."
+      },
+      "notes": "Each horizon uses a numerically blended starting level: 75% observed own-count levels and 25% fitted current log-linear levels, then a selected arithmetic growth path. The fitted level makes statistical_model a substantive component alongside count_extrapolation; this boundary between a fitted anchor and a blended statistical forecast is interpreted with medium confidence. Data-derived sources include fitted levels/slopes, observed Sunday factors and innovation scatter. Judgement sets baseline/blend weights, horizon growth synthesis, Sunday shading and interval dispersions. Reporting changes affect Sunday completion (L238–L245) and upper-tail backlog allowance (L373–L375, L390–L393). Earlier forecast scoring adjusts growth (L76–L77) and narrows widths (L390–L393). Context adjustment concerns the lower-tail allowance: a new intervention bending the curve is \"carried in the **lower tail**\" (explanation L189), further described in L421–L423. The spillover task consumes these national forecasts and does not feed corridor geography back into them. Cumulative totals are sums of the primary increments."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "hand_in_text",
+      "misc": {
+        "spatial_information": [
+          "none"
+        ],
+        "literature": []
+      },
+      "confidence": "medium",
+      "metric": "deaths",
+      "central_method": "mixed",
+      "central_method_other": [
+        "count_extrapolation",
+        "ratio_extrapolation",
+        "statistical_model"
+      ],
+      "flags": [
+        "reporting_adjustment",
+        "cfr_based_deaths",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "evidence": {
+        "central_method": "\"**Deaths — two routes, weighting unchanged (0.40 A / 0.60 B).**\" (explanation L336); \"*Route A (marginal CFR on the case path).*\" (explanation L337); \"*Route B (direct death trend).* Fitted values at w/e 11-15:\" (explanation L343); \"Base = 0.5 × 248 + 0.25 × 246.0 + 0.25 × 245 (rolling-7 at the anchor)\" (explanation L345); \"*Adopted = 0.40 A + 0.60 B*\" (explanation L347)",
+        "parameter_selection": "\"four-week robust 1000/1895 = **0.5277**; eight-week 1870/3714 = **0.5035**\" (explanation L338); \"**0.527, 0.521, 0.515, 0.510**\" (explanation L340); \"eight-week base, damping the latest block (0.554) as partly noise.\" (explanation L341); \"**Adopted: cases 1.10, deaths 0.96**\" (explanation L238); \"**0.1477** (deaths; mean +0.0138)\" (explanation L380)",
+        "uncertainty_methods": "\"path: quantile = median × exp(σ·z) with **σ_up > σ_dn**\" (explanation L373); \"(σ_dn narrowed by 0.005 at every cell for both metrics on the tighter empirical sd, the dead-on +1 case\" (explanation L390); \"score and the zero INSP-only days; **σ_up held unchanged** for both\" (explanation L391); \"(more Poisson noise), a lumpier retrospective-confirmation arrival process\" (explanation L414)",
+        "computation": "\"+1 95.72 + 146.70 = 242.42 → **242**\" (explanation L349); \"lo90 = 751 × exp(−1.645 × 0.265)\" (explanation L401); \"Every current-outbreak figure is derived by hand\" (explanation L39)",
+        "spatial_information": "ABSENT: no sub-national counts or geographic spread affect the DRC death construction or its upstream case path (explanation L193–L433). Corridor geography L585–L671 serves spillover only."
+      },
+      "notes": "Every horizon blends CFR × the case path with direct death growth; both case and direct death bases numerically include 25% fitted current levels, so statistical_model is an additional substantive component. This fitted-level interpretation gives medium confidence. Observed CFRs, fitted levels/slopes, weekday factors and scatter are data-derived; judgement selects the CFR glide, blend weights, growth synthesis, Sunday shading and interval dispersions, including upstream case choices. Prior scoring raises the death base/CFR (L78–L80) and explicitly confirms no haircut to its central values (L347–L348). Both metrics’ lower interval dispersion is narrowed partly using the scored case forecast (L390–L393); that common width rule propagates forecast-error calibration to deaths. Reporting affects Sunday completion and retrospective-confirmation width (L238–L245, L373–L375, L413–L416). Context lower-tail allowance is shared across the forecasts (\"carried in the **lower tail**\", explanation L189); no pharmaceutical effect is added to medians. Cumulative totals are secondary arithmetic."
+    }
+  ]
+}

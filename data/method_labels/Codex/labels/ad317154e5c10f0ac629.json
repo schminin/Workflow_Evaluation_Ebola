@@ -1,0 +1,107 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "ad317154e5c10f0ac629",
+  "input_file": "results/forecast_methods/inputs/2026-11-24/Claude_Numbers-Base_online_numbers_ad317154e5c10f0ac629.md",
+  "labelled_by": "GPT-6",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment",
+          "spatial_prediction"
+        ],
+        "literature": [
+          {
+            "citation": "[CDC CFA — scenario assessment, Ebola (Bundibugyo), DRC](https://www.cdc.gov/cfa-qualitative-assessments/php/data-research/eboladrc2026-scenarioassessment.html)",
+            "location": "explanation L94",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "medRxiv 10.64898/2026.07.28.26359159v1",
+            "location": "explanation L97",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "confidence": "low",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "evidence": {
+        "central_method": "\"L0 = lacc / lw if lw > 0 else 0.0\" (code block 34 L5160); \"raw = v[0] / W\" (code block 34 L5155); \"rec = raw * math.exp(r0 * (W / 2.0))\" (code block 34 L5156); \"log_mu = np.log(L0) + np.log(level)[:, None] + drift + rw\" (code block 34 L5244)",
+        "parameter_selection": "\"r0 = (1.0 - P[\"GROWTH_PERSISTENCE_WEIGHT\"]) * r_fit\" (code block 34 L5147); \"the hazard rate rests on n = 1 and is\" (explanation L927); \"deliberately conservative rather than estimated.\" (explanation L928). ABSENT: original selection basis for retained DAMP=0.85 and RW_SD=0.0145 is not supplied in the full explanation or 35 code blocks; description and retention do not establish origin.",
+        "uncertainty_methods": "\"tdraw = rng.standard_t(P[\"GROWTH_DF\"], N) / math.sqrt(P[\"GROWTH_DF\"] / (P[\"GROWTH_DF\"] - 2.0))\" (code block 34 L5225); \"v = np.percentile(col, nm.QPCT)\" (code block 31 L4077); \"Widths: a further small trim of the middle\" (explanation L789); \"the cov50 = 1.00 / cov90 = 1.00 readings\" (explanation L791)",
+        "computation": "\"Every CSV value is a quantile of the simulated joint distribution produced by\" (explanation L947); \"`numbers_forecast_2026-11-24.py`; nothing is hand-entered.\" (explanation L948); \"new_q = [qrow(sim[nk][:, h]) for h in range(4)]\" (code block 31 L4084); \"new_c = _nbinom(rng, np.maximum(mean_c, 1e-6), kc)\" (code block 34 L5276)",
+        "spatial_information": "\"Calibrating to the plateau-only origins would mean\" (explanation L561); \"roughly **halving** the widths. That is refused.\" (explanation L562); \"a **sustained, still-rising, expanding outbreak\" (explanation L563); \"tails, the fat-tailed growth draw, the fat-tailed ratio noise and the bulk-reclassification\" (explanation L569); \"hazard all stay where they were.\" (explanation L570); \"describes \"sustained, high-level transmission\" and has Nord-Kivu up 40 % week on week.\" (explanation L567)"
+      },
+      "notes": "The case level is an observed-rate weighted mean, re-centred with the fitted-growth blend and then extrapolated by a damped multiplier. The fitted regression intercept/predictions are not adopted: only fitted slopes set the growth parameter, so the central rule is count_extrapolation. Stochastic intensity/count draws generate final medians and endpoints; their small median shift is retained, with no hand replacement. Known sources include locally fitted slopes and error/coverage backtests (data_derived), deliberate width/hazard compromises and retained chosen weights (judgemental). Parameter_selection remains unclear because, in particular, the original provenance of retained 0.85 damping and 0.0145 random-walk sd is not established; numerical constants alone are insufficient. Saved explanation explicitly links the shown generator/model to the submitted CSV, corroborating script invocation despite repository-copy provenance warnings. Reporting adjustment: \"It stays in the cumulative anchor\" (explanation L283), \"but is excluded from every level, growth, ratio and dispersion estimate\" (L283–L284), plus missed-report and reclassification mechanisms (code block 34 L5252–L5259, L5291–L5297). External reference: CDC CFA’s qualitative expanding-outbreak assessment explicitly prevents halving widths (L561–L570); observed Nord-Kivu growth also retains the tails. Neither published scenario is converted into numerical endpoint paths, so uncertainty_methods does not include scenario. The CDC analysis report and medRxiv evaluation supply qualitative reasoning/model-choice support, rather than adopted numeric parameters, distributions or an attributed implementation of their methods; both are mentioned_only. There is no intervention adjustment to the central path."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference",
+        "cfr_based_deaths"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment",
+          "spatial_prediction"
+        ],
+        "literature": [
+          {
+            "citation": "[CDC CFA — scenario assessment, Ebola (Bundibugyo), DRC](https://www.cdc.gov/cfa-qualitative-assessments/php/data-research/eboladrc2026-scenarioassessment.html)",
+            "location": "explanation L94",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "medRxiv 10.64898/2026.07.28.26359159v1",
+            "location": "explanation L97",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "confidence": "low",
+      "metric": "deaths",
+      "central_method": "ratio_extrapolation",
+      "central_method_other": [
+        "count_extrapolation"
+      ],
+      "evidence": {
+        "central_method": "\"**Deaths are modelled as rho × the case path, with rho drifting.**\" (explanation L909); \"mean_d = rho_path * mean_d_base * dev ** P[\"DEATH_CASE_NOISE_SHARE\"]\" (code block 34 L5287); \"raw = v[0] / W\" (code block 34 L5155); \"rec = raw * math.exp(r0 * (W / 2.0))\" (code block 34 L5156)",
+        "parameter_selection": "\"rho_direct = (D0_raw / L0_raw) if L0_raw > 0 else rho_ratio\" (code block 34 L5187); \"rho_raw = (1.0 - s) * rho_short + s * rho_long\" (code block 34 L5195); \"It is deliberately a quarter of the smallest direct\" (explanation L481); \"measurement.\" (explanation L482). ABSENT: retained upstream DAMP/RW_SD origins and the selection basis of some retained ratio-noise settings are not established in the complete input.",
+        "uncertainty_methods": "\"rho_path = np.clip(rho0 + rho_slope[:, None] * wk + eps, P[\"RHO_MIN\"], P[\"RHO_MAX\"])\" (code block 34 L5286); \"new_d = _nbinom(rng, np.maximum(mean_d, 1e-6), kd)\" (code block 34 L5289); \"v = np.percentile(col, nm.QPCT)\" (code block 31 L4077); \"Widths: a further small trim of the middle\" (explanation L789); \"the cov50 = 1.00 / cov90 = 1.00 readings\" (explanation L791)",
+        "computation": "\"Every CSV value is a quantile of the simulated joint distribution produced by\" (explanation L947); \"`numbers_forecast_2026-11-24.py`; nothing is hand-entered.\" (explanation L948); \"new_d = _nbinom(rng, np.maximum(mean_d, 1e-6), kd)\" (code block 34 L5289); \"new_q = [qrow(sim[nk][:, h]) for h in range(4)]\" (code block 31 L4084)",
+        "spatial_information": "\"Its forecast consequence is on the **ratio**, not the level, and it is\" (explanation L629); \"priced there (§3.3, §4.2b)\" (explanation L630); \"roughly **halving** the widths. That is refused.\" (explanation L562); \"a **sustained, still-rising, expanding outbreak\" (explanation L563); \"hazard all stay where they were.\" (explanation L570)"
+      },
+      "notes": "At all horizons deaths convert the upstream count-extrapolated case intensity through a data-derived death:case ratio with selected drift, stochastic ratio noise and zero lag; negative-binomial draws supply medians and endpoints. This is a CFR route despite the name rho and despite the 0.85 coupling to realised case deviations. Upstream fitted case-growth and calibration parameters therefore belong to this metric too. Known parameter origins combine arithmetic ratios/fitted slopes/backtest errors with deliberate shrinkage, drift and width choices; parameter_selection is unclear because retained upstream damping/random-walk settings and some retained ratio noise/coupling constants lack documented original origins. Spatial adjustment: observed province mix explicitly corroborates the positive ratio drift (L238–L253, L626–L630); it is not per-province aggregation. Spatial prediction: the CDC expanding-outbreak assessment prevents a further width reduction for the joint case/death forecast (L561–L570). Reporting adjustment includes shared missed-report/window shocks and reclassification events (code block 34 L5252–L5259, L5269–L5272, L5291–L5297). Previous forecast scoring changes rho/drift and widths (explanation L782–L792). CDC CFA provides an external qualitative assessment used to retain uncertainty; neither its scenario outcomes nor medRxiv’s benchmark forecast are copied as numerical forecasts or implemented as an attributed publication method, so both publications are mentioned_only. Generator use is explicitly stated in the saved explanation, overcoming the execution-uncertain repository-copy heading for the shown script/model."
+    }
+  ]
+}

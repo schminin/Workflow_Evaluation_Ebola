@@ -1,0 +1,81 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "80aac299c1818d6fd64c",
+  "input_file": "results/forecast_methods/inputs/2026-11-10/Codex_all-data_offline_all_80aac299c1818d6fd64c.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "mixed",
+      "central_method_other": [
+        "count_extrapolation",
+        "judgement"
+      ],
+      "parameter_selection": "judgemental",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "mixed",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_context"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "parameter_selection": "\"The path weights used for cases by horizon are\" (explanation L101); \"For deaths the weights are\" (explanation L101); \"hand-specified joint notification scenario\" (explanation L73).",
+        "uncertainty_methods": "\"hand-specified joint notification scenario: a high continued-flow band, a broad near-flat/plateau band, a gradual peak-decline band\" (explanation L73); \"Interval widths stay broad and become more right-skewed\" (explanation L95).",
+        "computation": "\"All calculations and checks in this note were done by hand; no script or code was used to calculate forecast values or intermediate quantities.\" (explanation L169). \"453 / 7 x 8 = **517.7**, rounded to **520**\" (explanation L75); \"cases +2:   200,250,290,330,370,400,420,440,450,470,495,530,580,650,740,850,990,1150,1300\" (explanation L86).",
+        "spatial_information": "\"high-risk contacts under observation in Beni to flee temporarily\" (explanation L51); \"Current access, security, staffing, and data-completeness signals keep the plateau and adverse paths material.\" (explanation L73).",
+        "central_method": "\"453 / 7 x 8 = **517.7**, rounded to **520**\" (explanation L75); \"Later median new counts are **470, 430, 390** for cases\" (explanation L75); \"hand-specified joint notification scenario\" (explanation L73)."
+      },
+      "confidence": "medium",
+      "notes": "At +1 the central value is a duration-adjusted persistence of the latest observed week (count_extrapolation); +2–+4 are directly selected path medians (judgement). The +1 median has hand arithmetic, whereas later medians and the displayed weekly endpoints are directly supplied. Scenario probabilities are judgmentally selected central/interval parameters. Reporting and intervention effects enter the hand-specified paths (explanation L73: \"explicit recent backfill is represented in the notification paths\"; \"capable of gradual moderation in some paths\"). Prior comparison affects the update (explanation L159: \"I shifted the central flow down after the observed 453/220 recent increases\"). Local disruption is discussed as forecast context; no geographic spread-based numerical adjustment is stated. The claimed joint-path construction is only partially documented, so confidence is medium."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "judgement",
+      "central_method_other": [
+        "count_extrapolation"
+      ],
+      "parameter_selection": "judgemental",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "stated_without_derivation",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_context"
+        ],
+        "literature": []
+      },
+      "evidence": {
+        "parameter_selection": "\"The path weights used for cases by horizon are\" (explanation L101); \"For deaths the weights are\" (explanation L101); \"hand-specified joint notification scenario\" (explanation L73).",
+        "uncertainty_methods": "\"hand-specified joint notification scenario: a high continued-flow band, a broad near-flat/plateau band, a gradual peak-decline band\" (explanation L73); \"Interval widths stay broad and become more right-skewed\" (explanation L95).",
+        "computation": "\"All calculations and checks in this note were done by hand; no script or code was used to calculate forecast values or intermediate quantities.\" (explanation L169). \"deaths +1:  135,165,185,210,225,240,250,253,254,255,270,295,330,380,440,520,620,760,950\" (explanation L89).",
+        "spatial_information": "\"high-risk contacts under observation in Beni to flee temporarily\" (explanation L51); \"Current access, security, staffing, and data-completeness signals keep the plateau and adverse paths material.\" (explanation L73).",
+        "central_method": "\"220 / 7 x 8 = **251.4**; I use **255** because the missing death dates and pending reporting make the bridge less certain.\" (explanation L75); \"**255, 215, 200** for deaths\" (explanation L75)."
+      },
+      "confidence": "medium",
+      "notes": "The arithmetic bridge candidate informs the directly substituted +1 median of 255; subsequent death medians and endpoints are supplied directly, without a reproducible death-producing rule or CFR conversion. The explanatory cumulative +2 median implies 235 rather than the stated new-count median 255; weekly new counts are the classification focus, and this secondary cumulative inconsistency does not establish a different primary method. Scenario probabilities are judgmentally selected central/interval parameters. Reporting and intervention effects enter the hand-specified paths (explanation L73: \"explicit recent backfill is represented in the notification paths\"; \"capable of gradual moderation in some paths\"). Prior comparison affects the update (explanation L159: \"I shifted the central flow down after the observed 453/220 recent increases\"). Local disruption is discussed as forecast context; no geographic spread-based numerical adjustment is stated. The claimed joint-path construction is only partially documented, so confidence is medium."
+    }
+  ]
+}

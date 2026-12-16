@@ -1,0 +1,116 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "e9468853f3385800f597",
+  "input_file": "results/forecast_methods/inputs/2026-10-27/Codex_all-data_online_numbers_e9468853f3385800f597.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "Abbott and Funk, manuscript dated **16 October 2026**, [BVDOutbreakSize development paper](https://epiforecasts.io/BVDOutbreakSize/dev/paper/)",
+            "location": "explanation L76",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Bracher et al., **12 February 2021**, [Evaluating epidemic forecasts in an interval format](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1008618)",
+            "location": "explanation L78",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Hyndman and Athanasopoulos, **2018, second edition**, [Forecasting: Principles and Practice, exponential smoothing and damped trend](https://otexts.com/fpp2/exponential-smoothing.html)",
+            "location": "explanation L78",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"L = (0.75*W0 + 0.25*W1)/7\" (explanation L116); \"H(d) = sum[u=1..d] (g/7)*0.80**((u-1)/7)\" (explanation L120); \"r(d) = L*exp(H(d) + additional_intervention_log_effect\" (explanation L121); \"B[k] = sum of r(d) in interval k\" (explanation L123); \"new_mk = floor(B_mk*exp(shock_mk)+0.5)\" (explanation L199)",
+        "parameter_selection": "\"g_short = log(W0/W1)\" (explanation L117); \"g_long = 0.5*log((W0+W1)/(W2+W3))\" (explanation L118); \"Retain prior responsive smoothing: 75% newest week, 25% preceding week.\" (explanation L140); \"Halve noisy fitted growth to avoid extrapolating reporting artifacts fully.\" (explanation L142); \"Retain conservative prior reporting-risk floors, slightly wider for deaths\" (explanation L144); \"These are explicit dependence judgments.\" (explanation L203)",
+        "uncertainty_methods": "\"Final scales use all eligible retrospective residuals available by the current anchor.\" (explanation L165); \"conservative judgment floors are retained because the newest access and reporting disruptions may not be represented in the historical sample.\" (explanation L191); \"Each path draws independent standard normal U, V_m, A_k and D_mk\" (explanation L193); \"new_mk = floor(B_mk*exp(shock_mk)+0.5)\" (explanation L199); \"CSV quantiles are empirical inverse CDFs\" (explanation L205)",
+        "computation": "\"It generates the CSV, this narrative and detailed diagnostics\" (explanation L111); \"shock = sd[m][k]*(sp*z[m]+se*e)\" (code block 9 L546); \"new = math.floor(base[m][k]*math.exp(shock)+0.5)\" (code block 9 L547); \"return [v[(len(v)*j+19)//20-1] for j in range(1,20)]\" (code block 9 L527); \"Every one of the 304 reported numeric quantiles is linked to its simulated marginal distribution through the generator and deterministic seed\" (explanation L232)",
+        "spatial_information": "\"Reconciliation warnings and uneven provincial activity reporting through 24 October\" (explanation L56); \"Retain broad reporting uncertainty.\" (explanation L56); \"Geographic status remains heterogeneous, with several DRC provinces active and others ended or silent.\" (explanation L58); \"A local improvement does not establish a national decline.\" (explanation L58)"
+      },
+      "confidence": "high",
+      "notes": "The model projects a smoothed recent count level using data-derived growth with chosen blend, shrinkage and damping. Normal log shocks have judgmental floors and dependence. Retrospective log errors are compared with the judgemental floors by the final scale rule. The observed floors bind at every horizon. WIS is calculated for evaluation and does not enter the scale rule (code block 9 L510–L522 and L564–L605)."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "previous_forecast_scoring"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment"
+        ],
+        "literature": [
+          {
+            "citation": "Abbott and Funk, manuscript dated **16 October 2026**, [BVDOutbreakSize development paper](https://epiforecasts.io/BVDOutbreakSize/dev/paper/)",
+            "location": "explanation L76",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Bracher et al., **12 February 2021**, [Evaluating epidemic forecasts in an interval format](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1008618)",
+            "location": "explanation L78",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Hyndman and Athanasopoulos, **2018, second edition**, [Forecasting: Principles and Practice, exponential smoothing and damped trend](https://otexts.com/fpp2/exponential-smoothing.html)",
+            "location": "explanation L78",
+            "use": "mentioned_only"
+          }
+        ]
+      },
+      "evidence": {
+        "central_method": "\"L = (0.75*W0 + 0.25*W1)/7\" (explanation L116); \"H(d) = sum[u=1..d] (g/7)*0.80**((u-1)/7)\" (explanation L120); \"r(d) = L*exp(H(d) + additional_intervention_log_effect\" (explanation L121); \"B[k] = sum of r(d) in interval k\" (explanation L123); \"new_mk = floor(B_mk*exp(shock_mk)+0.5)\" (explanation L199)",
+        "parameter_selection": "\"g_short = log(W0/W1)\" (explanation L117); \"g_long = 0.5*log((W0+W1)/(W2+W3))\" (explanation L118); \"Retain prior responsive smoothing: 75% newest week, 25% preceding week.\" (explanation L140); \"Halve noisy fitted growth to avoid extrapolating reporting artifacts fully.\" (explanation L142); \"Retain conservative prior reporting-risk floors, slightly wider for deaths\" (explanation L144); \"These are explicit dependence judgments.\" (explanation L203)",
+        "uncertainty_methods": "\"Final scales use all eligible retrospective residuals available by the current anchor.\" (explanation L165); \"conservative judgment floors are retained because the newest access and reporting disruptions may not be represented in the historical sample.\" (explanation L191); \"Each path draws independent standard normal U, V_m, A_k and D_mk\" (explanation L193); \"new_mk = floor(B_mk*exp(shock_mk)+0.5)\" (explanation L199); \"CSV quantiles are empirical inverse CDFs\" (explanation L205)",
+        "computation": "\"It generates the CSV, this narrative and detailed diagnostics\" (explanation L111); \"shock = sd[m][k]*(sp*z[m]+se*e)\" (code block 9 L546); \"new = math.floor(base[m][k]*math.exp(shock)+0.5)\" (code block 9 L547); \"return [v[(len(v)*j+19)//20-1] for j in range(1,20)]\" (code block 9 L527); \"Every one of the 304 reported numeric quantiles is linked to its simulated marginal distribution through the generator and deterministic seed\" (explanation L232)",
+        "spatial_information": "\"Reconciliation warnings and uneven provincial activity reporting through 24 October\" (explanation L56); \"Retain broad reporting uncertainty.\" (explanation L56); \"Geographic status remains heterogeneous, with several DRC provinces active and others ended or silent.\" (explanation L58); \"A local improvement does not establish a national decline.\" (explanation L58)"
+      },
+      "confidence": "high",
+      "notes": "The model projects a smoothed recent count level using data-derived growth with chosen blend, shrinkage and damping. Normal log shocks have judgmental floors and dependence. Retrospective log errors are compared with the judgemental floors by the final scale rule. The observed floors bind at every horizon. WIS is calculated for evaluation and does not enter the scale rule (code block 9 L510–L522 and L564–L605)."
+    }
+  ]
+}

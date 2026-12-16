@@ -1,0 +1,88 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "d125a1de4b08826bb6e1",
+  "input_file": "results/forecast_methods/inputs/2026-11-03/Codex_all-data_offline_all_d125a1de4b08826bb6e1.md",
+  "labelled_by": "GPT-6",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "central_method": "mixed",
+      "central_method_other": [
+        "count_extrapolation",
+        "judgement"
+      ],
+      "uncertainty_methods": [
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "mixed",
+      "misc": {
+        "spatial_information": [
+          "spatial_context"
+        ],
+        "literature": []
+      },
+      "confidence": "medium",
+      "metric": "cases",
+      "parameter_selection": "judgemental",
+      "parameter_selection_other": [],
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "evidence": {
+        "central_method": "\"I constructed a hand-specified, positively correlated set of notification paths\" (explanation L59); \"503 / 7 x 8 = 575, rounded down to 570\" (explanation L59); \"then 510, 470, and 420\" (explanation L59)",
+        "parameter_selection": "\"I constructed a hand-specified, positively correlated set of notification paths\" (explanation L59); \"path weights are continuation .43, plateau .25, peak/decline .22, and reacceleration .10\" (explanation L69)",
+        "uncertainty_methods": "\"Each numbers CSV quantile vector is the marginal readout of those same joint paths.\" (explanation L61); \"Width remains substantial and mildly right-skewed because a disrupted response or delayed-report clearance can lift notifications\" (explanation L63)",
+        "computation": "\"503 / 7 x 8 = 575, rounded down to 570\" (explanation L59); \"All calculations in this note are hand arithmetic; no code was used to calculate forecast or intermediate values.\" (explanation L103); ABSENT: no arithmetic derivation of the later selected weekly medians or weekly interval endpoints in L57–L63.",
+        "spatial_information": "\"active DRC locations through late October in Ituri, North Kivu, Haut-Uélé, Tshopo, Bas-Uélé and Nord-Ubangi\" (explanation L49); ABSENT: no stated effect of the domestic geography itself on numbers values in L49 or L57–L63; detailed cross-border mobility is confined to spread (L51, L71–L75)."
+      },
+      "notes": "Horizon +1 is own-count extrapolation over an eight-day bridge; +2–+4 are directly selected hand-specified medians with no documented arithmetic generating their decline, so the central method is mixed (count_extrapolation, judgement). The narrative constructs interval scenarios with judgemental path weights; the complete joint path ledger is not shown, giving medium confidence. Parameters refer to the scenario weights, while observed anchors and directly selected medians/endpoints are excluded. Computation combines explicit hand bridge arithmetic with directly stated later medians and weekly endpoints; cumulative additions are secondary arithmetic. Interventions explicitly moderate the medians (L49: \"I allow those interventions to moderate the median slowly over four weeks\"). Reporting/backlog uncertainty widens tails (L63, L93). Earlier own forecasts are compared with observations and explicitly support retaining the core (L91: \"This close first-week performance supports retaining a high near-flat notification core\"); missing reporting and disruption, rather than demonstrated forecast-error widths, prevent narrowing. The secondary onset-week model supports the high/flat core (L49: \"These are secondary model evidence, not replacements for the national notification series.\"); its generic forecast entry is not an explicitly identified scientific publication. Domestic geography is contextual, while mobility calculations serve only spread."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "central_method": "mixed",
+      "central_method_other": [
+        "count_extrapolation",
+        "judgement"
+      ],
+      "uncertainty_methods": [
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "mixed",
+      "misc": {
+        "spatial_information": [
+          "spatial_context"
+        ],
+        "literature": []
+      },
+      "confidence": "medium",
+      "metric": "deaths",
+      "parameter_selection": "mixed",
+      "parameter_selection_other": [
+        "data_derived",
+        "judgemental"
+      ],
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference",
+        "cfr_based_deaths"
+      ],
+      "evidence": {
+        "central_method": "\"I constructed a hand-specified, positively correlated set of notification paths\" (explanation L59); \"Death 300 is consistent with 262 / 7 x 8 = 299.4\" (explanation L59); \"death medians are 300, 265, 235, and 205\" (explanation L59)",
+        "parameter_selection": "\"I constructed a hand-specified, positively correlated set of notification paths\" (explanation L59); \"path weights are continuation .43, plateau .25, peak/decline .22, and reacceleration .10\" (explanation L69); \"5,103 / 10,467 = 0.487\" (explanation L47); \"forecasts retain a roughly one-half reported death-to-case increment\" (explanation L47)",
+        "uncertainty_methods": "\"Each numbers CSV quantile vector is the marginal readout of those same joint paths.\" (explanation L61); \"Width remains substantial and mildly right-skewed because a disrupted response or delayed-report clearance can lift notifications\" (explanation L63)",
+        "computation": "\"262 / 7 x 8 = 299.4\" (explanation L59); \"All calculations in this note are hand arithmetic; no code was used to calculate forecast or intermediate values.\" (explanation L103); ABSENT: no arithmetic derivation of the later selected weekly medians or weekly interval endpoints in L57–L63.",
+        "spatial_information": "\"active DRC locations through late October in Ituri, North Kivu, Haut-Uélé, Tshopo, Bas-Uélé and Nord-Ubangi\" (explanation L49); ABSENT: no stated effect of the domestic geography itself on numbers values in L49 or L57–L63; detailed cross-border mobility is confined to spread (L51, L71–L75)."
+      },
+      "notes": "Horizon +1 is own-count extrapolation over an eight-day bridge; +2–+4 are directly selected hand-specified medians with no documented arithmetic generating their decline, so the central method is mixed (count_extrapolation, judgement). The narrative constructs interval scenarios with judgemental path weights; the complete joint path ledger is not shown, giving medium confidence. Parameters refer to the scenario weights, while observed anchors and directly selected medians/endpoints are excluded. Computation combines explicit hand bridge arithmetic with directly stated later medians and weekly endpoints; cumulative additions are secondary arithmetic. Interventions explicitly moderate the medians (L49: \"I allow those interventions to moderate the median slowly over four weeks\"). Reporting/backlog uncertainty widens tails (L63, L93). Earlier own forecasts are compared with observations and explicitly support retaining the core (L91: \"This close first-week performance supports retaining a high near-flat notification core\"); missing reporting and disruption, rather than demonstrated forecast-error widths, prevent narrowing. The secondary onset-week model supports the high/flat core (L49: \"These are secondary model evidence, not replacements for the national notification series.\"); its generic forecast entry is not an explicitly identified scientific publication. Domestic geography is contextual, while mobility calculations serve only spread. The observed cumulative death/case ratio is numerically used to set a roughly one-half target constraining the chosen death medians (L47), so cfr_based_deaths applies. This combines data-derived ratio information with judgemental selection of the approximate target/scenario weights. It is not a documented horizon-by-horizon CFR conversion of case medians, so ratio_extrapolation is not added as a central component. The eight-day death bridge instead comes from recent own deaths (L59)."
+    }
+  ]
+}

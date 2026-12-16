@@ -1,0 +1,60 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "ffe20da7d37c4a288333",
+  "input_file": "results/forecast_methods/inputs/2026-11-03/Claude_counts-report-summaries_online_all_ffe20da7d37c4a288333.md",
+  "labelled_by": "GPT-6",
+  "records": [
+    {
+      "task": "numbers", "country": "DRC", "metric": "cases",
+      "central_method": "statistical_model", "central_method_other": [],
+      "parameter_selection": "mixed", "parameter_selection_other": ["data_derived", "judgemental"],
+      "uncertainty_methods": ["distributional", "simulation", "scenario", "judgemental"],
+      "computation": "code", "flags": ["reporting_adjustment", "context_adjustment", "previous_forecast_scoring"],
+      "misc": {
+        "spatial_information": ["spatial_model", "spatial_adjustment"],
+        "literature": [
+          {"citation": "BlueDot, *Estimating the true size of the Ebola Bundibugyo virus disease outbreak in the DRC as of June 9, 2026*", "location": "explanation L185", "use": "mentioned_only"},
+          {"citation": "Chamla et al., recalibrated stochastic modelling study, *Lancet Infect Dis* 2026", "location": "explanation L186", "use": "mentioned_only"},
+          {"citation": "Park et al., *Estimating epidemiological delay distributions for infectious diseases*", "location": "explanation L187", "use": "mentioned_only"},
+          {"citation": "WHO Ebola Response Team, *N Engl J Med* 2014;371:1481-95", "location": "explanation L189", "use": "mentioned_only"},
+          {"citation": "CDC, *Modeled Scenario Projections for the Ebola Disease Outbreak Caused by Bundibugyo Virus, 2026*, MMWR 75", "location": "explanation L190", "use": "mentioned_only"}
+        ]
+      },
+      "evidence": {
+        "central_method": "\"LEVEL_FIT_C = 0.40 x 517.8 + 0.40 x 505.4 + 0.20 x 480.75 = 505.4 cases/week\" (explanation L284); \"r_w = phi*r_{w-1} + (1-phi)*r_inf + N(0, 0.035)\" (explanation L495); \"lamC = (lamI + lamE) * np.exp(AC)\" (code block 27 L3102).",
+        "parameter_selection": "\"4-week fit endpoint, 5-week fit endpoint, 4-week mean\" (explanation L278–L279); \"**−0.015** and **+0.050** against raw reads\" (explanation L140); \"`R_INF_MU` is therefore softened **−0.035 → −0.030**\" (explanation L360–L361); \"Every judgement call is a NAMED CONSTANT in the PARAMETERS section\" (code block 27 L2773); \"log sd of the fitted level endpoint (5-pt fit se)\" (code block 27 L2872).",
+        "uncertainty_methods": "\"250 000 latent daily paths\" (explanation L56); \"control_consolidates  38 %   dI = dE = -0.055/wk\" (explanation L499); \"extension_escalation  40 %   dI = +0.010, dE = +0.075/wk\" (explanation L500); \"ituri_rebound         22 %   dI = +0.080, dE = +0.010/wk\" (explanation L501); \"def q(a): return np.percentile(a, QLEVELS)\" (code block 27 L3173).",
+        "computation": "\"**writes the five CSVs**\" (explanation L57); \"rI[w] = np.clip(phi*rI[w-1] + (1-phi)*r_inf + _norm(RW_SD, N) + sh*dI, -R_CLIP, R_CLIP)\" (code block 27 L3058); \"lamC = (lamI + lamE) * np.exp(AC)\" (code block 27 L3102); \"qn = np.round(q(nw)).astype(int)\" (code block 27 L3182).",
+        "spatial_information": "\"A two-component model (Ituri; extension = everything else) on a **daily** grid\" (explanation L486); \"**Component drifts are shrunk harder.**\" (explanation L138); \"Ituri realised **−6.0 %/week** and the extension **+16.1 %/week**\" (explanation L139–L140)."
+      },
+      "confidence": "high",
+      "notes": "All horizons come from the same two-area statistical daily-intensity simulation. Its levels use fitted log-linear endpoint predictions blended with recent means, followed by mean-reverting stochastic drift and named change-point branches. The recent mean is a level input, not an independently projected forecast; no additional count-extrapolation family is added. Parameters combine fitted endpoint/standard-error estimates, measured provincial growth and reporting data with judgemental blend weights, adjusted drifts/relaxation target, scenario probabilities, process/observation spread and reporting adjustments. Every median and interval endpoint is a quantile of generated paths, and cumulative counts are pathwise sums. Three explicitly different control/rebound/escalation branches form a weighted uncertainty mixture, so scenario applies alongside distributional, simulation and judgemental. Case error_calibrated is not assigned: own-round scoring changes component drifts (explanation L138–L142), establishing previous_forecast_scoring, but no case-width consequence of forecast-error scoring is documented. Context_adjustment follows intervention/control possibilities explicitly placed in the control_consolidates branch (L455–L478). Reporting_adjustment follows changed testing/ascertainment parameters (L344–L361), ascertainment walks, report deferral and backlog hazards (L502–L513). Ituri/extension forecasts are summed, establishing spatial_model; their observed geographic composition changes drifts and branch weights (L331–L338, L664–L665), giving spatial_adjustment. Extension_escalation and Ituri_rebound describe growth in existing affected components, without an explicit prediction of spread to new areas, so spatial_prediction is not added. The spread task consumes these number paths; its neighbour hazards do not feed numbers. All five scientific publications are listed, including the BlueDot scientific modelling report, but their documented roles are underreporting, spillover, separate late-reporting calculations or diagnostic Rt conversion; none sets this metric's numbers parameters or computation. EpiNow2 software documentation, situation reports and named ongoing trials without publications are excluded."
+    },
+    {
+      "task": "numbers", "country": "DRC", "metric": "deaths",
+      "central_method": "statistical_model", "central_method_other": [],
+      "parameter_selection": "mixed", "parameter_selection_other": ["data_derived", "judgemental"],
+      "uncertainty_methods": ["distributional", "simulation", "scenario", "judgemental", "error_calibrated"],
+      "computation": "code", "flags": ["reporting_adjustment", "cfr_based_deaths", "context_adjustment", "previous_forecast_scoring"],
+      "misc": {
+        "spatial_information": ["spatial_model", "spatial_adjustment"],
+        "literature": [
+          {"citation": "BlueDot, *Estimating the true size of the Ebola Bundibugyo virus disease outbreak in the DRC as of June 9, 2026*", "location": "explanation L185", "use": "mentioned_only"},
+          {"citation": "Chamla et al., recalibrated stochastic modelling study, *Lancet Infect Dis* 2026", "location": "explanation L186", "use": "mentioned_only"},
+          {"citation": "Park et al., *Estimating epidemiological delay distributions for infectious diseases*", "location": "explanation L187", "use": "mentioned_only"},
+          {"citation": "WHO Ebola Response Team, *N Engl J Med* 2014;371:1481-95", "location": "explanation L189", "use": "mentioned_only"},
+          {"citation": "CDC, *Modeled Scenario Projections for the Ebola Disease Outbreak Caused by Bundibugyo Virus, 2026*, MMWR 75", "location": "explanation L190", "use": "mentioned_only"}
+        ]
+      },
+      "evidence": {
+        "central_method": "\"lambda_D(d) = rho_0 x exp(rho_drift*(d-0.5)/7 + ascD) x\" (explanation L504); \"(0.65*lambda_C(d) + 0.35*lambda_C(d-7))\" (explanation L505); \"lamC = (lamI + lamE) * np.exp(AC)\" (code block 27 L3102); \"obs[k] = obs[k] + np.where(hon & (hblk == k), first, 0.0)\" (code block 27 L3155).",
+        "parameter_selection": "\"RHO0        = 0.5 x (267.8 / 505.4) + 0.5 x (989 / 1923)\" (explanation L286); \"`W_SAME = 0.65` is the shrunk mean of the two.\" (explanation L520); \"**0.40**\" (explanation L395); \"Size `314 × U(0.60, 1.25)`\" (explanation L404); \"Every judgement call is a NAMED CONSTANT in the PARAMETERS section\" (code block 27 L2773).",
+        "uncertainty_methods": "\"250 000 latent daily paths\" (explanation L56); \"only `RHO0_SD` is trimmed 0.055 → 0.050\" (explanation L136–L137); \"because the 2026-10-27 death forecast landed on its median\" (code block 27 L2871); \"P_HARM = 0.40\" (code block 27 L2957); \"def q(a): return np.percentile(a, QLEVELS)\" (code block 27 L3173).",
+        "computation": "\"**writes the five CSVs**\" (explanation L57); \"* (W_SAME * lamC[i] + (1.0 - W_SAME) * lag))\" (code block 27 L3112); \"harm_size = HARM_STEP * RNG.uniform(HARM_FRAC_LO, HARM_FRAC_HI, N)\" (code block 27 L3163); \"qn = np.round(q(nw)).astype(int)\" (code block 27 L3182).",
+        "spatial_information": "\"A two-component model (Ituri; extension = everything else) on a **daily** grid\" (explanation L486); \"Ituri realised **−6.0 %/week** and the extension **+16.1 %/week**\" (explanation L139–L140); \"a data-harmonisation exercise carried out on **29 October 2026** for Ituri Province, affecting **97 % of its health zones**\" (explanation L369–L370)."
+      },
+      "confidence": "high",
+      "notes": "At every horizon the death-producing model convolves current and seven-day-lagged statistical case intensities with 0.65/0.35 weights and an estimated drifting reported CFR. The explicit multi-lag rule is statistical_model. Upstream cases use the same statistical family, so central_method_other is empty. The mortality-harmonisation branch is an observation scenario inside the joint predictive model, integrated before medians/intervals are computed; it is not an externally adopted forecast, directly selected medians or a separate downstream rescaling of a completed forecast. Its positive contribution to central medians is explicit (explanation L534–L537). Parameters include data-derived fitted levels/ratio, community-death shares and the observed +314 correction size, plus judgemental upstream weights/drifts, CFR blend/noise, lag shrinkage and harmonisation event probabilities/sizes/timing. Cumulative counts are pathwise sums. Scenario includes both inherited control/escalation/rebound paths and the explicit harmonisation/no-harmonisation mixture. Own previous death scoring explicitly trims RHO0_SD because the prior forecast hit its median (code block 27 L2870–L2871), establishing error_calibrated and previous_forecast_scoring. CFR use materially shapes deaths. Reporting_adjustment covers inherited ascertainment/reporting noise, death-specific ascertainment drift and the +314 reconciliation branch. Context_adjustment propagates the control_consolidates intervention branch described at explanation L455–L478. Provincial case aggregation and observed geographic drift adjustments propagate to deaths (spatial_model and spatial_adjustment); the province-specific harmonisation adds further observed spatial influence. No explicit future spread to new areas is used, so spatial_prediction is absent. Final code block 27 and patch 24 establish P_HARM=0.40 and a two-block 60/40 split, superseding block 21's draft P_HARM=0.45/single-block addition. All five listed scientific works are mentioned_only for the numbers forecast: BlueDot informs underreporting checks, Chamla spillover, Park separate cohort delays, WHO generation parameters diagnostic Rt only, and the CDC projection is explicitly stale and unused. None warrants a literature_value parameter for this record."
+    }
+  ]
+}

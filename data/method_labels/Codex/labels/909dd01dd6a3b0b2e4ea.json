@@ -1,0 +1,102 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "909dd01dd6a3b0b2e4ea",
+  "input_file": "results/forecast_methods/inputs/2026-11-10/Codex_all-data_offline_numbers_909dd01dd6a3b0b2e4ea.md",
+  "labelled_by": "GPT-6 (Codex)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "judgemental",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "scenario",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "mixed",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_context"
+        ],
+        "literature": [
+          {
+            "citation": "October 31 Epistorm forecast description",
+            "location": "explanation L72",
+            "use": "unclear"
+          },
+          {
+            "citation": "October 26 FEWS NET rainfall description",
+            "location": "explanation L72",
+            "use": "unclear"
+          }
+        ]
+      },
+      "evidence": {
+        "parameter_selection": "\"Probabilities and spacing are judgmentally calibrated to the recent reported level, partial prior comparison, reporting gaps, continued response activity and new disruption evidence.\" (explanation L114).",
+        "uncertainty_methods": "\"Select one of the **20 paths below with probability 5% each**\" (explanation L112); \"Every individual noncentral N entry is an elicited integer in the ledger\" (explanation L118); \"Probabilities and spacing are judgmentally calibrated to the recent reported level, partial prior comparison\" (explanation L114).",
+        "computation": "\"All forecast arithmetic, scenario construction, sums, quantiles and checks below were done by hand.\" (explanation L39); \"All N values are explicit forecast judgments\" (explanation L112); \"Every individual noncentral N entry is an elicited integer in the ledger\" (explanation L118).",
+        "spatial_information": "\"These establish continued domestic activity, not a new national turning point.\" (explanation L66); \"Local totals are not added to national counts.\" (explanation L66); \"There is no defensible November national-rate adjustment from these historical data.\" (explanation L73).",
+        "central_method": "\"The bridge median is 68 × 8 = **544**; each later weekly median is 68 × 7 = **476**.\" (explanation L96); \"Keep these marginal median rates level through the window.\" (explanation L100)."
+      },
+      "confidence": "medium",
+      "notes": "The mean of two recent observed weeks is the extrapolation anchor, not a separately estimated parameter; rounding and interval length are implementation details. Scenario probabilities/spacing and dependence are judgmental interval inputs. Medians have explicit hand arithmetic; noncentral weekly counts/endpoints are directly elicited, giving mixed computation. The partial prior discrepancies (explanation L106: \"partial observed-minus-central discrepancies\") explicitly inform interval spacing in L114 and the retained breadth in L116, so error_calibrated describes this partial error-based judgment, not verified completed-horizon coverage. Reporting adjustment: L116 \"reports may be interrupted or released late\". Context adjustment: L118 \"Lower paths permit response benefit\". External reference: L72 \"Its approximately level central trajectory is contextual support only\"; Epistorm is a supporting comparison, not adopted output. Dated Epistorm/FEWS NET descriptions are listed with literature use unclear because the input does not establish whether they identify scientific publications; their numerical outputs are explicitly excluded. Geography is discussed without a stated geographic adjustment."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "count_extrapolation",
+      "central_method_other": [],
+      "parameter_selection": "judgemental",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "scenario",
+        "judgemental",
+        "error_calibrated"
+      ],
+      "computation": "mixed",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_context"
+        ],
+        "literature": [
+          {
+            "citation": "October 31 Epistorm forecast description",
+            "location": "explanation L72",
+            "use": "unclear"
+          },
+          {
+            "citation": "October 26 FEWS NET rainfall description",
+            "location": "explanation L72",
+            "use": "unclear"
+          }
+        ]
+      },
+      "evidence": {
+        "parameter_selection": "\"Probabilities and spacing are judgmentally calibrated to the recent reported level, partial prior comparison, reporting gaps, continued response activity and new disruption evidence.\" (explanation L114).",
+        "uncertainty_methods": "\"Select one of the **20 paths below with probability 5% each**\" (explanation L112); \"Every individual noncentral N entry is an elicited integer in the ledger\" (explanation L118); \"Probabilities and spacing are judgmentally calibrated to the recent reported level, partial prior comparison\" (explanation L114).",
+        "computation": "\"All forecast arithmetic, scenario construction, sums, quantiles and checks below were done by hand.\" (explanation L39); \"All N values are explicit forecast judgments\" (explanation L112); \"Every individual noncentral N entry is an elicited integer in the ledger\" (explanation L118).",
+        "spatial_information": "\"These establish continued domestic activity, not a new national turning point.\" (explanation L66); \"Local totals are not added to national counts.\" (explanation L66); \"There is no defensible November national-rate adjustment from these historical data.\" (explanation L73).",
+        "central_method": "\"The bridge median is 34 × 8 = **272**; each later weekly median is 34 × 7 = **238**.\" (explanation L98); \"Keep these marginal median rates level through the window.\" (explanation L100)."
+      },
+      "confidence": "medium",
+      "notes": "The mean of two recent observed weeks is the extrapolation anchor, not a separately estimated parameter; rounding and interval length are implementation details. Scenario probabilities/spacing and dependence are judgmental interval inputs. Medians have explicit hand arithmetic; noncentral weekly counts/endpoints are directly elicited, giving mixed computation. The partial prior discrepancies (explanation L106: \"partial observed-minus-central discrepancies\") explicitly inform interval spacing in L114 and the retained breadth in L116, so error_calibrated describes this partial error-based judgment, not verified completed-horizon coverage. Reporting adjustment: L116 \"reports may be interrupted or released late\". Context adjustment: L118 \"Lower paths permit response benefit\". External reference: L72 \"Its approximately level central trajectory is contextual support only\"; Epistorm is a supporting comparison, not adopted output. Dated Epistorm/FEWS NET descriptions are listed with literature use unclear because the input does not establish whether they identify scientific publications; their numerical outputs are explicitly excluded. Geography is discussed without a stated geographic adjustment."
+    }
+  ]
+}

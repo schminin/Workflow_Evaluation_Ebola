@@ -1,0 +1,199 @@
+{
+  "codebook_version": "numbers-v2",
+  "audit_run_id": "b9528b01a4b660ee39e2",
+  "input_file": "results/forecast_methods/inputs/2026-12-01/Claude_all-data_online_all_b9528b01a4b660ee39e2.md",
+  "labelled_by": "Codex (GPT-6)",
+  "records": [
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "cases",
+      "central_method": "statistical_model",
+      "central_method_other": [],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment",
+          "spatial_prediction"
+        ],
+        "literature": [
+          {
+            "citation": "WHO Member State briefing deck, 2026-11-11",
+            "location": "explanation L138",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "New Microbes and New Infections, 2026-06-12",
+            "location": "explanation L139",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "INRB/INSP zone-invasion model, 2026-07-13",
+            "location": "explanation L139",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Virological.org, INRB Kinshasa-led consortium, posted 2026-10-25 (838 genomes to 2026-10-05)",
+            "location": "explanation L140",
+            "use": "unclear"
+          },
+          {
+            "citation": "EClinicalMedicine, 2026-09-03",
+            "location": "explanation L141",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "BMC Infect Dis scoping review",
+            "location": "explanation L142",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "US CDC MMWR, 2026-06-11",
+            "location": "explanation L142",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "medRxiv 10.64898/2026.09.29.26364338, posted 2026-10-05",
+            "location": "explanation L143",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "US CDC CFA scenario assessment",
+            "location": "explanation L147",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "EBO-BOOST\nantibody-titre item",
+            "location": "explanation L175",
+            "use": "unclear"
+          },
+          {
+            "citation": "published WHO SEIRD study's",
+            "location": "explanation L1062",
+            "use": "unclear"
+          }
+        ]
+      },
+      "evidence": {
+        "parameter_selection": "\"return mu * mu / (var - mu)\" (code block 32 L2447); \"P_CONTROL        = 0.42, CONTROL_EFFECT_WK    = -0.015,\" (code block 34 L2851); \"EPIF_B_WK        = -0.0105,\" (code block 34 L2841); \"GROWTH_PRIOR_SD_WK = 0.055\" (code block 32 L2459); ABSENT: an original numerical source or stated selection rule for the frame's growth-prior sd0.055 is absent from the complete explanation and40 code blocks. The statement of the prior width alone does not establish its provenance.",
+        "uncertainty_methods": "\"return [int(round(v)) for v in np.percentile(x, QP)]\" (code block 34 L3098); \"b[m1] = rng.normal(b_bma, sd_bma, m1.sum())\" (code block 34 L2980); \"b += np.where(rng.random(N) < P[\"P_CONTROL\"], P[\"CONTROL_EFFECT_WK\"], 0.0)\" (code block 34 L2985); \"The three disagree\" (explanation L556); \"They also widen the distribution, which is the intended behaviour\" (explanation L567).",
+        "computation": "\"Produced by `_model.py`, 400 000 paths\" (explanation L513); \"Run with `/usr/local/bin/python3.13`\" (explanation L192); \"return [int(round(v)) for v in np.percentile(x, QP)]\" (code block 34 L3098); \"numbers[(metric, \"new\", k)] = qrow(new_[:, k])\" (code block 34 L3103).",
+        "spatial_information": "\"Kibirizi and Ariwara newly active\" (explanation L564); \"Bottom-up\" is not asserted: the model operates on national counts, while observed geography sets the named effects and reporting loss. \"What is still ahead is the zone-level closure the response\" (explanation L663); \"describes — Butembo and Katwa's own favourable read, Tchomia's 26 case-free days, the\" (explanation L664); \"community burial teams in eight Butembo health areas — which is what `CONTROL_EFFECT` prices\" (explanation L665).",
+        "central_method": "\"log_lam_c = (np.log(L)[:, None] + g_day[:, None] * t + rw\" (code block 34 L3001); \"+ step_sz[:, None] * step_mask * (t - step_day[:, None]).clip(min=0)\" (code block 34 L3002); \"lam_c = np.exp(log_lam_c) * dowc[None, :]\" (code block 34 L3004); \"numbers[(metric, \"new\", k)] = qrow(new_[:, k])\" (code block 34 L3103)."
+      },
+      "confidence": "low",
+      "notes": "All four case horizons are quantiles of a national phenomenological log-intensity model with a growth random walk, regime steps and NB observations. BMA fits, recent observed rates and external growth estimates set its initial level and growth distribution; they are not independently published forecast paths blended at the output, and no transmission equation is used. The saved explanation links the shown _model.py simulation to final Numbers output (L513–514,L192–195,L1589–1594); although the repository-copy provenance says may differ, its arithmetic is corroborated by the same model and constants described in the explanation, and the explicit patches resolve the intermediate disruption values to0.55 and4.5% (code block22). The final medians and intervals are Monte-Carlo quantiles of reported counts, with normal/lognormal/gamma-Poisson noise and explicit mixture branches for control, resurgence, regime changes and reporting events. This supports distributional, simulation, scenario and judgemental uncertainty; validation/sensitivity-only scenarios are excluded. Known parameter origins include local NB fits, moment dispersion and observed ratios (data-derived), named selected weights/effects/noise and reporting adjustments (judgemental), and the identified epiforecasts growth estimate (literature_value as an external documented reference). However, the original source or local selection of GROWTH_PRIOR_SD_WK=0.055 in the frame is not documented; its mere use as a normal prior is insufficient to identify provenance. Parameter_selection is therefore unclear with no component list and confidence low. Seeds/path counts and look-back-window choice are implementation/estimator settings and not the reason for that uncertainty. Earlier forecast scoring changes the level-blend weights (L290–292), supporting previous_forecast_scoring; no explicit error-based interval-width calibration is established, so error_calibrated is not selected. Reporting_adjustment is the explicit disruption/catch-up/backlog layer (L624–655), day-of-week factors and ascertainment drift. Context_adjustment is the transmission control/resurgence effect (L659–668). external_model_reference is supported by the epiforecasts growth anchor (L552–554) and model comparisons; adopting a growth parameter is not adopting an entire external forecast. Observed health-zone/province geography changes these parameters, while the anticipated zone-level containment explicitly prices CONTROL_EFFECT (L663–666), giving spatial_adjustment and spatial_prediction. Numbers does not sum per-area forecasts; the geographic aggregation code serves spillover only, so spatial_model is not selected. Cumulative values sum each simulated weekly path and take quantiles, rather than forecast a separate cumulative model. The reported-count forecasts do not use the estimated ascertainment levels or historical-CFR priors from the separate underreporting task (L1428–1435). Eight identified scientific publications/analysis reports are mentioned as sources for other tasks or qualitative comparison; none supplies a quantitative Numbers parameter or implemented Numbers method. The external epiforecasts posterior release is a dataset/model-output reference and is excluded from F2, despite its numerical growth estimate feeding Numbers. The Virological phylodynamic analysis, skipped EBO-BOOST antibody-titre item, and published WHO SEIRD study mention are retained as three ambiguous publication candidates with use unclear. The input does not establish the latter study's identity with the earlier July13 zone-invasion item, so they are not merged. Publication ambiguity itself does not lower confidence."
+    },
+    {
+      "task": "numbers",
+      "country": "DRC",
+      "metric": "deaths",
+      "central_method": "ratio_extrapolation",
+      "central_method_other": [
+        "statistical_model"
+      ],
+      "parameter_selection": "unclear",
+      "parameter_selection_other": [],
+      "uncertainty_methods": [
+        "distributional",
+        "simulation",
+        "scenario",
+        "judgemental"
+      ],
+      "computation": "code",
+      "flags": [
+        "reporting_adjustment",
+        "context_adjustment",
+        "previous_forecast_scoring",
+        "external_model_reference",
+        "cfr_based_deaths"
+      ],
+      "misc": {
+        "spatial_information": [
+          "spatial_adjustment",
+          "spatial_prediction"
+        ],
+        "literature": [
+          {
+            "citation": "WHO Member State briefing deck, 2026-11-11",
+            "location": "explanation L138",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "New Microbes and New Infections, 2026-06-12",
+            "location": "explanation L139",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "INRB/INSP zone-invasion model, 2026-07-13",
+            "location": "explanation L139",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "Virological.org, INRB Kinshasa-led consortium, posted 2026-10-25 (838 genomes to 2026-10-05)",
+            "location": "explanation L140",
+            "use": "unclear"
+          },
+          {
+            "citation": "EClinicalMedicine, 2026-09-03",
+            "location": "explanation L141",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "BMC Infect Dis scoping review",
+            "location": "explanation L142",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "US CDC MMWR, 2026-06-11",
+            "location": "explanation L142",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "medRxiv 10.64898/2026.09.29.26364338, posted 2026-10-05",
+            "location": "explanation L143",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "US CDC CFA scenario assessment",
+            "location": "explanation L147",
+            "use": "mentioned_only"
+          },
+          {
+            "citation": "EBO-BOOST\nantibody-titre item",
+            "location": "explanation L175",
+            "use": "unclear"
+          },
+          {
+            "citation": "published WHO SEIRD study's",
+            "location": "explanation L1062",
+            "use": "unclear"
+          }
+        ]
+      },
+      "evidence": {
+        "parameter_selection": "\"return mu * mu / (var - mu)\" (code block 32 L2447); \"P_CONTROL        = 0.42, CONTROL_EFFECT_WK    = -0.015,\" (code block 34 L2851); \"EPIF_B_WK        = -0.0105,\" (code block 34 L2841); \"GROWTH_PRIOR_SD_WK = 0.055\" (code block 32 L2459); ABSENT: an original numerical source or stated selection rule for the frame's growth-prior sd0.055 is absent from the complete explanation and40 code blocks. The statement of the prior width alone does not establish its provenance. \"rho_bar = math.exp(sum(w * math.log(r) for w, r in zip(wts, ratios)) / sum(wts))\" (code block 34 L2948); \"RHO_PHI_LO = 0.35, RHO_PHI_HI = 1.60,\" (code block 34 L2868).",
+        "uncertainty_methods": "\"return [int(round(v)) for v in np.percentile(x, QP)]\" (code block 34 L3098); \"b[m1] = rng.normal(b_bma, sd_bma, m1.sum())\" (code block 34 L2980); \"b += np.where(rng.random(N) < P[\"P_CONTROL\"], P[\"CONTROL_EFFECT_WK\"], 0.0)\" (code block 34 L2985); \"The three disagree\" (explanation L556); \"They also widen the distribution, which is the intended behaviour\" (explanation L567). \"harm_on = rng.random(N) < P[\"P_HARMON_STEP\"]\" (code block 34 L3076); \"harm_sz = P[\"HARMON_SIZE\"] * np.exp(rng.normal(0.0, P[\"HARMON_LOG_SD\"], N)) * harm_on\" (code block 34 L3077).",
+        "computation": "\"Produced by `_model.py`, 400 000 paths\" (explanation L513); \"Run with `/usr/local/bin/python3.13`\" (explanation L192); \"return [int(round(v)) for v in np.percentile(x, QP)]\" (code block 34 L3098); \"numbers[(metric, \"new\", k)] = qrow(new_[:, k])\" (code block 34 L3103).",
+        "spatial_information": "\"Kibirizi and Ariwara newly active\" (explanation L564); \"Bottom-up\" is not asserted: the model operates on national counts, while observed geography sets the named effects and reporting loss. \"What is still ahead is the zone-level closure the response\" (explanation L663); \"describes — Butembo and Katwa's own favourable read, Tchomia's 26 case-free days, the\" (explanation L664); \"community burial teams in eight Butembo health areas — which is what `CONTROL_EFFECT` prices\" (explanation L665).",
+        "central_method": "\"lam_d = lam_c / dowc[None, :] * np.exp(log_rho) * dowd[None, :]\" (code block 34 L3014); \"log_rho = (np.log(rb)[:, None]\" (code block 34 L3011); \"+ (np.log(rho0) - np.log(rb))[:, None] * np.exp(-phi[:, None] * wk)\" (code block 34 L3012); \"log_lam_c = (np.log(L)[:, None] + g_day[:, None] * t + rw\" (code block 34 L3001)."
+      },
+      "confidence": "low",
+      "notes": "All four death horizons convert the same-day simulated case intensity by an empirically anchored, mean-reverting reported death:case ratio, then apply death counting noise and reporting events. The death-producing conversion is ratio_extrapolation with upstream statistical_model, not a distributed-lag convolution; the ratio's variation with time does not create the underlying case dynamics. cfr_based_deaths follows the explicit same-day ratio conversion at L3014. Both central and interval parameter provenance inherits the unresolved upstream growth-prior origin. The saved explanation links the shown _model.py simulation to final Numbers output (L513–514,L192–195,L1589–1594); although the repository-copy provenance says may differ, its arithmetic is corroborated by the same model and constants described in the explanation, and the explicit patches resolve the intermediate disruption values to0.55 and4.5% (code block22). The final medians and intervals are Monte-Carlo quantiles of reported counts, with normal/lognormal/gamma-Poisson noise and explicit mixture branches for control, resurgence, regime changes and reporting events. This supports distributional, simulation, scenario and judgemental uncertainty; validation/sensitivity-only scenarios are excluded. Known parameter origins include local NB fits, moment dispersion and observed ratios (data-derived), named selected weights/effects/noise and reporting adjustments (judgemental), and the identified epiforecasts growth estimate (literature_value as an external documented reference). However, the original source or local selection of GROWTH_PRIOR_SD_WK=0.055 in the frame is not documented; its mere use as a normal prior is insufficient to identify provenance. Parameter_selection is therefore unclear with no component list and confidence low. Seeds/path counts and look-back-window choice are implementation/estimator settings and not the reason for that uncertainty. Earlier forecast scoring changes the level-blend weights (L290–292), supporting previous_forecast_scoring; no explicit error-based interval-width calibration is established, so error_calibrated is not selected. Reporting_adjustment is the explicit disruption/catch-up/backlog layer (L624–655), day-of-week factors and ascertainment drift. Context_adjustment is the transmission control/resurgence effect (L659–668). external_model_reference is supported by the epiforecasts growth anchor (L552–554) and model comparisons; adopting a growth parameter is not adopting an entire external forecast. Observed health-zone/province geography changes these parameters, while the anticipated zone-level containment explicitly prices CONTROL_EFFECT (L663–666), giving spatial_adjustment and spatial_prediction. Numbers does not sum per-area forecasts; the geographic aggregation code serves spillover only, so spatial_model is not selected. Cumulative values sum each simulated weekly path and take quantiles, rather than forecast a separate cumulative model. The reported-count forecasts do not use the estimated ascertainment levels or historical-CFR priors from the separate underreporting task (L1428–1435). Eight identified scientific publications/analysis reports are mentioned as sources for other tasks or qualitative comparison; none supplies a quantitative Numbers parameter or implemented Numbers method. The external epiforecasts posterior release is a dataset/model-output reference and is excluded from F2, despite its numerical growth estimate feeding Numbers. The Virological phylodynamic analysis, skipped EBO-BOOST antibody-titre item, and published WHO SEIRD study mention are retained as three ambiguous publication candidates with use unclear. The input does not establish the latter study's identity with the earlier July13 zone-invasion item, so they are not merged. Publication ambiguity itself does not lower confidence."
+    }
+  ]
+}
