@@ -16,11 +16,11 @@ FIGURES = RESULTS / "figures"                # the paper figures, named as in th
 # LAST_FORECAST_DATE and observations after LAST_OBSERVATION_DATE are ignored
 # (targets after it stay unscored).
 LAST_FORECAST_DATE = pd.Timestamp("2026-12-02")
-LAST_OBSERVATION_DATE = pd.Timestamp("2026-11-29")
+LAST_OBSERVATION_DATE = pd.Timestamp("2026-12-13")
 # The observations are read from this commit of Ebola-Data-Claude, so later
 # corrections of past values do not change the figures either (None: read the
 # checked-out file).
-OBSERVATIONS_COMMIT = "9561d6a8bba1cf1992613b1d40216c6a0768dc9b"
+OBSERVATIONS_COMMIT = "59c09bfebc89eee033dbb9b0e26d26014423b452"
 
 
 def up_to_last_date(dates) -> pd.Series:
