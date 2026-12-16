@@ -23,7 +23,7 @@ Each Claude forecast repository holds both task setups (`forecasts/numbers`: Iso
 
 ## Run
 
-The figures are frozen by [scripts/config.py](scripts/config.py): forecasts and agent runs after `LAST_FORECAST_DATE` (2026-12-02) and observations after `LAST_OBSERVATION_DATE` (2026-11-29) are ignored, and the observations are read from the commit `OBSERVATIONS_COMMIT` of Ebola-Data-Claude, so later corrections do not change them either. Needs Python 3.12 and git.
+The figures are frozen by [scripts/config.py](scripts/config.py): forecasts and agent runs after `LAST_FORECAST_DATE` (2026-12-02) and observations after `LAST_OBSERVATION_DATE` (2026-12-13) are ignored, and the observations are read from the commit `OBSERVATIONS_COMMIT` of Ebola-Data-Claude, so later corrections do not change them either. Needs Python 3.12 and git.
 
 ```bash
 pip install -r requirements.txt
